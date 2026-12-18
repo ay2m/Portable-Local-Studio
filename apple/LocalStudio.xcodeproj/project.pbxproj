@@ -16,11 +16,13 @@
 		4F82CB30BE0FA925D8E7DCDE /* LocalStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1416FE464B08B6FA3ECDA23 /* LocalStudioApp.swift */; };
 		515AF925524F9FE8028EFE03 /* GalleryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA2C31AD48388DA75E28EA4 /* GalleryStore.swift */; };
 		631952280B420173BDFE61C5 /* ModelLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78413B21968E31A6B8AA7E39 /* ModelLibrary.swift */; };
+		638E908207902FD3611E11B9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7961F2D5FB4F5BAF4DA16326 /* Assets.xcassets */; };
 		7B38EACE7CCCA6245E865E82 /* CreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E5345FBDEFF640A3B9D88A /* CreateView.swift */; };
 		7DC806BF89FBC8A66D1D6B97 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9118D9A57073D72E2CFADC63 /* InfoPlist.strings */; };
 		7DE9FA430EF973D282E1C848 /* BundledModels in Resources */ = {isa = PBXBuildFile; fileRef = 32DD058A1544C221499B46D6 /* BundledModels */; };
 		80A8EF3CF9B636CB2245759B /* StudioWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1253D5D716A598F9F6202C5 /* StudioWebView.swift */; };
 		87B82A99DEB62FB9CCB2555D /* StableDiffusion in Frameworks */ = {isa = PBXBuildFile; productRef = BE4995335A5CBF51C9522515 /* StableDiffusion */; };
+		8C668A0D50080A35C10D6F54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7961F2D5FB4F5BAF4DA16326 /* Assets.xcassets */; };
 		A9CBF6E99B06790AAF7406B4 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = B56D3F03012F7E95ABFA8696 /* ZIPFoundation */; };
 		ABCC98C0672D8DCE47868ADF /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C486328FF917552DD9FE2057 /* InfoPlist.strings */; };
 		B19E8AA615A5749226FF4439 /* GalleryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA2C31AD48388DA75E28EA4 /* GalleryStore.swift */; };
@@ -42,6 +44,7 @@
 		4794653DEE0B1ABACFA518AD /* StudioServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioServer.swift; sourceTree = "<group>"; };
 		4FA2C31AD48388DA75E28EA4 /* GalleryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryStore.swift; sourceTree = "<group>"; };
 		78413B21968E31A6B8AA7E39 /* ModelLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLibrary.swift; sourceTree = "<group>"; };
+		7961F2D5FB4F5BAF4DA16326 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		88E5345FBDEFF640A3B9D88A /* CreateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateView.swift; sourceTree = "<group>"; };
 		9FF3B1B163336D4544E4F65B /* LocalStudioMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LocalStudioMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1253D5D716A598F9F6202C5 /* StudioWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioWebView.swift; sourceTree = "<group>"; };
@@ -105,6 +108,7 @@
 		72DA4E3588D6068BD65D9445 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				7961F2D5FB4F5BAF4DA16326 /* Assets.xcassets */,
 				88E5345FBDEFF640A3B9D88A /* CreateView.swift */,
 				4FA2C31AD48388DA75E28EA4 /* GalleryStore.swift */,
 				BB5D2AF59465371D9278EB2C /* ImageGenerator.swift */,
@@ -193,11 +197,11 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					23023471AF7A3F8BE83B668A = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 76U6H3M3N6;
 						ProvisioningStyle = Automatic;
 					};
 					6E884A6D6E6A203E56115408 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 76U6H3M3N6;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -232,6 +236,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8C668A0D50080A35C10D6F54 /* Assets.xcassets in Resources */,
 				7DE9FA430EF973D282E1C848 /* BundledModels in Resources */,
 				7DC806BF89FBC8A66D1D6B97 /* InfoPlist.strings in Resources */,
 				18B9369943D11045C852626D /* Localizable.xcstrings in Resources */,
@@ -242,6 +247,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				638E908207902FD3611E11B9 /* Assets.xcassets in Resources */,
 				ABCC98C0672D8DCE47868ADF /* InfoPlist.strings in Resources */,
 				C77F20CD2BAFEF0CA5BB9E99 /* Localizable.xcstrings in Resources */,
 			);
@@ -340,7 +346,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 76U6H3M3N6;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -368,7 +374,7 @@
 		6E693750F42BDEB63C69C054 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = iOS/LocalStudio.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = iOS/Info.plist;
@@ -386,11 +392,10 @@
 		7EFBCD00B37333A1F6144C75 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = macOS/LocalStudio.entitlements;
-				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -439,7 +444,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 76U6H3M3N6;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -474,7 +479,7 @@
 		C1F0428F19CADAE2AF088A40 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = iOS/LocalStudio.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = iOS/Info.plist;
@@ -492,11 +497,10 @@
 		CB91A88C7659EBB3CD0538B4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = macOS/LocalStudio.entitlements;
-				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
