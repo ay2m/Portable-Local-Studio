@@ -159,6 +159,10 @@ struct Chip: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        #if os(iOS)
+        // A light tick when this chip becomes the chosen one
+        .sensoryFeedback(.selection, trigger: isSelected) { _, selected in selected }
+        #endif
     }
 }
 
@@ -206,14 +210,22 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(.white)
+            // White on grey is hard to read; a disabled button uses the normal secondary text color
+            .foregroundStyle(isEnabled ? AnyShapeStyle(Color.white) : AnyShapeStyle(.secondary))
             .padding(.horizontal, 22)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(isEnabled ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Color(white: 0.55)))
-            )
+            .frame(minHeight: 50)
+            .background {
+                let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+                if isEnabled {
+                    shape.fill(Theme.accentGradient)
+                } else {
+                    // Opaque, so nothing scrolling underneath shows through
+                    shape.fill(.background).overlay(shape.fill(Color.primary.opacity(0.08)))
+                }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .shadow(color: isEnabled ? Theme.accent.opacity(0.35) : .clear, radius: configuration.isPressed ? 4 : 12, y: configuration.isPressed ? 2 : 6)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.spring(duration: 0.25), value: configuration.isPressed)

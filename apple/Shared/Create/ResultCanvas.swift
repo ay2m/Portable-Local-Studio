@@ -105,6 +105,9 @@ struct ResultCanvas: View {
         .padding(20)
         .glassPanel()
         .padding()
+        // VoiceOver reads the progress as one sentence instead of separate fragments
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.updatesFrequently)
         .transition(.opacity.combined(with: .scale(scale: 0.95)))
     }
 

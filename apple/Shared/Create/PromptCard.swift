@@ -162,52 +162,47 @@ struct PromptCard: View {
     // MARK: Tools
 
     private var toolsRow: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 0) {
             Button {
                 withAnimation(.snappy) { session.prompt = PromptLibrary.surprisePrompt() }
             } label: {
-                Image(systemName: "dice")
+                Image(systemName: "dice").toolTarget()
             }
             .help(Text("Surprise me"))
             .accessibilityLabel(Text("Surprise me"))
 
             Menu {
-                if prompts.history.isEmpty {
-                    Text("Nothing here yet")
+                Section("Saved") {
+                    if prompts.saved.isEmpty {
+                        Text("Tap the star to save a description")
+                    }
+                    ForEach(prompts.saved) { item in
+                        Button {
+                            session.prompt = item.prompt
+                            session.negativePrompt = item.negativePrompt
+                            session.styleID = item.styleID
+                        } label: {
+                            Label { Text(verbatim: item.prompt) } icon: { Image(systemName: "star") }
+                        }
+                    }
                 }
-                ForEach(prompts.history.prefix(20), id: \.self) { item in
-                    Button { session.prompt = item } label: { Text(verbatim: item) }
+                Section("Recent") {
+                    if prompts.history.isEmpty {
+                        Text("Nothing here yet")
+                    }
+                    ForEach(prompts.history.prefix(20), id: \.self) { item in
+                        Button { session.prompt = item } label: { Text(verbatim: item) }
+                    }
                 }
                 if !prompts.history.isEmpty {
-                    Divider()
                     Button("Clear history", role: .destructive) { prompts.clearHistory() }
                 }
             } label: {
-                Image(systemName: "clock.arrow.circlepath")
+                Image(systemName: "clock.arrow.circlepath").toolTarget()
             }
             .menuIndicator(.hidden)
-            .help(Text("Recent descriptions"))
-            .accessibilityLabel(Text("Recent descriptions"))
-
-            Menu {
-                if prompts.saved.isEmpty {
-                    Text("Tap the star to save a description")
-                }
-                ForEach(prompts.saved) { item in
-                    Button {
-                        session.prompt = item.prompt
-                        session.negativePrompt = item.negativePrompt
-                        session.styleID = item.styleID
-                    } label: {
-                        Text(verbatim: item.prompt)
-                    }
-                }
-            } label: {
-                Image(systemName: "bookmark")
-            }
-            .menuIndicator(.hidden)
-            .help(Text("Saved descriptions"))
-            .accessibilityLabel(Text("Saved descriptions"))
+            .help(Text("Saved and recent descriptions"))
+            .accessibilityLabel(Text("Saved and recent descriptions"))
 
             Button {
                 if prompts.isSaved(session.prompt) {
@@ -218,6 +213,7 @@ struct PromptCard: View {
             } label: {
                 Image(systemName: prompts.isSaved(session.prompt) ? "star.fill" : "star")
                     .foregroundStyle(prompts.isSaved(session.prompt) ? Theme.accent : Color.primary)
+                    .toolTarget()
             }
             .disabled(session.trimmedPrompt.isEmpty)
             .help(Text("Save this description"))
@@ -247,7 +243,7 @@ struct PromptCard: View {
                 }
                 .disabled(session.prompt.isEmpty)
             } label: {
-                Image(systemName: "ellipsis.circle")
+                Image(systemName: "ellipsis.circle").toolTarget()
             }
             .menuIndicator(.hidden)
             .accessibilityLabel(Text("More"))
@@ -347,5 +343,12 @@ private struct TranslateToEnglishButton: View {
                 failed = true
             }
         }
+    }
+}
+
+private extension View {
+    /// Icon buttons get the full 44 pt touch area Apple recommends, without looking bigger
+    func toolTarget() -> some View {
+        frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
     }
 }

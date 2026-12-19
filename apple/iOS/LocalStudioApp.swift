@@ -74,12 +74,6 @@ struct IOSRootView: View {
             .tag(AppSection.models)
 
             NavigationStack {
-                RemoteStudioView()
-            }
-            .tabItem { Label("Mac Studio", systemImage: AppSection.remote.symbol) }
-            .tag(AppSection.remote)
-
-            NavigationStack {
                 IOSSettingsView()
             }
             .tabItem { Label("Settings", systemImage: AppSection.settings.symbol) }
@@ -87,9 +81,9 @@ struct IOSRootView: View {
         }
         .modifier(AdaptiveTabStyle())
         .onAppear {
-            // "studio" was the old name of the Mac Studio tab
-            let restored = savedTab == "studio" ? AppSection.remote : AppSection(rawValue: savedTab)
-            if let restored, restored != .studio { router.section = restored }
+            // Mac Studio ("remote", once "studio") was a tab; it lives in Settings now
+            let restored = ["studio", "remote"].contains(savedTab) ? AppSection.settings : AppSection(rawValue: savedTab)
+            if let restored { router.section = restored }
         }
         .onChange(of: router.section) { _, section in savedTab = section.rawValue }
     }
@@ -110,6 +104,23 @@ private struct AdaptiveTabStyle: ViewModifier {
 struct IOSSettingsView: View {
     var body: some View {
         Form {
+            // iOS shows at most five tabs, so the Mac studio is reached from here
+            Section {
+                NavigationLink {
+                    RemoteStudioView()
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Mac Studio")
+                            Text("Use the full studio on your Mac over Wi-Fi")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: AppSection.remote.symbol)
+                    }
+                }
+            }
             GenerationSettingsSection()
             PromptSettingsSection()
             StorageSettingsSection()

@@ -17,6 +17,7 @@ struct CreateView: View {
     @AppStorage(SettingsKey.feedbackOnFinish) private var feedbackOnFinish = true
     @State private var isImportingModel = false
     @State private var viewing: GalleryStore.Item?
+    @AppStorage("welcome.seen") private var welcomeSeen = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -36,6 +37,9 @@ struct CreateView: View {
         }
         .sheet(item: $viewing) { item in
             GalleryDetailView(items: gallery.items, initial: item)
+        }
+        .sheet(isPresented: Binding(get: { !welcomeSeen }, set: { if !$0 { welcomeSeen = true } })) {
+            WelcomeView { welcomeSeen = true }
         }
         .task(id: studioRoot) {
             catalog.studioRoot = studioRoot
@@ -67,7 +71,7 @@ struct CreateView: View {
                 .padding(24)
             }
             .frame(minWidth: 380, idealWidth: 460, maxWidth: 520)
-            .safeAreaInset(edge: .bottom) { generateBar.padding(.horizontal, 24).padding(.bottom, 16) }
+            .bottomBar { generateBar.padding(.horizontal, 24).padding(.bottom, 16) }
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -83,32 +87,39 @@ struct CreateView: View {
     }
 
     private var compactLayout: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                statusView
-                if showsCanvasOnCompact { ResultCanvas() }
-                controls
-                recentImages
+        ScrollViewReader { scroller in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    header
+                    statusView
+                    if showsCanvasOnCompact { ResultCanvas().id(canvasID) }
+                    controls
+                    recentImages
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(maxWidth: 720)
-            .frame(maxWidth: .infinity)
+            .scrollDismissesKeyboard(.interactively)
+            // Generate is tapped at the bottom; bring the progress into view so it isn't missed
+            .onChange(of: session.isRunning) { _, running in
+                guard running else { return }
+                Task { @MainActor in
+                    withAnimation(.smooth) { scroller.scrollTo(canvasID, anchor: .top) }
+                }
+            }
         }
-        .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) {
+        .bottomBar {
             generateBar
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .frame(maxWidth: 720)
                 .frame(maxWidth: .infinity)
-                // A solid bar so scrolled content never shows through the button
-                .background(alignment: .bottom) {
-                    Rectangle().fill(.bar).ignoresSafeArea()
-                }
         }
     }
+
+    private let canvasID = "canvas"
 
     /// On iPhone the canvas only takes room once there is something to show
     private var showsCanvasOnCompact: Bool {
@@ -139,6 +150,31 @@ struct CreateView: View {
     // MARK: Generate
 
     private var generateBar: some View {
+        VStack(spacing: 8) {
+            if !session.isRunning, let blocker = generateBlocker {
+                Label(blocker, systemImage: "info.circle")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .transition(.opacity)
+            }
+            generateButton
+        }
+        .animation(.snappy, value: generateBlocker == nil)
+    }
+
+    /// Why Generate is greyed out, so the button never looks broken
+    private var generateBlocker: LocalizedStringKey? {
+        if generator.isBusy, generator.loadedModel == nil { return "Getting the model ready…" }
+        if generator.loadedModel == nil {
+            return catalog.hasScanned && catalog.models.isEmpty ? "Add a model to start creating" : "Pick a model to start"
+        }
+        if session.trimmedPrompt.isEmpty { return "Describe your image to start" }
+        return nil
+    }
+
+    private var generateButton: some View {
         Group {
             if session.isRunning {
                 Button(role: .destructive) {
@@ -205,23 +241,33 @@ struct CreateView: View {
     }
 
     private var emptyModelsHint: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionHeader("No models yet", symbol: "shippingbox")
-            #if os(iOS)
-            Text("Add a CoreML model folder or .zip (for example cyberrealistic-6bit.coreml.zip) from the Files app. You can also copy model folders into this app from Finder on your Mac.")
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("Get a model to start", symbol: "shippingbox")
+            Text("A model is what draws your pictures. Download one from the Model Store; it runs on this device, even offline.")
                 .foregroundStyle(.secondary)
-            #else
-            Text("Add a CoreML model folder or .zip, or unzip one into the studio's app/models folder.")
-                .foregroundStyle(.secondary)
-            #endif
-            Button {
-                isImportingModel = true
-            } label: {
-                Label("Add a model…", systemImage: "plus")
+                .fixedSize(horizontal: false, vertical: true)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { emptyModelsButtons }
+                VStack(alignment: .leading, spacing: 10) { emptyModelsButtons }
             }
-            .buttonStyle(.borderedProminent)
         }
         .card()
+    }
+
+    @ViewBuilder
+    private var emptyModelsButtons: some View {
+        Button {
+            router.section = .models
+        } label: {
+            Label("Browse models", systemImage: "arrow.down.circle")
+        }
+        .buttonStyle(.borderedProminent)
+        Button {
+            isImportingModel = true
+        } label: {
+            Label("Import a model…", systemImage: "folder")
+        }
+        .adaptiveGlassButtonStyle()
     }
 
     // MARK: Recent
@@ -245,6 +291,23 @@ struct CreateView: View {
                         .buttonStyle(.plain)
                         .contextMenu { GalleryItemMenu(item: item) }
                     }
+                }
+            }
+        }
+    }
+}
+
+private extension View {
+    /// The pinned Generate bar. With Liquid Glass the scroll view blurs softly under it;
+    /// before that, a solid bar keeps scrolled content from showing through.
+    @ViewBuilder
+    func bottomBar(@ViewBuilder _ content: () -> some View) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            safeAreaBar(edge: .bottom) { content() }
+        } else {
+            safeAreaInset(edge: .bottom) {
+                content().background(alignment: .bottom) {
+                    Rectangle().fill(.bar).ignoresSafeArea()
                 }
             }
         }
