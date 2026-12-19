@@ -4,7 +4,6 @@ import SwiftUI
 @main
 struct UnderssWidgetsBundle: WidgetBundle {
     var body: some Widget {
-        LatestCreationWidget()
         DailyIdeaWidget()
         GenerationLiveActivity()
     }

@@ -2,7 +2,7 @@
 # The checked-in LocalStudio.xcodeproj is generated from this file:  cd apple && xcodegen
 name: LocalStudio
 options:
-  bundleIdPrefix: com.portableaistudio
+  bundleIdPrefix: com.underess
   developmentLanguage: en
   createIntermediateGroups: true
   deploymentTarget:
@@ -67,7 +67,7 @@ targets:
         com.apple.security.app-sandbox: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.portableaistudio.localstudio
+        PRODUCT_BUNDLE_IDENTIFIER: com.underess
         PRODUCT_NAME: Underss
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -113,18 +113,16 @@ targets:
         NSSupportsLiveActivities: true
         # underss:// links opened by the widgets
         CFBundleURLTypes:
-          - CFBundleURLName: com.portableaistudio.localstudio.ios
+          - CFBundleURLName: com.underess
             CFBundleURLSchemes: [underss]
     entitlements:
       path: iOS/LocalStudio.entitlements
       properties:
         # Stable Diffusion needs more memory than the default app limit on iPhone
         com.apple.developer.kernel.increased-memory-limit: true
-        # Shared with the widgets: the latest picture lives here
-        com.apple.security.application-groups: [group.com.portableaistudio.localstudio]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.portableaistudio.localstudio.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.underess
         PRODUCT_NAME: Underss
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -144,13 +142,9 @@ targets:
         CFBundleLocalizations: [en, ar]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
-    entitlements:
-      path: Widgets/UnderssWidgets.entitlements
-      properties:
-        com.apple.security.application-groups: [group.com.portableaistudio.localstudio]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.portableaistudio.localstudio.ios.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.underess.widgets
         PRODUCT_NAME: UnderssWidgets
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES

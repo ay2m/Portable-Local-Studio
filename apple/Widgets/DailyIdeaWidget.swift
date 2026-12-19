@@ -4,7 +4,7 @@ import SwiftUI
 /// Today's idea on the Home Screen or Lock Screen. Tapping it opens Create with the idea filled in.
 struct DailyIdeaWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: WidgetSharedStore.dailyKind, provider: DailyProvider()) { entry in
+        StaticConfiguration(kind: "DailyIdeaWidget", provider: DailyProvider()) { entry in
             DailyIdeaView(entry: entry)
                 .containerBackground(for: .widget) {
                     LinearGradient(colors: [WidgetTheme.ink, Color(red: 0.2, green: 0.12, blue: 0.1)], startPoint: .top, endPoint: .bottom)

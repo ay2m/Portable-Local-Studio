@@ -1,10 +1,8 @@
 import SwiftUI
 import ActivityKit
-import WidgetKit
 import UIKit
 
-/// Mirrors the generation in a Live Activity, keeps working briefly in the background,
-/// and hands each finished picture to the Home Screen widget
+/// Mirrors the generation in a Live Activity and keeps working briefly in the background
 @MainActor
 final class GenerationActivityDriver {
     private var activity: Activity<GenerationActivityAttributes>?
@@ -43,18 +41,6 @@ final class GenerationActivityDriver {
         self.activity = nil
         lastState = nil
         Task { await activity.end(content, dismissalPolicy: policy) }
-    }
-
-    /// Hands the newest picture to the Latest Creation widget
-    func publishLatest(from session: CreateSession) {
-        guard let result = session.results.last else { return }
-        let image = result.image
-        let prompt = result.request.userPrompt ?? result.request.prompt
-        let styleID = result.request.styleID
-        Task.detached(priority: .utility) {
-            WidgetSharedStore.saveLatest(image: image, prompt: prompt, styleID: styleID)
-            WidgetCenter.shared.reloadTimelines(ofKind: WidgetSharedStore.latestKind)
-        }
     }
 
     // MARK: Live Activity
@@ -141,8 +127,5 @@ struct GenerationActivityModifier: ViewModifier {
             }
             .onChange(of: generator.phase) { driver.sync(session: session, generator: generator) }
             .onChange(of: session.batchPosition) { driver.sync(session: session, generator: generator) }
-            .onChange(of: session.results.count) { _, count in
-                if count > 0 { driver.publishLatest(from: session) }
-            }
     }
 }
