@@ -23,7 +23,7 @@ mkdir -p "$BUNDLED_MODELS_DIR"
 
 is_coreml_model() {
     local d="$1"
-    [[ -d "$d/TextEncoder.mlmodelc" && -d "$d/VAEDecoder.mlmodelc" && -f "$d/vocab.json" && -f "$d/merges.txt" ]] || return 1
+    [[ ( -d "$d/TextEncoder.mlmodelc" || -d "$d/TextEncoder2.mlmodelc" ) && -d "$d/VAEDecoder.mlmodelc" && -f "$d/vocab.json" && -f "$d/merges.txt" ]] || return 1
     [[ -d "$d/Unet.mlmodelc" || ( -d "$d/UnetChunk1.mlmodelc" && -d "$d/UnetChunk2.mlmodelc" ) ]]
 }
 

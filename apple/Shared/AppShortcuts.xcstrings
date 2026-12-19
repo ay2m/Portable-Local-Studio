@@ -1,0 +1,126 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Create a ${style} image in ${applicationName}" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوّ صورة ${style} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "Create an image in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سوّ صورة في ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Create an image in ${applicationName}",
+              "Make a picture with ${applicationName}",
+              "Create a ${style} image in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Create today's idea in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سوّ فكرة اليوم في ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Create today's idea in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Make a picture with ${applicationName}" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوّ صورة بـ ${applicationName}"
+          }
+        }
+      }
+    },
+    "Make something random with ${applicationName}" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوّ شي عشوائي بـ ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open my ${applicationName} gallery" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح معرض ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Open my ${applicationName} gallery",
+              "Show my pictures in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Show my pictures in ${applicationName}" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض صوري في ${applicationName}"
+          }
+        }
+      }
+    },
+    "Surprise me in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فاجئني في ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Surprise me in ${applicationName}",
+              "Make something random with ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

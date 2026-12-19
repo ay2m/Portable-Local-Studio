@@ -1,36 +1,123 @@
 import SwiftUI
+import AppIntents
 
 @main
 struct LocalStudioApp: App {
-    @StateObject private var generator = ImageGenerator()
-    @StateObject private var gallery = GalleryStore()
+    @State private var environment: AppEnvironment
+
+    init() {
+        let environment = AppEnvironment(initialSection: .create)
+        _environment = State(initialValue: environment)
+        // Siri and Shortcuts can launch the app straight into an intent, so register before any UI exists
+        AppDependencyManager.shared.add(dependency: environment)
+    }
 
     var body: some Scene {
         WindowGroup {
             IOSRootView()
-                .environmentObject(generator)
-                .environmentObject(gallery)
+                .appEnvironment(environment)
+                .tint(Theme.accent)
+                .modifier(GenerationActivityModifier(environment: environment))
+                .onOpenURL { open($0) }
+        }
+    }
+
+    /// underss:// links from the widgets and the Live Activity
+    private func open(_ url: URL) {
+        guard let link = DeepLink(url: url) else { return }
+        switch link {
+        case .create:
+            environment.router.section = .create
+        case .gallery:
+            environment.router.section = .gallery
+        case .daily:
+            environment.router.section = .create
+            // Don't overwrite a description while pictures are being made from it
+            if !environment.session.isRunning {
+                environment.session.prompt = PromptLibrary.dailyIdea
+            }
         }
     }
 }
 
 struct IOSRootView: View {
-    enum Tab: String { case create, studio }
-    @AppStorage("ios.tab") private var tab: Tab = .create
+    @Environment(AppRouter.self) private var router
+    @AppStorage("ios.tab") private var savedTab = "create"
 
     var body: some View {
-        TabView(selection: $tab) {
+        @Bindable var router = router
+        TabView(selection: $router.section) {
             NavigationStack {
                 CreateView(studioRoot: nil)
+                    .navigationTitle(Text(verbatim: Brand.name))
+                    .toolbarTitleDisplayMode(.inline)
             }
-            .tabItem { Label("Create", systemImage: "sparkles") }
-            .tag(Tab.create)
+            .tabItem { Label("Create", systemImage: AppSection.create.symbol) }
+            .tag(AppSection.create)
+
+            NavigationStack {
+                GalleryView()
+            }
+            .tabItem { Label("Gallery", systemImage: AppSection.gallery.symbol) }
+            .tag(AppSection.gallery)
+
+            NavigationStack {
+                ModelsView()
+            }
+            .tabItem { Label("Models", systemImage: AppSection.models.symbol) }
+            .tag(AppSection.models)
 
             NavigationStack {
                 RemoteStudioView()
             }
-            .tabItem { Label("Mac Studio", systemImage: "desktopcomputer") }
-            .tag(Tab.studio)
+            .tabItem { Label("Mac Studio", systemImage: AppSection.remote.symbol) }
+            .tag(AppSection.remote)
+
+            NavigationStack {
+                IOSSettingsView()
+            }
+            .tabItem { Label("Settings", systemImage: AppSection.settings.symbol) }
+            .tag(AppSection.settings)
         }
+        .modifier(AdaptiveTabStyle())
+        .onAppear {
+            // "studio" was the old name of the Mac Studio tab
+            let restored = savedTab == "studio" ? AppSection.remote : AppSection(rawValue: savedTab)
+            if let restored, restored != .studio { router.section = restored }
+        }
+        .onChange(of: router.section) { _, section in savedTab = section.rawValue }
+    }
+}
+
+/// A sidebar on iPad where the system supports it
+private struct AdaptiveTabStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        // The tab bar stays full size: a minimized tab button floats over the last lines of text
+        if #available(iOS 18.0, *) {
+            content.tabViewStyle(.sidebarAdaptable)
+        } else {
+            content
+        }
+    }
+}
+
+struct IOSSettingsView: View {
+    var body: some View {
+        Form {
+            GenerationSettingsSection()
+            PromptSettingsSection()
+            StorageSettingsSection()
+            Section("Language") {
+                Text("The app follows your iPhone's language. To use Arabic just for this app, open the Settings app › Apps › \(Brand.name) › Language.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+            }
+            AboutSection()
+        }
+        .themedListBackground()
+        .navigationTitle(Text("Settings"))
     }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1600"
+   LastUpgradeVersion = "2730"
    version = "1.3">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
-               BuildableName = "Abo Adel.app"
+               BuildableName = "Underss.app"
                BlueprintName = "LocalStudioMac"
                ReferencedContainer = "container:LocalStudio.xcodeproj">
             </BuildableReference>
@@ -32,7 +32,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
-            BuildableName = "Abo Adel.app"
+            BuildableName = "Underss.app"
             BlueprintName = "LocalStudioMac"
             ReferencedContainer = "container:LocalStudio.xcodeproj">
          </BuildableReference>
@@ -55,7 +55,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
-            BuildableName = "Abo Adel.app"
+            BuildableName = "Underss.app"
             BlueprintName = "LocalStudioMac"
             ReferencedContainer = "container:LocalStudio.xcodeproj">
          </BuildableReference>
@@ -72,7 +72,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
-            BuildableName = "Abo Adel.app"
+            BuildableName = "Underss.app"
             BlueprintName = "LocalStudioMac"
             ReferencedContainer = "container:LocalStudio.xcodeproj">
          </BuildableReference>

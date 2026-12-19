@@ -1,35 +1,97 @@
 import SwiftUI
 import AppKit
+import AppIntents
 
 @main
 struct LocalStudioMacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var server = StudioServer()
-    @StateObject private var generator = ImageGenerator()
-    @StateObject private var gallery = GalleryStore()
+    @State private var server = StudioServer()
+    @State private var environment: AppEnvironment
+
+    init() {
+        let environment = AppEnvironment(initialSection: MacRootView.restoredSection)
+        _environment = State(initialValue: environment)
+        // Siri, Spotlight and Shortcuts can launch the app straight into an intent
+        AppDependencyManager.shared.add(dependency: environment)
+    }
 
     var body: some Scene {
         WindowGroup {
             MacRootView()
-                .environmentObject(server)
-                .environmentObject(generator)
-                .environmentObject(gallery)
-                .frame(minWidth: 900, minHeight: 620)
+                .appEnvironment(environment)
+                .environment(server)
+                .tint(Theme.accent)
+                .frame(minWidth: 960, minHeight: 640)
                 .onAppear { appDelegate.server = server }
         }
-        .defaultSize(width: 1280, height: 840)
+        .defaultSize(width: 1320, height: 860)
         .commands {
             CommandGroup(after: .toolbar) {
                 Button("Reload Studio") { NotificationCenter.default.post(name: .reloadStudio, object: nil) }
                     .keyboardShortcut("r", modifiers: .command)
+                Divider()
+                ForEach(Array(MacRootView.sections.enumerated()), id: \.element) { index, section in
+                    Button(section.title) { environment.router.section = section }
+                        .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
+                }
+            }
+            CommandMenu("Create") {
+                CreateCommands(session: environment.session, router: environment.router)
             }
         }
 
         Settings {
             MacSettingsView()
-                .environmentObject(server)
-                .frame(width: 560)
+                .appEnvironment(environment)
+                .environment(server)
+                .tint(Theme.accent)
+                .frame(width: 600)
         }
+    }
+}
+
+/// The Create menu. Reads the session directly so items enable and disable as generation runs.
+private struct CreateCommands: View {
+    let session: CreateSession
+    let router: AppRouter
+
+    var body: some View {
+        Button("Generate") {
+            router.section = .create
+            Task { await session.generate() }
+        }
+        .keyboardShortcut(.return, modifiers: .command)
+        .disabled(!session.canGenerate)
+
+        Button("Stop") { session.stop() }
+            .keyboardShortcut(".", modifiers: .command)
+            .disabled(!session.isRunning)
+
+        Divider()
+
+        Button("Surprise Me") {
+            router.section = .create
+            session.prompt = PromptLibrary.surprisePrompt()
+        }
+        .keyboardShortcut("d", modifiers: [.command, .shift])
+
+        Button("Paste Base Image") {
+            router.section = .create
+            do {
+                if let image = try BaseImage.fromPasteboard() { session.baseImage = image }
+            } catch {
+                session.errorMessage = error.localizedDescription
+            }
+        }
+        .keyboardShortcut("v", modifiers: [.command, .shift])
+
+        Button("Remove Base Image") { session.baseImage = nil }
+            .disabled(session.baseImage == nil)
+
+        Divider()
+
+        Button("Random Seed") { session.randomizeSeed() }
+        Button("Reset Options to Defaults") { session.resetAdvanced() }
     }
 }
 
@@ -55,7 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// `Abo Adel --selftest-generate <model folder> <output.png> [base image]` generates one image (from the
+/// `Underss --selftest-generate <model folder> <output.png> [base image]` generates one image (from the
 /// base image when given) and quits.
 /// Lets the native Core ML path be checked from a terminal without clicking through the UI.
 enum SelfTest {

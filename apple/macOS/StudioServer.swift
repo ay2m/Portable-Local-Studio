@@ -1,10 +1,12 @@
 import Foundation
 import AppKit
+import Observation
 
 /// Starts and stops the studio's Node server (scripts/server/serve.cjs) and reports when it's reachable.
 /// If a server is already running on the port (for example from ./mac.sh), the app just uses it.
 @MainActor
-final class StudioServer: ObservableObject {
+@Observable
+final class StudioServer {
     enum State: Equatable {
         case stopped
         case starting
@@ -13,12 +15,12 @@ final class StudioServer: ObservableObject {
         case failed(String)
     }
 
-    @Published private(set) var state: State = .stopped
-    @Published private(set) var log: [String] = []
-    @Published var root: URL
+    private(set) var state: State = .stopped
+    private(set) var log: [String] = []
+    var root: URL
 
     let port: Int
-    private var process: Process?
+    @ObservationIgnored private var process: Process?
 
     static let rootDefaultsKey = "studioRoot"
 
@@ -38,6 +40,40 @@ final class StudioServer: ObservableObject {
     var isRunning: Bool {
         if case .running = state { return true }
         return false
+    }
+
+    /// True when the server was started outside the app (for example by ./mac.sh)
+    var isExternal: Bool {
+        if case .running(let external) = state { return external }
+        return false
+    }
+
+    /// This Mac's Wi-Fi/Ethernet address, for connecting from the iPhone app
+    var lanAddress: String? {
+        var address: String?
+        var interfaces: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&interfaces) == 0, let first = interfaces else { return nil }
+        defer { freeifaddrs(interfaces) }
+        for pointer in sequence(first: first, next: { $0.pointee.ifa_next }) {
+            let interface = pointer.pointee
+            guard let addr = interface.ifa_addr, addr.pointee.sa_family == UInt8(AF_INET) else { continue }
+            let name = String(cString: interface.ifa_name)
+            guard name.hasPrefix("en") else { continue }
+            var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+            if getnameinfo(addr, socklen_t(addr.pointee.sa_len), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 {
+                address = String(decoding: host.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
+                if name == "en0" { break }
+            }
+        }
+        return address
+    }
+
+    func openInBrowser() {
+        NSWorkspace.shared.open(webURL)
+    }
+
+    func clearLog() {
+        log.removeAll()
     }
 
     // MARK: Studio folder

@@ -18,7 +18,7 @@ SOURCE_DIR="$(dirname "$APPLE_DIR")/app/models"
 # Same test the app uses (ModelLibrary.isCoreMLStableDiffusion)
 is_coreml_model() {
   local d="$1"
-  [[ -d "$d/TextEncoder.mlmodelc" && -d "$d/VAEDecoder.mlmodelc" && -f "$d/vocab.json" && -f "$d/merges.txt" ]] || return 1
+  [[ ( -d "$d/TextEncoder.mlmodelc" || -d "$d/TextEncoder2.mlmodelc" ) && -d "$d/VAEDecoder.mlmodelc" && -f "$d/vocab.json" && -f "$d/merges.txt" ]] || return 1
   [[ -d "$d/Unet.mlmodelc" || ( -d "$d/UnetChunk1.mlmodelc" && -d "$d/UnetChunk2.mlmodelc" ) ]]
 }
 

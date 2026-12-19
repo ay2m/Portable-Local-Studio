@@ -1,985 +1,3753 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "%.1f s · seed %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%.1f ث · البذرة %@"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%.1f s · seed %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f ث · البذرة %@"
+          }
+        }
+      }
+    },
+    "%@ (%@) will be removed from this device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) بينحذف من هالجهاز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@) will be removed from this device."
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "shouldTranslate" : false
+    },
+    "%lld images · %@" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld صور · %@"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld صورة · %@"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صورة وحدة · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld صورة · %@"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صورتين · %@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا صور · %@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld image · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld images · %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld models · %@" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld موديلات · %@"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld موديل · %@"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "موديل واحد · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld موديل · %@"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "موديلين · %@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا موديلات · %@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld model · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld models · %@"
+                }
+              }
+            }
           }
         }
       }
     },
-    "%@ · %@": {
-      "shouldTranslate": false
+    "%lld of 75 tokens" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld من 75 رمز"
+          }
+        }
+      }
+    },
+    "192.168.1.20" : {
+      "shouldTranslate" : false
+    },
+    "3D render" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثلاثي الأبعاد"
+          }
+        }
+      }
+    },
+    "6-bit and palettized models are smaller and fit on iPhone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديلات 6-bit والمضغوطة أصغر وتشتغل على الآيفون"
+          }
+        }
+      }
+    },
+    "A folder with TextEncoder, Unet and VAEDecoder .mlmodelc, plus vocab.json and merges.txt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجلد فيه TextEncoder و Unet و VAEDecoder بصيغة ‎.mlmodelc، مع vocab.json و merges.txt"
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عن التطبيق"
+          }
+        }
+      }
+    },
+    "About %@ left" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باقي تقريبًا %@"
+          }
+        }
+      }
+    },
+    "Add a Core ML Stable Diffusion model to start creating." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف موديل Core ML Stable Diffusion عشان تبدأ تولّد."
+          }
+        }
+      }
+    },
+    "Add a CoreML model folder or .zip (for example cyberrealistic-6bit.coreml.zip) from the Files app. You can also copy model folders into this app from Finder on your Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف مجلد موديل CoreML أو ملف .zip (مثل cyberrealistic-6bit.coreml.zip) من تطبيق الملفات. وتقدر بعد تنسخ مجلدات الموديلات للتطبيق من Finder في الماك."
+          }
+        }
+      }
+    },
+    "Add a CoreML model folder or .zip, or unzip one into the studio's app/models folder." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف مجلد موديل CoreML أو ملف .zip، أو فك ضغطه داخل مجلد app/models في الاستوديو."
+          }
+        }
+      }
+    },
+    "Add a CoreML model folder or .zip, or unzip one into the studio's app/models folder. You can also drop one onto this window." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف مجلد موديل CoreML أو ملف .zip، أو فك ضغطه داخل مجلد app/models في الاستوديو. وتقدر بعد تسحبه وتفلته على هالنافذة."
+          }
+        }
+      }
+    },
+    "Add a model…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف موديل…"
+          }
+        }
+      }
+    },
+    "Add base image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صورة أساسية"
+          }
+        }
+      }
+    },
+    "Add guide picture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صورة توجيه"
+          }
+        }
+      }
+    },
+    "Add models" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة موديلات"
+          }
+        }
+      }
+    },
+    "Add to favorites" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف للمفضلة"
+          }
+        }
+      }
+    },
+    "Added by you" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضفته أنت"
+          }
+        }
+      }
+    },
+    "Adding the model…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نضيف الموديل…"
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان"
+          }
+        }
+      }
+    },
+    "AlUla rocks" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صخور العلا"
+          }
+        }
+      }
+    },
+    "All (automatic)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكل (تلقائي)"
+          }
+        }
+      }
+    },
+    "Anime" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنمي"
+          }
+        }
+      }
+    },
+    "Anyone on the same network can open the studio while it's shared this way, so only do it on networks you trust." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أي أحد على نفس الشبكة يقدر يفتح الاستوديو وهو مشارك كذا، فخلّها بس على شبكات تثق فيها."
+          }
+        }
+      }
+    },
+    "Apple Intelligence can't help with this idea. Try describing it differently." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ما يقدر يساعد في هالفكرة. جرّب توصفها بطريقة ثانية."
+          }
+        }
+      }
+    },
+    "Apple Intelligence doesn't support this language yet. Try English." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ما يدعم هاللغة للحين. جرّب بالإنجليزي."
+          }
+        }
+      }
+    },
+    "Apple Intelligence is busy. Try again in a moment." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence مشغول. جرّب بعد شوي."
+          }
+        }
+      }
+    },
+    "Arabian horse" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خيل عربي"
+          }
+        }
+      }
+    },
+    "Arabic coffee & dates" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قهوة عربية وتمر"
+          }
+        }
+      }
+    },
+    "Balanced" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوازن"
+          }
+        }
+      }
+    },
+    "Base image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة الأساسية"
+          }
+        }
+      }
+    },
+    "Before and after comparison" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقارنة قبل وبعد"
+          }
+        }
+      }
+    },
+    "Built in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدمج"
+          }
+        }
+      }
+    },
+    "CPU only" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المعالج فقط"
+          }
+        }
+      }
+    },
+    "Can be faster on Macs with a large GPU. Uses more power." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ممكن يكون أسرع على أجهزة الماك اللي فيها كرت شاشة قوي. يستهلك طاقة أكثر."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        }
+      }
+    },
+    "Chinese, Japanese, Korean" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صيني، ياباني، كوري"
+          }
+        }
+      }
+    },
+    "Choose PyTorch to recreate a picture from a PC tool with the same seed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر PyTorch عشان تعيد صورة سويتها بأداة على الكمبيوتر بنفس البذرة."
+          }
+        }
+      }
+    },
+    "Choose a model" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر موديل"
+          }
+        }
+      }
+    },
+    "Choose the Portable AI Studio folder in Settings (the folder that contains mac.sh)." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مجلد Portable AI Studio من الإعدادات (المجلد اللي فيه mac.sh)."
+          }
+        }
+      }
+    },
+    "Choose…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر…"
+          }
+        }
+      }
+    },
+    "Cinematic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سينمائي"
+          }
+        }
+      }
+    },
+    "Clay" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صلصال"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح"
+          }
+        }
+      }
+    },
+    "Clear all recent descriptions?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمسح كل الأوصاف الأخيرة؟"
+          }
+        }
+      }
+    },
+    "Clear history" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح السجل"
+          }
+        }
+      }
+    },
+    "Collapsed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مطوي"
+          }
+        }
+      }
+    },
+    "Compare" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قارن"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصل"
+          }
+        }
+      }
+    },
+    "ControlNet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ControlNet"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ"
+          }
+        }
+      }
+    },
+    "Copy Log" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ السجل"
+          }
+        }
+      }
+    },
+    "Copy address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ العنوان"
+          }
+        }
+      }
+    },
+    "Copy image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ الصورة"
+          }
+        }
+      }
+    },
+    "Copy prompt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ الوصف"
+          }
+        }
+      }
+    },
+    "Core ML (default)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Core ML (الافتراضي)"
+          }
+        }
+      }
+    },
+    "Couldn't reach the studio. Check that it's running with UAIS_HOST=0.0.0.0 and that both devices are on the same Wi-Fi." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما قدرنا نوصل للاستوديو. تأكد إنه شغّال مع UAIS_HOST=0.0.0.0 وإن الجهازين على نفس الواي فاي."
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ولّد"
+          }
+        }
+      }
+    },
+    "Create ${prompt} in ${style}" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوّ ${prompt} بستايل ${style}"
+          }
+        }
+      }
+    },
+    "Create Image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوّ صورة"
+          }
+        }
+      }
+    },
+    "Create Today's Idea" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوّ فكرة اليوم"
+          }
+        }
+      }
+    },
+    "Created" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاريخ الإنشاء"
+          }
+        }
+      }
+    },
+    "Creates a picture from a random idea." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسوي صورة من فكرة عشوائية."
+          }
+        }
+      }
+    },
+    "Creates a picture from today's idea." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسوي صورة من فكرة اليوم."
+          }
+        }
+      }
+    },
+    "Creates pictures entirely on this device with Core ML. Nothing you type or make leaves it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يولّد الصور كاملة على جهازك باستخدام Core ML. ولا شي تكتبه أو تسويه يطلع منه."
+          }
+        }
+      }
+    },
+    "Creates pictures on this device from your description." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسوي صور على جهازك من وصفك."
+          }
+        }
+      }
+    },
+    "Creating" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوليد"
+          }
+        }
+      }
+    },
+    "Creating your picture." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسوي صورتك."
+          }
+        }
+      }
+    },
+    "Cyrillic (Russian, Ukrainian…)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيريلي (روسي، أوكراني…)"
+          }
+        }
+      }
+    },
+    "DPM++ 2M (fast, recommended)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPM++ 2M (سريع، ننصح فيه)"
+          }
+        }
+      }
+    },
+    "DPM++ 2M Karras (sharper detail)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPM++ 2M Karras (تفاصيل أوضح)"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الافتراضي"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احذف"
+          }
+        }
+      }
+    },
+    "Delete %lld images?" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تحذف %lld صور؟"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تحذف %lld صورة؟"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تحذف صورة وحدة؟"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تحذف %lld صورة؟"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تحذف صورتين؟"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ما فيه صور للحذف"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld image?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld images?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete this image?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحذف هالصورة؟"
+          }
+        }
+      }
+    },
+    "Delete this model" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احذف هالموديل"
+          }
+        }
+      }
+    },
+    "Delete this model?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحذف هالموديل؟"
+          }
+        }
+      }
+    },
+    "Describe it, pick a style, then tap Generate." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصّفها، اختر ستايل، وبعدين اضغط ولّد."
+          }
+        }
+      }
+    },
+    "Describe the image…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصّف الصورة…"
+          }
+        }
+      }
+    },
+    "Describe your image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصّف صورتك"
+          }
+        }
+      }
+    },
+    "Description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصف"
+          }
+        }
+      }
+    },
+    "Descriptions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوصاف"
+          }
+        }
+      }
+    },
+    "Desert camp at night" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كشتة بالليل"
+          }
+        }
+      }
+    },
+    "Detailed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفصّل"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افصل"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        }
+      }
+    },
+    "Expanded" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفتوح"
+          }
+        }
+      }
+    },
+    "Falcon over Riyadh" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صقر فوق الرياض"
+          }
+        }
+      }
+    },
+    "Fantasy art" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فن خيالي"
+          }
+        }
+      }
+    },
+    "Fast" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سريع"
+          }
+        }
+      }
+    },
+    "Fastest and coolest on most iPhones, iPads and Apple silicon Macs. Recommended." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأسرع والأبرد على أغلب أجهزة الآيفون والآيباد وماكات Apple silicon. ننصح فيه."
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفضلة"
+          }
+        }
+      }
+    },
+    "Favorited" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بالمفضلة"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفضلة"
+          }
+        }
+      }
+    },
+    "File" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملف"
+          }
+        }
+      }
+    },
+    "Find the Mac's address in System Settings › Wi-Fi › Details (for example 192.168.1.20)." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلقى عنوان الماك في إعدادات النظام › الواي فاي › التفاصيل (مثلًا 192.168.1.20)."
+          }
+        }
+      }
+    },
+    "Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجلد"
+          }
+        }
+      }
+    },
+    "From a file…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من ملف…"
+          }
+        }
+      }
+    },
+    "From the studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من الاستوديو"
+          }
+        }
+      }
+    },
+    "Future city" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدينة المستقبل"
+          }
+        }
+      }
+    },
+    "GPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كرت الشاشة"
+          }
+        }
+      }
+    },
+    "Gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المعرض"
+          }
+        }
+      }
+    },
+    "Generate" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ولّد"
+          }
+        }
+      }
+    },
+    "Generate %lld images" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ولّد %lld صور"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ولّد %lld صورة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ولّد صورة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ولّد %lld صورة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ولّد صورتين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ولّد"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Generate %lld image"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Generate %lld images"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Generated image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورة مولّدة"
+          }
+        }
+      }
+    },
+    "Guidance" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الالتزام بالوصف"
+          }
+        }
+      }
+    },
+    "Guide type" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نوع التوجيه"
+          }
+        }
+      }
+    },
+    "Higher sticks closer to your description; lower is more creative." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل ما زاد يلتزم بوصفك أكثر، وكل ما قل يصير أبدع."
+          }
+        }
+      }
+    },
+    "How to connect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طريقة الاتصال"
+          }
+        }
+      }
+    },
+    "Image %lld of %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Image %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Image-to-image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من صورة لصورة"
+          }
+        }
+      }
+    },
+    "Images" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدد الصور"
+          }
+        }
+      }
+    },
+    "Isometric" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيزومتري"
+          }
+        }
+      }
+    },
+    "Keep both devices on the same Wi-Fi, enter the address above and tap Connect." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلّ الجهازين على نفس الواي فاي، اكتب العنوان فوق واضغط اتصل."
+          }
+        }
+      }
+    },
+    "Keep the same seed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبّت البذرة"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللغة"
+          }
+        }
+      }
+    },
+    "Lantern market" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوق الفوانيس"
+          }
+        }
+      }
+    },
+    "Large" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كبير"
+          }
+        }
+      }
+    },
+    "Latin (French, Spanish, German…)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاتيني (فرنسي، إسباني، ألماني…)"
+          }
+        }
+      }
+    },
+    "Lets Core ML decide. The first load can take longer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخلي Core ML يقرر. أول تحميل ممكن ياخذ وقت أطول."
+          }
+        }
+      }
+    },
+    "Line art" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسم خطوط"
+          }
+        }
+      }
+    },
+    "Load" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حمّل"
+          }
+        }
+      }
+    },
+    "Load the last model when the app opens" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حمّل آخر موديل لما ينفتح التطبيق"
+          }
+        }
+      }
+    },
+    "Load time" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقت التحميل"
+          }
+        }
+      }
+    },
+    "Loaded now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحمّل الحين"
+          }
+        }
+      }
+    },
+    "Loading %@…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشغّل %@…"
+          }
+        }
+      }
+    },
+    "Low keeps your picture; high repaints it more." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "القوة المنخفضة تحافظ على صورتك، والعالية تغيّرها أكثر."
+          }
+        }
+      }
+    },
+    "Low poly" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لو بولي"
+          }
+        }
+      }
+    },
+    "Mac Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استوديو الماك"
+          }
+        }
+      }
+    },
+    "Made on device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسوّاة على الجهاز"
+          }
+        }
+      }
+    },
+    "Magic prompt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصف السحري"
+          }
+        }
+      }
+    },
+    "Mark pictures you love with the heart to find them here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حط قلب على الصور اللي تحبها عشان تلقاها هنا."
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسط"
+          }
+        }
+      }
+    },
+    "Model" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديل"
+          }
+        }
+      }
+    },
+    "Models" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديلات"
+          }
+        }
+      }
+    },
+    "Models with a VAEEncoder can also start from a picture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديلات اللي فيها VAEEncoder تقدر تبدأ من صورة"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزيد"
+          }
+        }
+      }
+    },
+    "More options" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خيارات أكثر"
+          }
+        }
+      }
+    },
+    "More steps add detail but take longer. 20 is a good start." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطوات أكثر تعطي تفاصيل أكثر بس تاخذ وقت أطول. 20 بداية زينة."
+          }
+        }
+      }
+    },
+    "Multilingual" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متعدد اللغات"
+          }
+        }
+      }
+    },
+    "NVIDIA GPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كرت NVIDIA"
+          }
+        }
+      }
+    },
+    "Neon" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نيون"
+          }
+        }
+      }
+    },
+    "Neural Engine" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحرك العصبي"
+          }
+        }
+      }
+    },
+    "Newest first" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأحدث أولًا"
+          }
+        }
+      }
+    },
+    "Next image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة التالية"
+          }
+        }
+      }
+    },
+    "No details were saved with this image." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما انحفظت تفاصيل مع هالصورة."
+          }
+        }
+      }
+    },
+    "No favorites yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه مفضلة للحين"
+          }
+        }
+      }
+    },
+    "No images yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه صور للحين"
+          }
+        }
+      }
+    },
+    "No model loaded" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه موديل محمّل"
+          }
+        }
+      }
+    },
+    "No models yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه موديلات للحين"
+          }
+        }
+      }
+    },
+    "No style" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون ستايل"
+          }
+        }
+      }
+    },
+    "Node.js wasn't found. Run the one-time setup; it downloads a private copy." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما لقينا Node.js. شغّل التجهيز أول مرة وهو ينزّل نسخة خاصة."
+          }
+        }
+      }
+    },
+    "Nothing here yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه شي للحين"
+          }
+        }
+      }
+    },
+    "Nothing logged yet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه شي بالسجل للحين."
+          }
+        }
+      }
+    },
+    "Number of images" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدد الصور"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمام"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مطفي"
+          }
+        }
+      }
+    },
+    "Oil painting" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسم زيتي"
+          }
+        }
+      }
+    },
+    "Old Diriyah" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدرعية القديمة"
+          }
+        }
+      }
+    },
+    "Oldest first" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأقدم أولًا"
+          }
+        }
+      }
+    },
+    "On the Mac, open Terminal in the studio folder and run: UAIS_HOST=0.0.0.0 ./mac.sh" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الماك، افتح الترمنال في مجلد الاستوديو وشغّل: UAIS_HOST=0.0.0.0 ./mac.sh"
+          }
+        }
+      }
+    },
+    "On this device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على هالجهاز"
+          }
+        }
+      }
+    },
+    "One-time setup needed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبيله تجهيز أول مرة"
+          }
+        }
+      }
+    },
+    "Open Create" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح التوليد"
+          }
+        }
+      }
+    },
+    "Open Folder in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح المجلد في Finder"
+          }
+        }
+      }
+    },
+    "Open Gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح المعرض"
+          }
+        }
+      }
+    },
+    "Open Models Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح مجلد الموديلات"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح الإعدادات"
+          }
+        }
+      }
+    },
+    "Open in Browser" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح في المتصفح"
+          }
+        }
+      }
+    },
+    "Open in Safari" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح في سفاري"
+          }
+        }
+      }
+    },
+    "Optional: start from your own picture and let the model change it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختياري: ابدأ من صورتك الخاصة وخلّ الموديل يعدّل عليها."
+          }
+        }
+      }
+    },
+    "PNDM (classic, needs 40+ steps)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PNDM (الكلاسيكي، يحتاج 40 خطوة أو أكثر)"
+          }
+        }
+      }
+    },
+    "Palettized" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مضغوط"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لصق"
+          }
+        }
+      }
+    },
+    "Paste Base Image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصق الصورة الأساسية"
+          }
+        }
+      }
+    },
+    "Performance" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأداء"
+          }
+        }
+      }
+    },
+    "Photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورة واقعية"
+          }
+        }
+      }
+    },
+    "Pick a guide type to steer the composition with a picture, like edges, depth or a pose." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر نوع توجيه عشان توجّه تكوين الصورة بصورة ثانية، مثل الحواف أو العمق أو الوقفة."
+          }
+        }
+      }
+    },
+    "Pick a model first." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر موديل أول."
+          }
+        }
+      }
+    },
+    "Pick a random seed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر بذرة عشوائية"
+          }
+        }
+      }
+    },
+    "Pictures" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصور"
+          }
+        }
+      }
+    },
+    "Pictures folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجلد الصور"
+          }
+        }
+      }
+    },
+    "Pictures you create are saved here automatically." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصور اللي تسويها تنحفظ هنا تلقائيًا."
+          }
+        }
+      }
+    },
+    "Pixel art" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بكسل آرت"
+          }
+        }
+      }
+    },
+    "Play a sound when pictures are ready" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل صوت لما تجهز الصور"
+          }
+        }
+      }
+    },
+    "Polaroid" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بولارويد"
+          }
+        }
+      }
+    },
+    "Portrait" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بورتريه"
+          }
+        }
+      }
+    },
+    "Portrait in a shemagh" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بورتريه بالشماغ"
+          }
+        }
+      }
+    },
+    "Previous image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة السابقة"
+          }
+        }
+      }
+    },
+    "Put ControlNet models in a controlnet folder inside the model folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حط موديلات ControlNet في مجلد اسمه controlnet داخل مجلد الموديل"
+          }
+        }
+      }
+    },
+    "PyTorch CPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PyTorch CPU"
+          }
+        }
+      }
+    },
+    "Random" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عشوائي"
+          }
+        }
+      }
+    },
+    "Random Seed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بذرة عشوائية"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأخيرة"
+          }
+        }
+      }
+    },
+    "Recent descriptions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوصاف الأخيرة"
+          }
+        }
+      }
+    },
+    "Recent images" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر الصور"
+          }
+        }
+      }
+    },
+    "Red Sea reef" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شعاب البحر الأحمر"
+          }
+        }
+      }
+    },
+    "Refine the details" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسّن التفاصيل"
+          }
+        }
+      }
+    },
+    "Refiner" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحسّن"
+          }
+        }
+      }
+    },
+    "Refiner starts at" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحسّن يبدأ عند"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث"
+          }
+        }
+      }
+    },
+    "Reload" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تحميل"
+          }
+        }
+      }
+    },
+    "Reload Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدّث الاستوديو"
+          }
+        }
+      }
+    },
+    "Reload the model to apply" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعد تحميل الموديل عشان يتطبق"
+          }
+        }
+      }
+    },
+    "Remix" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعد التوليد"
+          }
+        }
+      }
+    },
+    "Remove Base Image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيل الصورة الأساسية"
+          }
+        }
+      }
+    },
+    "Remove base image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احذف الصورة الأساسية"
+          }
+        }
+      }
+    },
+    "Remove from favorites" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيل من المفضلة"
+          }
+        }
+      }
+    },
+    "Remove from saved" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيل من المحفوظة"
+          }
+        }
+      }
+    },
+    "Remove guide picture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيل صورة التوجيه"
+          }
+        }
+      }
+    },
+    "Reset Options to Defaults" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجّع الخيارات للافتراضي"
+          }
+        }
+      }
+    },
+    "Reset to defaults" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجّع الافتراضي"
+          }
+        }
+      }
+    },
+    "Restart" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعد التشغيل"
+          }
+        }
+      }
+    },
+    "Retro poster" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوستر قديم"
+          }
+        }
+      }
+    },
+    "Reuse seed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم نفس البذرة"
+          }
+        }
+      }
+    },
+    "Rewrites your idea as a detailed English prompt with Apple Intelligence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعيد كتابة فكرتك كوصف إنجليزي مفصّل باستخدام Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Run Setup in Terminal" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل التجهيز في الترمنال"
+          }
+        }
+      }
+    },
+    "Run models on" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل الموديلات على"
+          }
+        }
+      }
+    },
+    "Runs on" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشتغل على"
+          }
+        }
+      }
+    },
+    "SDXL models make 1024-pixel pictures; they need a Mac or a recent iPad with plenty of memory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موديلات SDXL تطلع صور بدقة 1024 بكسل، وتحتاج ماك أو آيباد حديث فيه ذاكرة كبيرة"
+          }
+        }
+      }
+    },
+    "Sampler" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طريقة التوليد"
+          }
+        }
+      }
+    },
+    "Save every picture to the gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ كل صورة في المعرض"
+          }
+        }
+      }
+    },
+    "Save this description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ هالوصف"
+          }
+        }
+      }
+    },
+    "Save to Photos" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ في الصور"
+          }
+        }
+      }
+    },
+    "Save to gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ في المعرض"
+          }
+        }
+      }
+    },
+    "Saved descriptions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوصاف المحفوظة"
+          }
+        }
+      }
+    },
+    "Saved descriptions. Swipe or right-click one to remove it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوصاف المحفوظة. اسحب أو اضغط بالزر اليمين على أي وصف عشان تشيله."
+          }
+        }
+      }
+    },
+    "Saved to the gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انحفظت في المعرض"
+          }
+        }
+      }
+    },
+    "Search descriptions, models, seeds" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث بالوصف أو الموديل أو البذرة"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الكل"
+          }
+        }
+      }
+    },
+    "Seed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البذرة"
+          }
+        }
+      }
+    },
+    "Seed %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البذرة %@"
+          }
+        }
+      }
+    },
+    "Seed compatibility" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توافق البذرة"
+          }
+        }
+      }
+    },
+    "Select" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديد"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدد الكل"
+          }
+        }
+      }
+    },
+    "Select None" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء التحديد"
+          }
+        }
+      }
+    },
+    "Server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السيرفر"
+          }
+        }
+      }
+    },
+    "Server log" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجل السيرفر"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعدادات"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة"
+          }
+        }
+      }
+    },
+    "Share card" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بطاقة مشاركة"
+          }
+        }
+      }
+    },
+    "Share or save" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شارك أو احفظ"
+          }
+        }
+      }
+    },
+    "Show Models in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الموديلات في Finder"
+          }
+        }
+      }
+    },
+    "Show Pictures in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الصور في Finder"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرضه في Finder"
+          }
+        }
+      }
+    },
+    "Show only favorites" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض المفضلة بس"
+          }
+        }
+      }
+    },
+    "Show the picture while it's being made" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الصورة وهي تتولّد"
+          }
+        }
+      }
+    },
+    "Shows the pictures you've made." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض الصور اللي سويتها."
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المقاس"
+          }
+        }
+      }
+    },
+    "Slowest, but works everywhere. Useful for troubleshooting." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأبطأ، بس يشتغل على كل شي. مفيد لحل المشاكل."
+          }
+        }
+      }
     },
-    "192.168.1.20": {
-      "shouldTranslate": false
+    "Small" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صغير"
+          }
+        }
+      }
     },
-    "Add a CoreML model folder or .zip (for example cyberrealistic-6bit.coreml.zip) from the Files app. You can also copy model folders into this app from Finder on your Mac.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف مجلد موديل CoreML أو ملف .zip (مثل cyberrealistic-6bit.coreml.zip) من تطبيق الملفات. وتقدر بعد تنسخ مجلدات الموديلات للتطبيق من Finder في الماك."
+    "Something went wrong" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صار شي غلط"
           }
         }
       }
     },
-    "Add a CoreML model folder or .zip, or unzip one into the studio's app/models folder.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف مجلد موديل CoreML أو ملف .zip، أو فك ضغطه داخل مجلد app/models في الاستوديو."
+    "Sort" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترتيب"
           }
         }
       }
     },
-    "Add a model…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف موديل…"
+    "Start" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل"
           }
         }
       }
     },
-    "Add base image": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف صورة أساسية"
+    "Start Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل الاستوديو"
           }
         }
       }
     },
-    "Adding the model…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نضيف الموديل…"
+    "Start it to chat, generate, transcribe and more. Create works without it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّله عشان تسولف وتولّد وتفرّغ الصوت وأكثر. صفحة التوليد تشتغل بدونه."
           }
         }
       }
     },
-    "Address": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العنوان"
+    "Start the studio when the app opens" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل الاستوديو أول ما يفتح التطبيق"
           }
         }
       }
     },
-    "Anyone on the same network can open the studio while it's shared this way, so only do it on networks you trust.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أي أحد على نفس الشبكة يقدر يفتح الاستوديو وهو مشارك كذا، فخلّها بس على شبكات تثق فيها."
+    "Starting from your picture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نبدأ من صورتك"
           }
         }
       }
     },
-    "Arabic coffee & dates": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قهوة عربية وتمر"
+    "Starting the studio…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشغّل الاستوديو…"
           }
         }
       }
     },
-    "Cancel": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إلغاء"
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطوة %lld من %lld"
           }
         }
       }
     },
-    "Choose a model": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر موديل"
+    "Steps" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطوات"
           }
         }
       }
     },
-    "Choose the Portable AI Studio folder in Settings (the folder that contains mac.sh).": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر مجلد Portable AI Studio من الإعدادات (المجلد اللي فيه mac.sh)."
+    "Steps: %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطوات: %lld"
           }
         }
       }
     },
-    "Choose…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر…"
+    "Sticker" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستيكر"
           }
         }
       }
     },
-    "Connect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اتصل"
+    "Stop" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقّف"
           }
         }
       }
     },
-    "Couldn't reach the studio. Check that it's running with UAIS_HOST=0.0.0.0 and that both devices are on the same Wi-Fi.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما قدرنا نوصل للاستوديو. تأكد إنه شغّال مع UAIS_HOST=0.0.0.0 وإن الجهازين على نفس الواي فاي."
+    "Stopped." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقّفناه."
           }
         }
       }
     },
-    "Create": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ولّد"
+    "Storage" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التخزين"
           }
         }
       }
     },
-    "Delete": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احذف"
+    "Strength" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "القوة"
           }
         }
       }
     },
-    "Delete this model": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احذف هالموديل"
+    "Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو"
           }
         }
       }
     },
-    "Describe the image…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وصّف الصورة…"
+    "Studio failed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو تعطّل"
           }
         }
       }
     },
-    "Desert camp at night": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كشتة بالليل"
+    "Studio folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجلد الاستوديو"
           }
         }
       }
     },
-    "Disconnect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افصل"
+    "Studio needs setup" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو يحتاج تجهيز"
           }
         }
       }
     },
-    "Done": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم"
+    "Studio off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو طافي"
           }
         }
       }
     },
-    "Falcon over Riyadh": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صقر فوق الرياض"
+    "Studio running" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو شغّال"
           }
         }
       }
     },
-    "Find the Mac's address in System Settings › Wi-Fi › Details (for example 192.168.1.20).": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تلقى عنوان الماك في إعدادات النظام › الواي فاي › التفاصيل (مثلًا 192.168.1.20)."
+    "Studio starting…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو يشتغل…"
           }
         }
       }
     },
-    "Folder": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المجلد"
+    "Style" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الستايل"
           }
         }
       }
     },
-    "From a file…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "من ملف…"
+    "Surprise Me" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فاجئني"
           }
         }
       }
     },
-    "Generate": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ولّد"
+    "Surprise me" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فاجئني"
           }
         }
       }
     },
-    "Generated image": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صورة مولّدة"
+    "Tap the star to save a description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط النجمة عشان تحفظ الوصف"
           }
         }
       }
     },
-    "Guidance: %.1f": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الالتزام بالوصف: %.1f"
+    "Text encoder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مُرمّز النص"
           }
         }
       }
     },
-    "Higher sticks closer to your description; lower is more creative.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كل ما زاد يلتزم بوصفك أكثر، وكل ما قل يصير أبدع."
+    "That address doesn't look right. Try something like 192.168.1.20" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان شكله مو صحيح. جرّب شي مثل 192.168.1.20"
           }
         }
       }
     },
-    "How to connect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "طريقة الاتصال"
+    "That file couldn't be read as an image." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما قدرنا نقرأ هذا الملف كصورة."
           }
         }
       }
     },
-    "Keep both devices on the same Wi-Fi, enter the address above and tap Connect.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خلّ الجهازين على نفس الواي فاي، اكتب العنوان فوق واضغط اتصل."
+    "That idea is too long. Try a shorter one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفكرة طويلة مرة. جرّب وحدة أقصر."
           }
         }
       }
     },
-    "Language": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اللغة"
+    "The app follows your Mac's language. To use Arabic just for this app, go to System Settings › General › Language & Region › Applications." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق يمشي على لغة الماك. إذا تبي العربي لهالتطبيق بس، روح إعدادات النظام › عام › اللغة والمنطقة › التطبيقات."
           }
         }
       }
     },
-    "Loading %@…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نشغّل %@…"
+    "The app follows your iPhone's language. To use Arabic just for this app, open the Settings app › Apps › %@ › Language." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق يمشي على لغة جوالك. عشان تستخدم العربي لهالتطبيق بس، افتح الإعدادات › التطبيقات › %@ › اللغة."
           }
         }
       }
     },
-    "Low keeps your picture; high repaints it more.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "القوة المنخفضة تحافظ على صورتك، والعالية تغيّرها أكثر."
+    "The first load prepares the model for the Neural Engine and can take a few minutes. After that it's quick." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أول تشغيل يجهّز الموديل للـ Neural Engine وممكن ياخذ كم دقيقة. بعدها يصير سريع."
           }
         }
       }
     },
-    "Mac Studio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استوديو الماك"
+    "The model finished without an image. Try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديل خلّص بدون صورة. جرّب مرة ثانية."
           }
         }
       }
     },
-    "More options": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خيارات أكثر"
+    "The model only reads the first 75 tokens. Words after that are ignored." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديل يقرأ أول 75 رمز بس. الكلام اللي بعدها ما ينحسب."
           }
         }
       }
     },
-    "More steps add detail but take longer. 20 is a good start.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خطوات أكثر تعطي تفاصيل أكثر بس تاخذ وقت أطول. 20 بداية زينة."
+    "The model reads English best." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديل يفهم الإنجليزي أحسن."
           }
         }
       }
     },
-    "No models yet": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما فيه موديلات للحين"
+    "The model reloads with this ControlNet when you generate." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموديل بيتحمّل من جديد مع هالـ ControlNet لما تولّد."
           }
         }
       }
     },
-    "Node.js wasn't found. Run the one-time setup; it downloads a private copy.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما لقينا Node.js. شغّل التجهيز أول مرة وهو ينزّل نسخة خاصة."
+    "The picture keeps its layout while your description sets the content and style." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة تحافظ على تكوينها، ووصفك يحدد المحتوى والستايل."
           }
         }
       }
     },
-    "OK": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تمام"
+    "The refiner sharpens the last part of the steps. Later means a lighter touch." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحسّن يوضّح آخر جزء من الخطوات. كل ما تأخر صار تأثيره أخف."
           }
         }
       }
     },
-    "Old Diriyah": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدرعية القديمة"
+    "The same seed and settings give the same picture, so you can tweak the description step by step." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفس البذرة ونفس الإعدادات تطلع نفس الصورة، فتقدر تعدّل الوصف خطوة بخطوة."
           }
         }
       }
     },
-    "On the Mac, open Terminal in the studio folder and run: UAIS_HOST=0.0.0.0 ./mac.sh": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "في الماك، افتح الترمنال في مجلد الاستوديو وشغّل: UAIS_HOST=0.0.0.0 ./mac.sh"
+    "The studio couldn't start" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو ما اشتغل"
           }
         }
       }
     },
-    "One-time setup needed": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يبيله تجهيز أول مرة"
+    "The studio hasn't been set up on this Mac yet. Run the one-time setup, then start it again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو للحين ما تجهّز على هالماك. شغّل التجهيز أول مرة، وبعدين شغّله من جديد."
           }
         }
       }
     },
-    "Open Models Folder": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح مجلد الموديلات"
+    "The studio is off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو طافي"
           }
         }
       }
     },
-    "Optional: start from your own picture and let the model change it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختياري: ابدأ من صورتك الخاصة وخلّ الموديل يعدّل عليها."
+    "The studio server didn't answer within a minute. See the log for details." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيرفر الاستوديو ما رد خلال دقيقة. شوف السجل للتفاصيل."
           }
         }
       }
     },
-    "Pick a model first.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر موديل أول."
+    "The studio server stopped while starting. See the log for details." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيرفر الاستوديو وقف وهو يشتغل. شوف السجل للتفاصيل."
           }
         }
       }
     },
-    "Portrait in a shemagh": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بورتريه بالشماغ"
+    "They will be removed from this device. This can't be undone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بتنحذف من هالجهاز. وما تقدر ترجعها."
           }
         }
       }
     },
-    "Quick Create": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "توليد سريع"
+    "Things to avoid" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أشياء ما تبيها"
           }
         }
       }
     },
-    "Random": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عشوائي"
+    "This Mac on Wi-Fi" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالماك على الواي فاي"
           }
         }
       }
     },
-    "Recent images": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آخر الصور"
+    "This folder doesn't contain the studio. Choose the folder that has mac.sh in it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالمجلد ما فيه الاستوديو. اختر المجلد اللي فيه mac.sh."
           }
         }
       }
     },
-    "Reload Studio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حدّث الاستوديو"
+    "This image was deleted" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالصورة انحذفت"
           }
         }
       }
     },
-    "Remove base image": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احذف الصورة الأساسية"
+    "This isn't a CoreML Stable Diffusion model. Pick a folder (or .zip) that contains TextEncoder.mlmodelc, Unet.mlmodelc, VAEDecoder.mlmodelc, vocab.json and merges.txt." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا مو موديل CoreML Stable Diffusion. اختر مجلد (أو .zip) فيه TextEncoder.mlmodelc و Unet.mlmodelc و VAEDecoder.mlmodelc و vocab.json و merges.txt."
           }
         }
       }
     },
-    "Restart": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أعد التشغيل"
+    "This model can't start from a picture because it has no VAEEncoder.mlmodelc. Remove the base image or pick a model that includes one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الموديل ما يقدر يبدأ من صورة لأنه ما فيه VAEEncoder.mlmodelc. احذف الصورة الأساسية أو اختر موديل فيه."
           }
         }
       }
     },
-    "Reuse seed": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استخدم نفس البذرة"
+    "This model has no VAEEncoder, so it can't start from a picture." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الموديل ما فيه VAEEncoder، فما يقدر يبدأ من صورة."
           }
         }
       }
     },
-    "Run Setup in Terminal": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شغّل التجهيز في الترمنال"
+    "This model reads English. Translate your description for better results." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالموديل يقرأ إنجليزي. ترجم وصفك عشان تطلع نتيجة أحسن."
           }
         }
       }
     },
-    "Seed": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البذرة"
+    "This takes a few seconds." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاخذ كم ثانية."
           }
         }
       }
     },
-    "Server": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السيرفر"
+    "Thumbnail size" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حجم المصغرات"
           }
         }
       }
     },
-    "Share or save": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شارك أو احفظ"
+    "Time" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوقت"
           }
         }
       }
     },
-    "Show in Finder": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اعرضه في Finder"
+    "To use the studio from your iPhone, run UAIS_HOST=0.0.0.0 ./mac.sh in Terminal and enter this Mac's address in the iPhone app." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عشان تستخدم الاستوديو من الآيفون، شغّل UAIS_HOST=0.0.0.0 ./mac.sh في الترمنال واكتب عنوان هالماك في تطبيق الآيفون."
           }
         }
       }
     },
-    "Something went wrong": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صار شي غلط"
+    "Today's Idea" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فكرة اليوم"
           }
         }
       }
     },
-    "Start": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شغّل"
+    "Today's idea" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فكرة اليوم"
           }
         }
       }
     },
-    "Start Studio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شغّل الاستوديو"
+    "Tokens used (the model reads up to 75)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرموز المستخدمة (الموديل يقرأ لين 75)"
           }
         }
       }
     },
-    "Start it to chat, generate, transcribe and more. Quick Create works without it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شغّله عشان تسولف وتولّد وتفرّغ الصوت وأكثر. التوليد السريع يشتغل بدونه."
+    "Too long: %lld of 75 tokens" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طويل مرة: %lld من 75 رمز"
           }
         }
       }
     },
-    "Start the studio when the app opens": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شغّل الاستوديو أول ما يفتح التطبيق"
+    "Translate to English" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجم للإنجليزي"
           }
         }
       }
     },
-    "Starting from your picture": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نبدأ من صورتك"
+    "Translation isn't available right now." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترجمة مو متوفرة الحين."
           }
         }
       }
     },
-    "Starting the studio…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نشغّل الاستوديو…"
+    "Try Again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب مرة ثانية"
           }
         }
       }
     },
-    "Step %lld of %lld": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خطوة %lld من %lld"
+    "Type" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النوع"
           }
         }
       }
     },
-    "Steps: %lld": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخطوات: %lld"
+    "Type a rough idea; Apple Intelligence adds the details." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب فكرة بسيطة، وApple Intelligence يضيف التفاصيل."
           }
         }
       }
     },
-    "Stop": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وقّف"
+    "Unload to free memory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فك التحميل عشان تفضي الذاكرة"
           }
         }
       }
     },
-    "Stopped.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وقّفناه."
+    "Updates every few steps. Makes each picture a little slower and uses more memory." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتحدث كل كم خطوة. تبطّئ كل صورة شوي وتستهلك ذاكرة أكثر."
           }
         }
       }
     },
-    "Strength: %.2f": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "القوة: %.2f"
+    "Use This Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم هالمجلد"
           }
         }
       }
     },
-    "Studio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستوديو"
+    "Use a black picture with white lines (an edge map or a sketch)." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم صورة سوداء فيها خطوط بيضاء (خريطة حواف أو اسكتش)."
           }
         }
       }
     },
-    "Studio folder": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مجلد الاستوديو"
+    "Use a depth map: near is bright, far is dark." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم خريطة عمق: القريب فاتح والبعيد غامق."
           }
         }
       }
     },
-    "That address doesn't look right. Try something like 192.168.1.20": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العنوان شكله مو صحيح. جرّب شي مثل 192.168.1.20"
+    "Use a guide picture made for this ControlNet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم صورة توجيه مسوّاة لهالـ ControlNet."
           }
         }
       }
     },
-    "That file couldn't be read as an image.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما قدرنا نقرأ هذا الملف كصورة."
+    "Use a pose skeleton picture." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم صورة هيكل الوقفة."
           }
         }
       }
     },
-    "The app follows your Mac's language. To use Arabic just for this app, go to System Settings › General › Language & Region › Applications.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التطبيق يمشي على لغة الماك. إذا تبي العربي لهالتطبيق بس، روح إعدادات النظام › عام › اللغة والمنطقة › التطبيقات."
+    "Use as base" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدمها كأساس"
           }
         }
       }
     },
-    "The first load prepares the model for the Neural Engine and can take a few minutes. After that it's quick.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أول تشغيل يجهّز الموديل للـ Neural Engine وممكن ياخذ كم دقيقة. بعدها يصير سريع."
+    "Use the base image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم الصورة الأساسية"
           }
         }
       }
     },
-    "The model finished without an image. Try again.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الموديل خلّص بدون صورة. جرّب مرة ثانية."
+    "Uses Apple's on-device multilingual text encoder. The model reloads the first time." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم مُرمّز النصوص متعدد اللغات من Apple على جهازك. الموديل يتحمّل من جديد أول مرة."
           }
         }
       }
     },
-    "The studio couldn't start": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستوديو ما اشتغل"
+    "Variations" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنويعات"
           }
         }
       }
     },
-    "The studio hasn't been set up on this Mac yet. Run the one-time setup, then start it again.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستوديو للحين ما تجهّز على هالماك. شغّل التجهيز أول مرة، وبعدين شغّله من جديد."
+    "Version %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدار %@"
           }
         }
       }
     },
-    "The studio is off": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستوديو طافي"
+    "Vibrate when pictures are ready" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اهتز لما تجهز الصور"
           }
         }
       }
     },
-    "The studio server didn't answer within a minute. See the log for details.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سيرفر الاستوديو ما رد خلال دقيقة. شوف السجل للتفاصيل."
+    "View options" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خيارات العرض"
           }
         }
       }
     },
-    "The studio server stopped while starting. See the log for details.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سيرفر الاستوديو وقف وهو يشتغل. شوف السجل للتفاصيل."
+    "Watercolor" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ألوان مائية"
           }
         }
       }
     },
-    "Things to avoid": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أشياء ما تبيها"
+    "What makes a model work here" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وش يخلي الموديل يشتغل هنا"
           }
         }
       }
     },
-    "This folder doesn't contain the studio. Choose the folder that has mac.sh in it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هالمجلد ما فيه الاستوديو. اختر المجلد اللي فيه mac.sh."
+    "What should the picture show?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وش تبي الصورة تعرض؟"
           }
         }
       }
     },
-    "This isn't a CoreML Stable Diffusion model. Pick a folder (or .zip) that contains TextEncoder.mlmodelc, Unet.mlmodelc, VAEDecoder.mlmodelc, vocab.json and merges.txt.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هذا مو موديل CoreML Stable Diffusion. اختر مجلد (أو .zip) فيه TextEncoder.mlmodelc و Unet.mlmodelc و VAEDecoder.mlmodelc و vocab.json و merges.txt."
+    "What should we create today?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وش نتخيّل اليوم؟"
           }
         }
       }
     },
-    "This model can't start from a picture because it has no VAEEncoder.mlmodelc. Remove the base image or pick a model that includes one.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هذا الموديل ما يقدر يبدأ من صورة لأنه ما فيه VAEEncoder.mlmodelc. احذف الصورة الأساسية أو اختر موديل فيه."
+    "Write in another language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب بلغة ثانية"
           }
         }
       }
     },
-    "This model has no VAEEncoder, so it can't start from a picture.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هذا الموديل ما فيه VAEEncoder، فما يقدر يبدأ من صورة."
+    "Write in the language you picked below." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب باللغة اللي اخترتها تحت."
           }
         }
       }
     },
-    "This takes a few seconds.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تاخذ كم ثانية."
+    "Write the description in English for the best results." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب الوصف بالإنجليزي عشان تطلع النتيجة أحسن."
           }
         }
       }
     },
-    "To use the studio from your iPhone, run UAIS_HOST=0.0.0.0 ./mac.sh in Terminal and enter this Mac's address in the iPhone app.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عشان تستخدم الاستوديو من الآيفون، شغّل UAIS_HOST=0.0.0.0 ./mac.sh في الترمنال واكتب عنوان هالماك في تطبيق الآيفون."
+    "Write your idea in Arabic; Apple Intelligence writes the English prompt." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب فكرتك بالعربي، وApple Intelligence يكتب الوصف بالإنجليزي."
           }
         }
       }
     },
-    "Try Again": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جرّب مرة ثانية"
+    "Writing system" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نظام الكتابة"
           }
         }
       }
     },
-    "Use This Folder": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استخدم هالمجلد"
+    "Writing… tap to stop" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يكتب… اضغط عشان توقف"
           }
         }
       }
     },
-    "What should we create today?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وش نتخيّل اليوم؟"
+    "You already have a model called %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندك موديل بنفس الاسم %@."
           }
         }
       }
     },
-    "Write the description in English for the best results.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اكتب الوصف بالإنجليزي عشان تطلع النتيجة أحسن."
+    "You can also drop a picture here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقدر بعد تسحب صورة وتفلتها هنا."
           }
         }
       }
     },
-    "You already have a model called %@.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عندك موديل بنفس الاسم %@."
+    "Your Mac's address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان الماك حقك"
           }
         }
       }
     },
-    "Your Mac's address": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عنوان الماك حقك"
+    "Your picture appears here" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورتك بتطلع هنا"
           }
         }
       }
     },
-    "blurry, low quality…": {
-      "shouldTranslate": false
+    "blurry, low quality…" : {
+      "shouldTranslate" : false
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
