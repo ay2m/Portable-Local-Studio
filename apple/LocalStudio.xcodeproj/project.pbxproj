@@ -636,7 +636,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "$(inherited)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.underess.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flygaca.underss.widgets;
 				PRODUCT_NAME = UnderssWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -719,7 +719,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.underess;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flygaca.underss;
 				PRODUCT_NAME = Underss;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -738,7 +738,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.underess;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flygaca.underss;
 				PRODUCT_NAME = Underss;
 				SDKROOT = macosx;
 			};
@@ -826,7 +826,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.underess;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flygaca.underss;
 				PRODUCT_NAME = Underss;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -845,7 +845,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.underess;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flygaca.underss;
 				PRODUCT_NAME = Underss;
 				SDKROOT = macosx;
 			};
@@ -862,7 +862,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "$(inherited)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.underess.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flygaca.underss.widgets;
 				PRODUCT_NAME = UnderssWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

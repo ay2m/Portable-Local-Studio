@@ -29,7 +29,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.underess</string>
+			<string>com.flygaca.underss</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>underss</string>

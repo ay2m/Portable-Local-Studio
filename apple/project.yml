@@ -2,7 +2,7 @@
 # The checked-in LocalStudio.xcodeproj is generated from this file:  cd apple && xcodegen
 name: LocalStudio
 options:
-  bundleIdPrefix: com.underess
+  bundleIdPrefix: com.flygaca
   developmentLanguage: en
   createIntermediateGroups: true
   deploymentTarget:
@@ -67,7 +67,7 @@ targets:
         com.apple.security.app-sandbox: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.underess
+        PRODUCT_BUNDLE_IDENTIFIER: com.flygaca.underss
         PRODUCT_NAME: Underss
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -113,7 +113,7 @@ targets:
         NSSupportsLiveActivities: true
         # underss:// links opened by the widgets
         CFBundleURLTypes:
-          - CFBundleURLName: com.underess
+          - CFBundleURLName: com.flygaca.underss
             CFBundleURLSchemes: [underss]
     entitlements:
       path: iOS/LocalStudio.entitlements
@@ -122,7 +122,7 @@ targets:
         com.apple.developer.kernel.increased-memory-limit: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.underess
+        PRODUCT_BUNDLE_IDENTIFIER: com.flygaca.underss
         PRODUCT_NAME: Underss
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -144,7 +144,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.underess.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.flygaca.underss.widgets
         PRODUCT_NAME: UnderssWidgets
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
