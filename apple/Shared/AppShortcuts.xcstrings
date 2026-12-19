@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Create a ${style} image in ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52,6 +53,7 @@
       }
     },
     "Make a picture with ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -62,6 +64,7 @@
       }
     },
     "Make something random with ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -92,6 +95,7 @@
       }
     },
     "Show my pictures in ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {

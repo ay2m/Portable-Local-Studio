@@ -1,7 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {},
+    "" : {
+
+    },
+    "“%@” runs on this device with a small model. Download it once, then it works offline." : {
+
+    },
     "%.1f s · seed %@" : {
       "localizations" : {
         "ar" : {
@@ -11,6 +16,9 @@
           }
         }
       }
+    },
+    "%@ · %@" : {
+      "shouldTranslate" : false
     },
     "%@ (%@) will be removed from this device." : {
       "localizations" : {
@@ -28,9 +36,8 @@
         }
       }
     },
-    "%@ (get it)" : {},
-    "%@ · %@" : {
-      "shouldTranslate" : false
+    "%@ (get it)" : {
+
     },
     "%lld frames to paint · %lld in the video · %@ (center crop)" : {
       "localizations" : {
@@ -180,9 +187,6 @@
         }
       }
     },
-    "192.168.1.20" : {
-      "shouldTranslate" : false
-    },
     "3D render" : {
       "localizations" : {
         "ar" : {
@@ -202,6 +206,9 @@
           }
         }
       }
+    },
+    "192.168.1.20" : {
+      "shouldTranslate" : false
     },
     "A folder with TextEncoder, Unet and VAEDecoder .mlmodelc, plus vocab.json and merges.txt" : {
       "localizations" : {
@@ -243,7 +250,9 @@
         }
       }
     },
-    "About 640 MB each. They work with the SD 1.5 ControlNet models above." : {},
+    "About 640 MB each. They work with the SD 1.5 ControlNet models above." : {
+
+    },
     "Add a Core ML Stable Diffusion model to start creating." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -336,8 +345,12 @@
         }
       }
     },
-    "Add the picture to edit, then describe the change, like “make it snowy”." : {},
-    "Add to" : {},
+    "Add the picture to edit, then describe the change, like “make it snowy”." : {
+
+    },
+    "Add to" : {
+
+    },
     "Add to favorites" : {
       "localizations" : {
         "ar" : {
@@ -378,18 +391,14 @@
         }
       }
     },
-    "Adds an in-between frame after each painted frame: twice the frame rate." : {},
-    "Adds detail while keeping the picture; good before upscaling." : {},
-    "Adds in-between frames so videos play twice as smoothly." : {},
-    "AlUla rocks" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "صخور العلا"
-          }
-        }
-      }
+    "Adds an in-between frame after each painted frame: twice the frame rate." : {
+
+    },
+    "Adds detail while keeping the picture; good before upscaling." : {
+
+    },
+    "Adds in-between frames so videos play twice as smoothly." : {
+
     },
     "All (automatic)" : {
       "localizations" : {
@@ -397,6 +406,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الكل (تلقائي)"
+          }
+        }
+      }
+    },
+    "AlUla rocks" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صخور العلا"
           }
         }
       }
@@ -411,8 +430,12 @@
         }
       }
     },
-    "Anime and illustration. Accepts ControlNet modules." : {},
-    "Anime upscale ×4" : {},
+    "Anime and illustration. Accepts ControlNet modules." : {
+
+    },
+    "Anime upscale ×4" : {
+
+    },
     "Anyone on the same network can open the studio while it's shared this way, so only do it on networks you trust." : {
       "localizations" : {
         "ar" : {
@@ -453,9 +476,15 @@
         }
       }
     },
-    "Apple's 6-bit build. All-round, 512 × 512. Text-to-image and image-to-image." : {},
-    "Apple's 6-bit build. Cleaner compositions, 512 × 512." : {},
-    "Apple's SDXL build for iPhone and iPad. 1024-pixel, the most detailed." : {},
+    "Apple's 6-bit build. All-round, 512 × 512. Text-to-image and image-to-image." : {
+
+    },
+    "Apple's 6-bit build. Cleaner compositions, 512 × 512." : {
+
+    },
+    "Apple's SDXL build for iPhone and iPad. 1024-pixel, the most detailed." : {
+
+    },
     "Arabian horse" : {
       "localizations" : {
         "ar" : {
@@ -476,9 +505,12 @@
         }
       }
     },
-    "Architecture and interiors from straight lines." : {},
-    "Artistic and versatile. Accepts ControlNet modules." : {},
-    "BRIA RMBG 1.4 licence: free for personal and non-commercial use only." : {},
+    "Architecture and interiors from straight lines." : {
+
+    },
+    "Artistic and versatile. Accepts ControlNet modules." : {
+
+    },
     "Balanced" : {
       "localizations" : {
         "ar" : {
@@ -509,7 +541,15 @@
         }
       }
     },
-    "Borrows colors and style from a reference picture." : {},
+    "blurry, low quality…" : {
+      "shouldTranslate" : false
+    },
+    "Borrows colors and style from a reference picture." : {
+
+    },
+    "BRIA RMBG 1.4 licence: free for personal and non-commercial use only." : {
+
+    },
     "Browse models" : {
       "localizations" : {
         "ar" : {
@@ -526,16 +566,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مدمج"
-          }
-        }
-      }
-    },
-    "CPU only" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المعالج فقط"
           }
         }
       }
@@ -560,24 +590,18 @@
         }
       }
     },
-    "Cancel download" : {},
-    "Change" : {},
+    "Cancel download" : {
+
+    },
+    "Change" : {
+
+    },
     "Chinese, Japanese, Korean" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "صيني، ياباني، كوري"
-          }
-        }
-      }
-    },
-    "Choose PyTorch to recreate a picture from a PC tool with the same seed." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر PyTorch عشان تعيد صورة سويتها بأداة على الكمبيوتر بنفس البذرة."
           }
         }
       }
@@ -592,9 +616,25 @@
         }
       }
     },
-    "Choose a video" : {},
-    "Choose a video first." : {},
-    "Choose another" : {},
+    "Choose a video" : {
+
+    },
+    "Choose a video first." : {
+
+    },
+    "Choose another" : {
+
+    },
+    "Choose PyTorch to recreate a picture from a PC tool with the same seed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر PyTorch عشان تعيد صورة سويتها بأداة على الكمبيوتر بنفس البذرة."
+          }
+        }
+      }
+    },
     "Choose the Portable AI Studio folder in Settings (the folder that contains mac.sh)." : {
       "localizations" : {
         "ar" : {
@@ -675,7 +715,9 @@
         }
       }
     },
-    "Colors and renders a line drawing." : {},
+    "Colors and renders a line drawing." : {
+
+    },
     "Compare" : {
       "localizations" : {
         "ar" : {
@@ -706,25 +748,21 @@
         }
       }
     },
-    "ControlNet modules" : {},
-    "ControlNet ready" : {},
-    "Copies a body pose from a skeleton picture." : {},
+    "ControlNet modules" : {
+
+    },
+    "ControlNet ready" : {
+
+    },
+    "Copies a body pose from a skeleton picture." : {
+
+    },
     "Copy" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "نسخ"
-          }
-        }
-      }
-    },
-    "Copy Log" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انسخ السجل"
           }
         }
       }
@@ -745,6 +783,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انسخ الصورة"
+          }
+        }
+      }
+    },
+    "Copy Log" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ السجل"
           }
         }
       }
@@ -775,6 +823,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما قدرنا نوصل للاستوديو. تأكد إنه شغّال مع UAIS_HOST=0.0.0.0 وإن الجهازين على نفس الواي فاي."
+          }
+        }
+      }
+    },
+    "CPU only" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المعالج فقط"
           }
         }
       }
@@ -889,33 +947,15 @@
         }
       }
     },
-    "Cuts out the subject and makes the background transparent." : {},
+    "Cuts out the subject and makes the background transparent." : {
+
+    },
     "Cyrillic (Russian, Ukrainian…)" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "سيريلي (روسي، أوكراني…)"
-          }
-        }
-      }
-    },
-    "DPM++ 2M (fast, recommended)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DPM++ 2M (سريع، ننصح فيه)"
-          }
-        }
-      }
-    },
-    "DPM++ 2M Karras (sharper detail)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DPM++ 2M Karras (تفاصيل أوضح)"
           }
         }
       }
@@ -1034,7 +1074,9 @@
         }
       }
     },
-    "Depth map" : {},
+    "Depth map" : {
+
+    },
     "Describe it, pick a style, then tap Generate." : {
       "localizations" : {
         "ar" : {
@@ -1065,7 +1107,9 @@
         }
       }
     },
-    "Describe the new look, for example: watercolor painting, soft light" : {},
+    "Describe the new look, for example: watercolor painting, soft light" : {
+
+    },
     "Describe your image" : {
       "localizations" : {
         "ar" : {
@@ -1166,14 +1210,50 @@
         }
       }
     },
-    "Download (%@)" : {},
-    "Download a model marked ControlNet above first. Modules are added to one model at a time." : {},
-    "Download a model marked ControlNet first, then add modules to it." : {},
-    "Download failed" : {},
-    "Downloads come straight from Hugging Face. Models marked ControlNet can follow a guide picture once you add modules below." : {},
-    "Edits a picture from an instruction like \"make it winter\"." : {},
-    "Enhance" : {},
-    "Enhanced" : {},
+    "Download (%@)" : {
+
+    },
+    "Download a model marked ControlNet above first. Modules are added to one model at a time." : {
+
+    },
+    "Download a model marked ControlNet first, then add modules to it." : {
+
+    },
+    "Download failed" : {
+
+    },
+    "Downloads come straight from Hugging Face. Models marked ControlNet can follow a guide picture once you add modules below." : {
+
+    },
+    "DPM++ 2M (fast, recommended)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPM++ 2M (سريع، ننصح فيه)"
+          }
+        }
+      }
+    },
+    "DPM++ 2M Karras (sharper detail)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPM++ 2M Karras (تفاصيل أوضح)"
+          }
+        }
+      }
+    },
+    "Edits a picture from an instruction like \"make it winter\"." : {
+
+    },
+    "Enhance" : {
+
+    },
+    "Enhanced" : {
+
+    },
     "Expanded" : {
       "localizations" : {
         "ar" : {
@@ -1274,7 +1354,9 @@
         }
       }
     },
-    "Fixes blurry or distorted faces." : {},
+    "Fixes blurry or distorted faces." : {
+
+    },
     "Folder" : {
       "localizations" : {
         "ar" : {
@@ -1285,10 +1367,18 @@
         }
       }
     },
-    "Follows a color-coded segmentation map." : {},
-    "Follows surface directions from a normal map." : {},
-    "Follows the outlines of a picture. The app can make the edge map for you." : {},
-    "Frames per second" : {},
+    "Follows a color-coded segmentation map." : {
+
+    },
+    "Follows surface directions from a normal map." : {
+
+    },
+    "Follows the outlines of a picture. The app can make the edge map for you." : {
+
+    },
+    "Frames per second" : {
+
+    },
     "From a file…" : {
       "localizations" : {
         "ar" : {
@@ -1309,23 +1399,15 @@
         }
       }
     },
-    "Full precision: needs 6 GB of memory or more." : {},
+    "Full precision: needs 6 GB of memory or more." : {
+
+    },
     "Future city" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "مدينة المستقبل"
-          }
-        }
-      }
-    },
-    "GPU" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كرت الشاشة"
           }
         }
       }
@@ -1424,8 +1506,12 @@
         }
       }
     },
-    "Get" : {},
-    "Get ControlNet modules" : {},
+    "Get" : {
+
+    },
+    "Get “%@” in Models › Tools first." : {
+
+    },
     "Get a model to start" : {
       "localizations" : {
         "ar" : {
@@ -1436,7 +1522,12 @@
         }
       }
     },
-    "Get models" : {},
+    "Get ControlNet modules" : {
+
+    },
+    "Get models" : {
+
+    },
     "Get started" : {
       "localizations" : {
         "ar" : {
@@ -1447,15 +1538,28 @@
         }
       }
     },
-    "Get the %@ tool to double the frame rate." : {},
-    "Get this tool first" : {},
-    "Get “%@” in Models › Tools first." : {},
+    "Get the %@ tool to double the frame rate." : {
+
+    },
+    "Get this tool first" : {
+
+    },
     "Getting the model ready…" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "جاري تجهيز النموذج…"
+          }
+        }
+      }
+    },
+    "GPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كرت الشاشة"
           }
         }
       }
@@ -1546,8 +1650,12 @@
         }
       }
     },
-    "Installed" : {},
-    "Installing…" : {},
+    "Installed" : {
+
+    },
+    "Installing…" : {
+
+    },
     "Isometric" : {
       "localizations" : {
         "ar" : {
@@ -1568,8 +1676,12 @@
         }
       }
     },
-    "Keep shapes with ControlNet" : {},
-    "Keep the app open while it works. Each frame takes about as long as one picture." : {},
+    "Keep shapes with ControlNet" : {
+
+    },
+    "Keep the app open while it works. Each frame takes about as long as one picture." : {
+
+    },
     "Keep the same seed" : {
       "localizations" : {
         "ar" : {
@@ -1580,8 +1692,12 @@
         }
       }
     },
-    "Keep the sound" : {},
-    "Keeps the 3D layout. The app can make the depth map with the Depth tool." : {},
+    "Keep the sound" : {
+
+    },
+    "Keeps the 3D layout. The app can make the depth map with the Depth tool." : {
+
+    },
     "Language" : {
       "localizations" : {
         "ar" : {
@@ -1622,7 +1738,9 @@
         }
       }
     },
-    "Length" : {},
+    "Length" : {
+
+    },
     "Lets Core ML decide. The first load can take longer." : {
       "localizations" : {
         "ar" : {
@@ -1643,7 +1761,9 @@
         }
       }
     },
-    "Line drawings in anime style." : {},
+    "Line drawings in anime style." : {
+
+    },
     "Load" : {
       "localizations" : {
         "ar" : {
@@ -1654,7 +1774,9 @@
         }
       }
     },
-    "Load a model first (Models tab)." : {},
+    "Load a model first (Models tab)." : {
+
+    },
     "Load the last model when the app opens" : {
       "localizations" : {
         "ar" : {
@@ -1695,8 +1817,12 @@
         }
       }
     },
-    "Looser outlines than Canny; keeps the feel of a photo." : {},
-    "Low keeps the video; high follows your description more but flickers more." : {},
+    "Looser outlines than Canny; keeps the feel of a photo." : {
+
+    },
+    "Low keeps the video; high follows your description more but flickers more." : {
+
+    },
     "Low keeps your picture; high repaints it more." : {
       "localizations" : {
         "ar" : {
@@ -1747,8 +1873,12 @@
         }
       }
     },
-    "Makes depth maps for the Depth ControlNet." : {},
-    "Makes photos four times larger and sharper." : {},
+    "Makes depth maps for the Depth ControlNet." : {
+
+    },
+    "Makes photos four times larger and sharper." : {
+
+    },
     "Mark pictures you love with the heart to find them here." : {
       "localizations" : {
         "ar" : {
@@ -1839,19 +1969,15 @@
         }
       }
     },
-    "NVIDIA GPU" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كرت NVIDIA"
-          }
-        }
-      }
+    "Needs 6 GB of memory or more: iPhone 15 Pro or later, M-series iPad, or a Mac." : {
+
     },
-    "Needs 6 GB of memory or more: iPhone 15 Pro or later, M-series iPad, or a Mac." : {},
-    "Needs iOS 18 or macOS 15." : {},
-    "Needs newer system" : {},
+    "Needs iOS 18 or macOS 15." : {
+
+    },
+    "Needs newer system" : {
+
+    },
     "Neon" : {
       "localizations" : {
         "ar" : {
@@ -1902,7 +2028,9 @@
         }
       }
     },
-    "No faces were found in this picture." : {},
+    "No faces were found in this picture." : {
+
+    },
     "No favorites yet" : {
       "localizations" : {
         "ar" : {
@@ -1943,7 +2071,12 @@
         }
       }
     },
-    "No models yet. Get one from the list below, or add your own." : {},
+    "No models yet. Get one from the list below, or add your own." : {
+
+    },
+    "no sound" : {
+
+    },
     "No style" : {
       "localizations" : {
         "ar" : {
@@ -1964,7 +2097,9 @@
         }
       }
     },
-    "Not enough free space. This needs about %@ free." : {},
+    "Not enough free space. This needs about %@ free." : {
+
+    },
     "Nothing here yet" : {
       "localizations" : {
         "ar" : {
@@ -1995,12 +2130,12 @@
         }
       }
     },
-    "OK" : {
+    "NVIDIA GPU" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تمام"
+            "value" : "كرت NVIDIA"
           }
         }
       }
@@ -2021,6 +2156,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "رسم زيتي"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمام"
           }
         }
       }
@@ -2105,27 +2250,6 @@
         }
       }
     },
-    "Open Models" : {},
-    "Open Models Folder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح مجلد الموديلات"
-          }
-        }
-      }
-    },
-    "Open Settings" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح الإعدادات"
-          }
-        }
-      }
-    },
     "Open in Browser" : {
       "localizations" : {
         "ar" : {
@@ -2146,24 +2270,41 @@
         }
       }
     },
-    "Open on Hugging Face" : {},
-    "Opening the video…" : {},
+    "Open Models" : {
+
+    },
+    "Open Models Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح مجلد الموديلات"
+          }
+        }
+      }
+    },
+    "Open on Hugging Face" : {
+
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح الإعدادات"
+          }
+        }
+      }
+    },
+    "Opening the video…" : {
+
+    },
     "Optional: start from your own picture and let the model change it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "اختياري: ابدأ من صورتك الخاصة وخلّ الموديل يعدّل عليها."
-          }
-        }
-      }
-    },
-    "PNDM (classic, needs 40+ steps)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PNDM (الكلاسيكي، يحتاج 40 خطوة أو أكثر)"
           }
         }
       }
@@ -2228,7 +2369,9 @@
         }
       }
     },
-    "Photorealistic people and places. Accepts ControlNet modules." : {},
+    "Photorealistic people and places. Accepts ControlNet modules." : {
+
+    },
     "Pick a guide type to steer the composition with a picture, like edges, depth or a pose." : {
       "localizations" : {
         "ar" : {
@@ -2269,7 +2412,9 @@
         }
       }
     },
-    "Pick a short clip. Each frame is repainted in the style you describe; a few seconds works best." : {},
+    "Pick a short clip. Each frame is repainted in the style you describe; a few seconds works best." : {
+
+    },
     "Pictures" : {
       "localizations" : {
         "ar" : {
@@ -2330,6 +2475,16 @@
         }
       }
     },
+    "PNDM (classic, needs 40+ steps)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PNDM (الكلاسيكي، يحتاج 40 خطوة أو أكثر)"
+          }
+        }
+      }
+    },
     "Polaroid" : {
       "localizations" : {
         "ar" : {
@@ -2360,7 +2515,9 @@
         }
       }
     },
-    "Position" : {},
+    "Position" : {
+
+    },
     "Previous image" : {
       "localizations" : {
         "ar" : {
@@ -2421,7 +2578,9 @@
         }
       }
     },
-    "Real-ESRGAN tuned for anime and illustrations." : {},
+    "Real-ESRGAN tuned for anime and illustrations." : {
+
+    },
     "Recent" : {
       "localizations" : {
         "ar" : {
@@ -2542,25 +2701,31 @@
         }
       }
     },
-    "Remove" : {},
-    "Remove %@?" : {},
-    "Remove Base Image" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شيل الصورة الأساسية"
-          }
-        }
-      }
+    "Remove" : {
+
     },
-    "Remove background" : {},
+    "Remove %@?" : {
+
+    },
+    "Remove background" : {
+
+    },
     "Remove base image" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "احذف الصورة الأساسية"
+          }
+        }
+      }
+    },
+    "Remove Base Image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيل الصورة الأساسية"
           }
         }
       }
@@ -2595,10 +2760,18 @@
         }
       }
     },
-    "Remove noise" : {},
-    "Remove video" : {},
-    "Removes grain and noise." : {},
-    "Repaints parts of a picture." : {},
+    "Remove noise" : {
+
+    },
+    "Remove video" : {
+
+    },
+    "Removes grain and noise." : {
+
+    },
+    "Repaints parts of a picture." : {
+
+    },
     "Reset Options to Defaults" : {
       "localizations" : {
         "ar" : {
@@ -2629,9 +2802,15 @@
         }
       }
     },
-    "Restore faces" : {},
-    "Restyle the video" : {},
-    "Restyle video" : {},
+    "Restore faces" : {
+
+    },
+    "Restyle the video" : {
+
+    },
+    "Restyle video" : {
+
+    },
     "Retro poster" : {
       "localizations" : {
         "ar" : {
@@ -2662,16 +2841,6 @@
         }
       }
     },
-    "Run Setup in Terminal" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شغّل التجهيز في الترمنال"
-          }
-        }
-      }
-    },
     "Run models on" : {
       "localizations" : {
         "ar" : {
@@ -2682,23 +2851,22 @@
         }
       }
     },
+    "Run Setup in Terminal" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل التجهيز في الترمنال"
+          }
+        }
+      }
+    },
     "Runs on" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "يشتغل على"
-          }
-        }
-      }
-    },
-    "SD 1.5 that accepts ControlNet modules (edges, depth, pose…)." : {},
-    "SDXL models make 1024-pixel pictures; they need a Mac or a recent iPad with plenty of memory" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "موديلات SDXL تطلع صور بدقة 1024 بكسل، وتحتاج ماك أو آيباد حديث فيه ذاكرة كبيرة"
           }
         }
       }
@@ -2723,7 +2891,9 @@
         }
       }
     },
-    "Save frame" : {},
+    "Save frame" : {
+
+    },
     "Save this description" : {
       "localizations" : {
         "ar" : {
@@ -2734,22 +2904,22 @@
         }
       }
     },
-    "Save to Photos" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "احفظ في الصور"
-          }
-        }
-      }
-    },
     "Save to gallery" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "احفظ في المعرض"
+          }
+        }
+      }
+    },
+    "Save to Photos" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ في الصور"
           }
         }
       }
@@ -2801,6 +2971,19 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انحفظت في المعرض"
+          }
+        }
+      }
+    },
+    "SD 1.5 that accepts ControlNet modules (edges, depth, pose…)." : {
+
+    },
+    "SDXL models make 1024-pixel pictures; they need a Mac or a recent iPad with plenty of memory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موديلات SDXL تطلع صور بدقة 1024 بكسل، وتحتاج ماك أو آيباد حديث فيه ذاكرة كبيرة"
           }
         }
       }
@@ -2945,26 +3128,6 @@
         }
       }
     },
-    "Show Models in Finder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اعرض الموديلات في Finder"
-          }
-        }
-      }
-    },
-    "Show Pictures in Finder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اعرض الصور في Finder"
-          }
-        }
-      }
-    },
     "Show in Finder" : {
       "localizations" : {
         "ar" : {
@@ -2975,12 +3138,32 @@
         }
       }
     },
+    "Show Models in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الموديلات في Finder"
+          }
+        }
+      }
+    },
     "Show only favorites" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "اعرض المفضلة بس"
+          }
+        }
+      }
+    },
+    "Show Pictures in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الصور في Finder"
           }
         }
       }
@@ -3035,8 +3218,12 @@
         }
       }
     },
-    "Smooth motion (RIFE)" : {},
-    "Smooth video" : {},
+    "Smooth motion (RIFE)" : {
+
+    },
+    "Smooth video" : {
+
+    },
     "Something went wrong" : {
       "localizations" : {
         "ar" : {
@@ -3067,22 +3254,22 @@
         }
       }
     },
-    "Start Studio" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شغّل الاستوديو"
-          }
-        }
-      }
-    },
     "Start it to chat, generate, transcribe and more. Create works without it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "شغّله عشان تسولف وتولّد وتفرّغ الصوت وأكثر. صفحة التوليد تشتغل بدونه."
+          }
+        }
+      }
+    },
+    "Start Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل الاستوديو"
           }
         }
       }
@@ -3138,6 +3325,7 @@
       }
     },
     "Steps: %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3177,7 +3365,9 @@
         }
       }
     },
-    "Stops the tool" : {},
+    "Stops the tool" : {
+
+    },
     "Storage" : {
       "localizations" : {
         "ar" : {
@@ -3278,16 +3468,6 @@
         }
       }
     },
-    "Surprise Me" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فاجئني"
-          }
-        }
-      }
-    },
     "Surprise me" : {
       "localizations" : {
         "ar" : {
@@ -3298,7 +3478,19 @@
         }
       }
     },
-    "Take a frame" : {},
+    "Surprise Me" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فاجئني"
+          }
+        }
+      }
+    },
+    "Take a frame" : {
+
+    },
     "Tap the star to save a description" : {
       "localizations" : {
         "ar" : {
@@ -3349,16 +3541,8 @@
         }
       }
     },
-    "That video couldn't be read." : {},
-    "The app follows your Mac's language. To use Arabic just for this app, go to System Settings › General › Language & Region › Applications." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "التطبيق يمشي على لغة الماك. إذا تبي العربي لهالتطبيق بس، روح إعدادات النظام › عام › اللغة والمنطقة › التطبيقات."
-          }
-        }
-      }
+    "That video couldn't be read." : {
+
     },
     "The app follows your iPhone's language. To use Arabic just for this app, open the Settings app › Apps › %@ › Language." : {
       "localizations" : {
@@ -3370,7 +3554,19 @@
         }
       }
     },
-    "The download didn't contain what was expected. Try again later." : {},
+    "The app follows your Mac's language. To use Arabic just for this app, go to System Settings › General › Language & Region › Applications." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق يمشي على لغة الماك. إذا تبي العربي لهالتطبيق بس، روح إعدادات النظام › عام › اللغة والمنطقة › التطبيقات."
+          }
+        }
+      }
+    },
+    "The download didn't contain what was expected. Try again later." : {
+
+    },
     "The first load prepares the model for the Neural Engine and can take a few minutes. After that it's quick." : {
       "localizations" : {
         "ar" : {
@@ -3381,7 +3577,9 @@
         }
       }
     },
-    "The frame was saved to the Gallery." : {},
+    "The frame was saved to the Gallery." : {
+
+    },
     "The model finished without an image. Try again." : {
       "localizations" : {
         "ar" : {
@@ -3502,7 +3700,9 @@
         }
       }
     },
-    "The video couldn't be written." : {},
+    "The video couldn't be written." : {
+
+    },
     "They will be removed from this device. This can't be undone." : {
       "localizations" : {
         "ar" : {
@@ -3519,16 +3719,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أشياء ما تبيها"
-          }
-        }
-      }
-    },
-    "This Mac on Wi-Fi" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هالماك على الواي فاي"
           }
         }
       }
@@ -3563,7 +3753,19 @@
         }
       }
     },
-    "This model can follow a guide picture (edges, depth, pose…). Add ControlNet modules to it in Models." : {},
+    "This Mac on Wi-Fi" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالماك على الواي فاي"
+          }
+        }
+      }
+    },
+    "This model can follow a guide picture (edges, depth, pose…). Add ControlNet modules to it in Models." : {
+
+    },
     "This model can't start from a picture because it has no VAEEncoder.mlmodelc. Remove the base image or pick a model that includes one." : {
       "localizations" : {
         "ar" : {
@@ -3574,7 +3776,9 @@
         }
       }
     },
-    "This model can't start from a picture. Pick a model with image-to-image." : {},
+    "This model can't start from a picture. Pick a model with image-to-image." : {
+
+    },
     "This model has no VAEEncoder, so it can't start from a picture." : {
       "localizations" : {
         "ar" : {
@@ -3605,8 +3809,12 @@
         }
       }
     },
-    "This tool needs iOS 18 or macOS 15." : {},
-    "This tool's model doesn't have the inputs the app expects." : {},
+    "This tool needs iOS 18 or macOS 15." : {
+
+    },
+    "This tool's model doesn't have the inputs the app expects." : {
+
+    },
     "Thumbnail size" : {
       "localizations" : {
         "ar" : {
@@ -3637,7 +3845,7 @@
         }
       }
     },
-    "Today's Idea" : {
+    "Today's idea" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3647,7 +3855,7 @@
         }
       }
     },
-    "Today's idea" : {
+    "Today's Idea" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3677,8 +3885,12 @@
         }
       }
     },
-    "Tools" : {},
-    "Tools work on pictures in the Gallery (Enhance) and on videos in the Video tab." : {},
+    "Tools" : {
+
+    },
+    "Tools work on pictures in the Gallery (Enhance) and on videos in the Video tab." : {
+
+    },
     "Translate to English" : {
       "localizations" : {
         "ar" : {
@@ -3709,8 +3921,12 @@
         }
       }
     },
-    "Turn photo into depth map" : {},
-    "Turn photo into edge map" : {},
+    "Turn photo into depth map" : {
+
+    },
+    "Turn photo into edge map" : {
+
+    },
     "Turn your words into pictures." : {
       "localizations" : {
         "ar" : {
@@ -3721,7 +3937,9 @@
         }
       }
     },
-    "Turns a rough sketch into a picture." : {},
+    "Turns a rough sketch into a picture." : {
+
+    },
     "Type" : {
       "localizations" : {
         "ar" : {
@@ -3772,18 +3990,12 @@
         }
       }
     },
-    "Upscale ×4" : {},
-    "Use This Folder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استخدم هالمجلد"
-          }
-        }
-      }
+    "Upscale ×4" : {
+
     },
-    "Use a black picture with white lines (an edge map or a sketch), or add a photo and tap Turn photo into edge map." : {},
+    "Use a black picture with white lines (an edge map or a sketch), or add a photo and tap Turn photo into edge map." : {
+
+    },
     "Use a black picture with white lines (an edge map or a sketch)." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3795,7 +4007,9 @@
         }
       }
     },
-    "Use a depth map (near is bright, far is dark), or add a photo and tap Turn photo into depth map." : {},
+    "Use a depth map (near is bright, far is dark), or add a photo and tap Turn photo into depth map." : {
+
+    },
     "Use a depth map: near is bright, far is dark." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3827,7 +4041,6 @@
         }
       }
     },
-    "Use as ControlNet guide" : {},
     "Use as base" : {
       "localizations" : {
         "ar" : {
@@ -3838,7 +4051,12 @@
         }
       }
     },
-    "Use as base image" : {},
+    "Use as base image" : {
+
+    },
+    "Use as ControlNet guide" : {
+
+    },
     "Use the base image" : {
       "localizations" : {
         "ar" : {
@@ -3859,7 +4077,19 @@
         }
       }
     },
-    "Uses %@ from Create, made from each frame." : {},
+    "Use This Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم هالمجلد"
+          }
+        }
+      }
+    },
+    "Uses %@ from Create, made from each frame." : {
+
+    },
     "Uses Apple's on-device multilingual text encoder. The model reloads the first time." : {
       "localizations" : {
         "ar" : {
@@ -3900,8 +4130,12 @@
         }
       }
     },
-    "Video" : {},
-    "Video restyling uses the same model as Create. Load one with image-to-image in Models." : {},
+    "Video" : {
+
+    },
+    "Video restyling uses the same model as Create. Load one with image-to-image in Models." : {
+
+    },
     "View options" : {
       "localizations" : {
         "ar" : {
@@ -3962,16 +4196,11 @@
         }
       }
     },
-    "Working…" : {},
-    "Write in Arabic" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اكتب بالعربي"
-          }
-        }
-      }
+    "with sound" : {
+
+    },
+    "Working…" : {
+
     },
     "Write in another language" : {
       "localizations" : {
@@ -3979,6 +4208,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اكتب بلغة ثانية"
+          }
+        }
+      }
+    },
+    "Write in Arabic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب بالعربي"
           }
         }
       }
@@ -4033,7 +4272,9 @@
         }
       }
     },
-    "Writing the video…" : {},
+    "Writing the video…" : {
+
+    },
     "Writing… tap to stop" : {
       "localizations" : {
         "ar" : {
@@ -4084,14 +4325,12 @@
         }
       }
     },
-    "Your style from Create is added too:" : {},
-    "Your video" : {},
-    "blurry, low quality…" : {
-      "shouldTranslate" : false
+    "Your style from Create is added too:" : {
+
     },
-    "no sound" : {},
-    "with sound" : {},
-    "“%@” runs on this device with a small model. Download it once, then it works offline." : {}
+    "Your video" : {
+
+    }
   },
   "version" : "1.0"
 }
