@@ -5,12 +5,19 @@ import UniformTypeIdentifiers
 struct ModelsView: View {
     @Environment(ModelCatalog.self) private var catalog
     @Environment(ImageGenerator.self) private var generator
+    @Environment(ModelStore.self) private var store
     @State private var isImporting = false
     @State private var confirmDelete: StudioModel?
     @State private var isDropTargeted = false
 
     var body: some View {
         List {
+            if catalog.hasScanned, catalog.models.isEmpty, !catalog.isImporting {
+                Section {
+                    Label("No models yet. Get one from the list below, or add your own.", systemImage: "shippingbox")
+                        .foregroundStyle(.secondary)
+                }
+            }
             if !catalog.models.isEmpty {
                 Section {
                     ForEach(catalog.models) { model in
@@ -74,6 +81,8 @@ struct ModelsView: View {
                 #endif
             }
 
+            ModelStoreSections()
+
             Section("What makes a model work here") {
                 Label("A folder with TextEncoder, Unet and VAEDecoder .mlmodelc, plus vocab.json and merges.txt", systemImage: "checklist")
                 Label("Models with a VAEEncoder can also start from a picture", systemImage: "photo")
@@ -84,19 +93,7 @@ struct ModelsView: View {
             .font(.callout)
             .foregroundStyle(.secondary)
         }
-        .overlay {
-            if catalog.hasScanned, catalog.models.isEmpty, !catalog.isImporting {
-                ContentUnavailableView {
-                    Label("No models yet", systemImage: "shippingbox")
-                } description: {
-                    Text("Add a Core ML Stable Diffusion model to start creating.")
-                } actions: {
-                    Button("Add a model…") { isImporting = true }
-                        .buttonStyle(.borderedProminent)
-                }
-                .allowsHitTesting(true)
-            }
-        }
+
         .overlay {
             if isDropTargeted {
                 RoundedRectangle(cornerRadius: Theme.cornerRadius)
@@ -133,6 +130,11 @@ struct ModelsView: View {
         } message: {
             Text(verbatim: catalog.errorMessage ?? "")
         }
+        .alert(String(localized: "Download failed"), isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(verbatim: store.errorMessage ?? "")
+        }
         .confirmationDialog(
             Text("Delete this model?"),
             isPresented: Binding(get: { confirmDelete != nil }, set: { if !$0 { confirmDelete = nil } }),
@@ -153,7 +155,11 @@ struct ModelsView: View {
         Badge(text: model.source.title, symbol: model.source.symbol)
         if let quantization = model.quantizationLabel { Badge(text: quantization) }
         if model.supportsImageToImage { Badge(text: String(localized: "Image-to-image"), tint: Theme.accent) }
-        if !caps.controlNets.isEmpty { Badge(text: "ControlNet × \(caps.controlNets.count)", tint: .blue) }
+        if !caps.controlNets.isEmpty {
+            Badge(text: "ControlNet × \(caps.controlNets.count)", tint: .blue)
+        } else if caps.acceptsControlNet {
+            Badge(text: String(localized: "ControlNet ready"), tint: .blue)
+        }
         if caps.hasRefiner { Badge(text: String(localized: "Refiner"), tint: .purple) }
         if caps.supportsMultilingual { Badge(text: String(localized: "Multilingual"), symbol: "globe", tint: .teal) }
     }

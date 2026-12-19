@@ -62,6 +62,22 @@ struct ControlNetCard: View {
     @Environment(CreateSession.self) private var session
     @Environment(ImageGenerator.self) private var generator
     @State private var isDropTargeted = false
+    @State private var isMakingGuide = false
+    @Environment(AppRouter.self) private var router
+
+    /// Replaces the guide with an edge or depth map made from it
+    private func makeGuide(_ kind: GuideMaker.Kind, from image: CGImage) {
+        isMakingGuide = true
+        Task {
+            defer { isMakingGuide = false }
+            do {
+                let made = try await GuideMaker.make(kind, from: image)
+                withAnimation(.snappy) { session.guideImage = made }
+            } catch {
+                session.errorMessage = error.localizedDescription
+            }
+        }
+    }
 
     var body: some View {
         if let controlNets = session.capabilities?.controlNets, !controlNets.isEmpty {
@@ -101,9 +117,29 @@ struct ControlNetCard: View {
                                 .scaledToFill()
                                 .frame(width: 96, height: 96)
                                 .clipShape(RoundedRectangle(cornerRadius: Theme.smallCornerRadius, style: .continuous))
-                            Text("The picture keeps its layout while your description sets the content and style.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("The picture keeps its layout while your description sets the content and style.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                if let kind = GuideMaker.kind(for: session.controlNetName) {
+                                    Button {
+                                        makeGuide(kind, from: guide)
+                                    } label: {
+                                        if isMakingGuide {
+                                            HStack(spacing: 6) {
+                                                ProgressView().controlSize(.small)
+                                                Text("Working…")
+                                            }
+                                        } else {
+                                            Label(kind == .depth ? "Turn photo into depth map" : "Turn photo into edge map",
+                                                  systemImage: kind == .depth ? "square.3.layers.3d" : "scribble")
+                                        }
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .controlSize(.small)
+                                    .disabled(isMakingGuide)
+                                }
+                            }
                         }
                     } else {
                         ImageSourceButtons(
@@ -147,6 +183,21 @@ struct ControlNetCard: View {
                     withAnimation(.snappy) { session.guideImage = image }
                 }
             }
+        } else if session.capabilities?.acceptsControlNet == true {
+            // The model can take ControlNet modules but has none yet
+            VStack(alignment: .leading, spacing: 10) {
+                SectionHeader("ControlNet", symbol: "point.topleft.down.to.point.bottomright.curvepath")
+                Text("This model can follow a guide picture (edges, depth, pose…). Add ControlNet modules to it in Models.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Button {
+                    router.section = .models
+                } label: {
+                    Label("Get ControlNet modules", systemImage: "arrow.down.circle")
+                }
+                .buttonStyle(.bordered)
+            }
+            .card()
         }
     }
 
@@ -154,6 +205,7 @@ struct ControlNetCard: View {
     static func displayName(_ name: String) -> String {
         let lower = name.lowercased()
         for (key, title) in [("canny", "Canny edges"), ("depth", "Depth"), ("openpose", "Pose"), ("pose", "Pose"),
+                             ("instrp2p", "Instruct edit"), ("lineartanime", "Anime line art"),
                              ("scribble", "Scribble"), ("lineart", "Line art"), ("mlsd", "Straight lines"),
                              ("seg", "Segmentation"), ("normal", "Normal map"), ("softedge", "Soft edges"),
                              ("hed", "Soft edges"), ("tile", "Tile"), ("inpaint", "Inpaint"), ("shuffle", "Shuffle")]
@@ -166,9 +218,10 @@ struct ControlNetCard: View {
     private static func hint(for name: String?) -> LocalizedStringKey {
         let lower = name?.lowercased() ?? ""
         if lower.contains("canny") || lower.contains("lineart") || lower.contains("scribble") || lower.contains("mlsd") {
-            return "Use a black picture with white lines (an edge map or a sketch)."
+            return "Use a black picture with white lines (an edge map or a sketch), or add a photo and tap Turn photo into edge map."
         }
-        if lower.contains("depth") { return "Use a depth map: near is bright, far is dark." }
+        if lower.contains("depth") { return "Use a depth map (near is bright, far is dark), or add a photo and tap Turn photo into depth map." }
+        if lower.contains("instrp2p") { return "Add the picture to edit, then describe the change, like “make it snowy”." }
         if lower.contains("pose") { return "Use a pose skeleton picture." }
         return "Use a guide picture made for this ControlNet."
     }

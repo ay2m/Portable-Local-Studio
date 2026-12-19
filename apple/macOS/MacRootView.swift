@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 struct MacRootView: View {
-    static let sections: [AppSection] = [.studio, .create, .gallery, .models]
+    static let sections: [AppSection] = [.studio, .create, .video, .gallery, .models]
 
     /// The section from last time ("mac.tab" used to hold "studio" or "create")
     static var restoredSection: AppSection {
@@ -62,6 +62,8 @@ struct MacRootView: View {
         case .create:
             CreateView(studioRoot: server.root)
                 .navigationTitle(Text("Create"))
+        case .video:
+            VideoStudioView()
         case .gallery:
             GalleryView()
         case .models:

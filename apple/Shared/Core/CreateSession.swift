@@ -4,7 +4,7 @@ import AppIntents
 
 /// The app's main sections, shared by the iPhone tab bar and the Mac sidebar
 enum AppSection: String, CaseIterable, Identifiable, Hashable {
-    case studio, create, gallery, models, remote, settings
+    case studio, create, video, gallery, models, remote, settings
 
     var id: String { rawValue }
 
@@ -12,6 +12,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .studio: return "Studio"
         case .create: return "Create"
+        case .video: return "Video"
         case .gallery: return "Gallery"
         case .models: return "Models"
         case .remote: return "Mac Studio"
@@ -23,6 +24,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .studio: return "rectangle.3.group"
         case .create: return "sparkles"
+        case .video: return "film"
         case .gallery: return "photo.on.rectangle.angled"
         case .models: return "cpu"
         case .remote: return "desktopcomputer"

@@ -22,6 +22,8 @@ struct ImageMetadata: Hashable {
     var userPrompt: String?
     var source: String?
     var controlNet: String?
+    /// The last tool applied (upscale, removeBackground…), for pictures made with Enhance
+    var edit: String?
 
     var isImageToImage: Bool { mode == "img2img" }
 
@@ -47,6 +49,7 @@ struct ImageMetadata: Hashable {
         userPrompt = json["userPrompt"] as? String
         source = json["source"] as? String
         controlNet = json["controlnet"] as? String
+        edit = json["edit"] as? String
     }
 
     static func read(forImageAt url: URL) -> ImageMetadata? {
@@ -234,6 +237,53 @@ final class GalleryStore {
         try data.write(to: jsonURL)
 
         // Show it at once; the full rescan catches anything else that changed
+        let item = Item(url: pngURL, date: now, sizeBytes: Int64((try? pngURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0), metadata: ImageMetadata(json: metadata))
+        items.insert(item, at: 0)
+        return pngURL
+    }
+
+    /// Saves a picture made from another one by a tool (upscale, background removal…). The details of
+    /// the original are kept, with the tool's name added under "edit". PNG keeps transparency.
+    @discardableResult
+    func saveEdited(_ image: CGImage, from original: URL?, edit: String) throws -> URL {
+        let now = Date()
+        let iso = ISO8601DateFormatter()
+        iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let createdAt = iso.string(from: now)
+        let stamp = createdAt.replacingOccurrences(of: ":", with: "-").replacingOccurrences(of: ".", with: "-")
+        var base = "output-\(stamp)-\(edit)"
+        var counter = 2
+        while FileManager.default.fileExists(atPath: directory.appendingPathComponent(base + ".png").path) {
+            base = "output-\(stamp)-\(edit)-\(counter)"
+            counter += 1
+        }
+        let pngURL = directory.appendingPathComponent(base + ".png")
+        let jsonURL = directory.appendingPathComponent(base + ".json")
+
+        guard let destination = CGImageDestinationCreateWithURL(pngURL as CFURL, UTType.png.identifier as CFString, 1, nil) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        CGImageDestinationAddImage(destination, image, [kCGImagePropertyPNGDictionary: [kCGImagePropertyPNGSoftware: Brand.name]] as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { throw CocoaError(.fileWriteUnknown) }
+
+        var metadata: [String: Any] = [:]
+        if let original,
+           let data = try? Data(contentsOf: original.deletingPathExtension().appendingPathExtension("json")),
+           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            metadata = json
+        }
+        let edits = (metadata["edits"] as? [String] ?? []) + [edit]
+        metadata["edits"] = edits
+        metadata["edit"] = edit
+        metadata["width"] = image.width
+        metadata["height"] = image.height
+        metadata["createdAt"] = createdAt
+        metadata["image"] = pngURL.lastPathComponent
+        metadata["metadata"] = jsonURL.lastPathComponent
+        metadata["source"] = "native-app"
+        let data = try JSONSerialization.data(withJSONObject: metadata, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: jsonURL)
+
         let item = Item(url: pngURL, date: now, sizeBytes: Int64((try? pngURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0), metadata: ImageMetadata(json: metadata))
         items.insert(item, at: 0)
         return pngURL

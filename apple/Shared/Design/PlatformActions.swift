@@ -60,6 +60,19 @@ enum PlatformActions {
         #endif
     }
 
+    /// Adds a video file to the photo library
+    static func saveVideoToPhotos(fileURL: URL) async throws {
+        #if os(iOS)
+        let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+        guard status == .authorized || status == .limited else {
+            throw CocoaError(.userCancelled)
+        }
+        try await PHPhotoLibrary.shared().performChanges {
+            PHAssetCreationRequest.forAsset().addResource(with: .video, fileURL: fileURL, options: nil)
+        }
+        #endif
+    }
+
     /// A chime and a Dock bounce when a long batch finishes while the Mac app is in the background
     static func announceFinished() {
         #if os(macOS)

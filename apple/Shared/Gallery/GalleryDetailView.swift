@@ -19,6 +19,10 @@ struct GalleryDetailView: View {
     @State private var copiedPrompt = false
     @State private var savedToPhotos = false
     @State private var errorMessage: String?
+    @State private var runningTool: ImageTool?
+    @State private var missingTool: ImageTool?
+    @State private var toolTask: Task<Void, Never>?
+    @Environment(ModelStore.self) private var store
 
     init(items: [GalleryStore.Item], initial: GalleryStore.Item) {
         _items = State(initialValue: items.contains(initial) ? items : [initial] + items)
@@ -179,6 +183,7 @@ struct GalleryDetailView: View {
                     }
                     if let model = metadata.model { row("Model", model) }
                     if let controlNet = metadata.controlNet { row("ControlNet", controlNet) }
+                    if let edit = metadata.edit { row("Enhanced", ImageTool(rawValue: edit)?.title ?? edit) }
                     if let duration = metadata.duration { row("Time", "\(Format.seconds(duration)) s") }
                 }
                 .font(.callout)
@@ -198,6 +203,7 @@ struct GalleryDetailView: View {
 
     private func actionGrid(_ item: GalleryStore.Item) -> some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 8)], spacing: 8) {
+            enhanceMenu(item)
             if let metadata = item.metadata {
                 Button {
                     session.remix(metadata)
@@ -271,6 +277,86 @@ struct GalleryDetailView: View {
         }
         .buttonStyle(.bordered)
         .controlSize(.regular)
+    }
+
+    // MARK: Enhance
+
+    @ViewBuilder
+    private func enhanceMenu(_ item: GalleryStore.Item) -> some View {
+        if let runningTool {
+            Button {
+                toolTask?.cancel()
+            } label: {
+                HStack(spacing: 6) {
+                    ProgressView().controlSize(.small)
+                    Text(verbatim: runningTool.title).lineLimit(1)
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .accessibilityHint(Text("Stops the tool"))
+        } else {
+            Menu {
+                ForEach(ImageTool.pictureTools) { tool in
+                    Button {
+                        run(tool, on: item)
+                    } label: {
+                        if ImageToolRunner.isInstalled(tool) {
+                            Label(tool.title, systemImage: tool.symbol)
+                        } else {
+                            Label(String(localized: "\(tool.title) (get it)"), systemImage: "arrow.down.circle")
+                        }
+                    }
+                }
+            } label: {
+                Label("Enhance", systemImage: "wand.and.rays").frame(maxWidth: .infinity)
+            }
+            .disabled(image == nil)
+            .alert(
+                String(localized: "Get this tool first"),
+                isPresented: Binding(get: { missingTool != nil }, set: { if !$0 { missingTool = nil } }),
+                presenting: missingTool
+            ) { tool in
+                Button("Download (\(StoreItem.tool(tool)?.sizeLabel ?? ""))") {
+                    if let storeItem = StoreItem.tool(tool) { store.install(storeItem) }
+                }
+                Button("Open Models") {
+                    router.section = .models
+                    dismiss()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { tool in
+                Text("“\(tool.title)” runs on this device with a small model. Download it once, then it works offline.")
+            }
+        }
+    }
+
+    private func run(_ tool: ImageTool, on item: GalleryStore.Item) {
+        guard ImageToolRunner.isInstalled(tool) else {
+            missingTool = tool
+            return
+        }
+        let url = item.url
+        runningTool = tool
+        toolTask = Task {
+            defer { runningTool = nil; toolTask = nil }
+            do {
+                // Always work from the full-size file, not the thumbnail on screen
+                guard let source = await Task.detached(operation: { GalleryStore.fullImage(at: url) }).value else {
+                    throw GeneratorError.unreadableImage
+                }
+                let result = try await ImageToolRunner.apply(tool, to: source)
+                try Task.checkCancellation()
+                let saved = try gallery.saveEdited(result, from: url, edit: tool.metadataName)
+                if let newItem = gallery.item(for: saved) {
+                    items.insert(newItem, at: min(index + 1, items.count))
+                    withAnimation(.snappy) { currentURL = saved }
+                }
+            } catch is CancellationError {
+                // Stopped by the person
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
     }
 
     private func infoBlock<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {

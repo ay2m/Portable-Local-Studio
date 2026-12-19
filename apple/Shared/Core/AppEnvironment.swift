@@ -11,6 +11,8 @@ final class AppEnvironment {
     let tokenCounter: PromptTokenCounter
     let router: AppRouter
     let enhancer: PromptEnhancer
+    let store: ModelStore
+    let video: VideoStudio
 
     init(initialSection: AppSection) {
         let generator = ImageGenerator()
@@ -24,6 +26,8 @@ final class AppEnvironment {
         tokenCounter = PromptTokenCounter()
         router = AppRouter(initial: initialSection)
         enhancer = PromptEnhancer()
+        store = ModelStore(catalog: catalog)
+        video = VideoStudio(generator: generator, session: session)
         let catalog = self.catalog
         session.catalogScanned = { [weak catalog] in catalog?.hasScanned ?? true }
     }
@@ -40,5 +44,7 @@ extension View {
             .environment(environment.tokenCounter)
             .environment(environment.router)
             .environment(environment.enhancer)
+            .environment(environment.store)
+            .environment(environment.video)
     }
 }

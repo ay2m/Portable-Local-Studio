@@ -56,6 +56,12 @@ struct IOSRootView: View {
             .tag(AppSection.create)
 
             NavigationStack {
+                VideoStudioView()
+            }
+            .tabItem { Label("Video", systemImage: AppSection.video.symbol) }
+            .tag(AppSection.video)
+
+            NavigationStack {
                 GalleryView()
             }
             .tabItem { Label("Gallery", systemImage: AppSection.gallery.symbol) }

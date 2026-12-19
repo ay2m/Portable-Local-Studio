@@ -21,6 +21,7 @@
 		1D38A5749009F978C745315E /* ModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E57864B0C66DE6DE8012B3 /* ModelCatalog.swift */; };
 		1D593FB27B5CA1F10D75D777 /* ControlNetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C2CE23F0BEFD8D2847C4FF /* ControlNetCard.swift */; };
 		1D9D09242EC90FC8EF3B4695 /* StudioServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4794653DEE0B1ABACFA518AD /* StudioServer.swift */; };
+		1E9DDEC754573DF9D380E435 /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B9BEEBDF25627C07C41AEB /* ModelStore.swift */; };
 		20C410A67BC033D714397FCE /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5ABC01002BD246489D97869 /* AppSettings.swift */; };
 		2354275D8C4BB35030B76930 /* UnderssWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4BBE52120FEFDA534A021EE1 /* UnderssWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2D00390347BE6B45107446E8 /* BaseImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3C2328331539C68A2D825DC /* BaseImage.swift */; };
@@ -34,6 +35,12 @@
 		5BC14CC2EC924C5851201000 /* ResultCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FC9C90CEA1CF3FAA52D5B0 /* ResultCanvas.swift */; };
 		5DD53773705C2AD6F980CCA2 /* PromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 174DC74216DC3812CA1202C6 /* PromptCard.swift */; };
 		5EB347213845EBB3351515F8 /* PromptEnhancer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E3D65607A63026350AFDCB /* PromptEnhancer.swift */; };
+		6070367630D60D5D00111EE4 /* ImageTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6070367530D60D5D00111EE4 /* ImageTools.swift */; };
+		6070367730D60D5D00111EE4 /* ImageTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6070367530D60D5D00111EE4 /* ImageTools.swift */; };
+		6070367930D60D7900111EE4 /* ModelStoreSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6070367830D60D7900111EE4 /* ModelStoreSections.swift */; };
+		6070367A30D60D7900111EE4 /* ModelStoreSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6070367830D60D7900111EE4 /* ModelStoreSections.swift */; };
+		6070367C30D60E1D00111EE4 /* VideoStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6070367B30D60E1D00111EE4 /* VideoStudio.swift */; };
+		6070367D30D60E1D00111EE4 /* VideoStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6070367B30D60E1D00111EE4 /* VideoStudio.swift */; };
 		638E908207902FD3611E11B9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7961F2D5FB4F5BAF4DA16326 /* Assets.xcassets */; };
 		63FDE7B5B7D6DBFA40ABE894 /* UnderssWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E9576F678C905F1D6DA88 /* UnderssWidgetsBundle.swift */; };
 		65D06D84D1D41EA4A687D888 /* ResultCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FC9C90CEA1CF3FAA52D5B0 /* ResultCanvas.swift */; };
@@ -58,6 +65,7 @@
 		96A83B336C4355D8675729F5 /* GalleryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1840AEA005A4DE69E976AAC /* GalleryDetailView.swift */; };
 		96D5585A2AC6C89311C3030C /* ImageGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7910EDA3C4D0B981F8EC10 /* ImageGenerator.swift */; };
 		9A3AEA946F3B55B833809AAD /* StyleAndBaseCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D8D221B1B0FAA4C4FE18D2 /* StyleAndBaseCards.swift */; };
+		9A7E62E3640F1BA0A73CB901 /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B9BEEBDF25627C07C41AEB /* ModelStore.swift */; };
 		9DBC496F595708E13D9ED24E /* DailyIdeaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFEF48FF9689481CE88B5FA /* DailyIdeaWidget.swift */; };
 		A1CC02F430B32413CBD47DE4 /* OptionsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A5533CADF005A25C9CE79FE /* OptionsCard.swift */; };
 		A617D6BD6970BBB8BA035B3D /* ModelLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C07F0966465C66E737AB426C /* ModelLibrary.swift */; };
@@ -117,6 +125,7 @@
 
 /* Begin PBXFileReference section */
 		0A5533CADF005A25C9CE79FE /* OptionsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsCard.swift; sourceTree = "<group>"; };
+		12B9BEEBDF25627C07C41AEB /* ModelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStore.swift; sourceTree = "<group>"; };
 		14B365EF5DE6F000A9E02FE5 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		174DC74216DC3812CA1202C6 /* PromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCard.swift; sourceTree = "<group>"; };
 		1798C3CAA036B3B599D6CC3D /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -132,10 +141,13 @@
 		46C2CE23F0BEFD8D2847C4FF /* ControlNetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlNetCard.swift; sourceTree = "<group>"; };
 		478D276C7FDC429957CF6FDA /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
 		4794653DEE0B1ABACFA518AD /* StudioServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioServer.swift; sourceTree = "<group>"; };
-		4BBE52120FEFDA534A021EE1 /* UnderssWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = UnderssWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BBE52120FEFDA534A021EE1 /* UnderssWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = UnderssWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4CFEF48FF9689481CE88B5FA /* DailyIdeaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyIdeaWidget.swift; sourceTree = "<group>"; };
 		5440DD91DCF4AFF88083ADCC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5EBA456EDFE0CFE38D7FC534 /* GalleryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryStore.swift; sourceTree = "<group>"; };
+		6070367530D60D5D00111EE4 /* ImageTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageTools.swift; sourceTree = "<group>"; };
+		6070367830D60D7900111EE4 /* ModelStoreSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStoreSections.swift; sourceTree = "<group>"; };
+		6070367B30D60E1D00111EE4 /* VideoStudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoStudio.swift; sourceTree = "<group>"; };
 		61E0EA679B25827E1EAF56D7 /* StudioWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioWebView.swift; sourceTree = "<group>"; };
 		751E9576F678C905F1D6DA88 /* UnderssWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderssWidgetsBundle.swift; sourceTree = "<group>"; };
 		75F4109A6561A49DA6BC5A96 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -146,12 +158,12 @@
 		93C870F94FD1CC87F0BB33B2 /* CreateSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateSession.swift; sourceTree = "<group>"; };
 		962002FD45857093FF8027F7 /* CreateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateView.swift; sourceTree = "<group>"; };
 		9C397F671D2063A1922DCAFB /* PlatformActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformActions.swift; sourceTree = "<group>"; };
-		9FF3B1B163336D4544E4F65B /* LocalStudioMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LocalStudioMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9FF3B1B163336D4544E4F65B /* Underss.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Underss.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1416FE464B08B6FA3ECDA23 /* LocalStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStudioApp.swift; sourceTree = "<group>"; };
 		A1840AEA005A4DE69E976AAC /* GalleryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryDetailView.swift; sourceTree = "<group>"; };
 		A553E177A1E9C6634CA556ED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AB27F71937D14FD0F6A68F78 /* GenerationActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationActivityAttributes.swift; sourceTree = "<group>"; };
-		BE6E3D988F6CFA3FA9CD7B2C /* LocalStudioiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LocalStudioiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE6E3D988F6CFA3FA9CD7B2C /* Underss.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Underss.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C07F0966465C66E737AB426C /* ModelLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLibrary.swift; sourceTree = "<group>"; };
 		C108EF30949A78F66ACEB7A5 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C114B49E7AB5C5F822C257C0 /* MacRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacRootView.swift; sourceTree = "<group>"; };
@@ -171,6 +183,14 @@
 		FF9768FE9A5B62C2D9F6CCAC /* PromptLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptLibrary.swift; sourceTree = "<group>"; };
 		FFEB893AEB362BB940A7E0BC /* LocalStudioMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStudioMacApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6070367E30D60E5700111EE4 /* Video */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Video;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		2FA6B35CF80D96433498D6A1 /* Frameworks */ = {
@@ -197,8 +217,8 @@
 		05066F77963974A7C258E8BF /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				BE6E3D988F6CFA3FA9CD7B2C /* LocalStudioiOS.app */,
-				9FF3B1B163336D4544E4F65B /* LocalStudioMac.app */,
+				BE6E3D988F6CFA3FA9CD7B2C /* Underss.app */,
+				9FF3B1B163336D4544E4F65B /* Underss.app */,
 				4BBE52120FEFDA534A021EE1 /* UnderssWidgets.appex */,
 			);
 			name = Products;
@@ -268,6 +288,7 @@
 				B32CB69511DD975CC57D305A /* Intents */,
 				8991909D946CC64C9098B0CC /* Models */,
 				0DBC54CD34D9E5BAA1ADCB55 /* Settings */,
+				6070367E30D60E5700111EE4 /* Video */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -289,6 +310,7 @@
 			isa = PBXGroup;
 			children = (
 				C9674414C9260AE113E61862 /* ModelsView.swift */,
+				6070367830D60D7900111EE4 /* ModelStoreSections.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -317,9 +339,12 @@
 				EE7910EDA3C4D0B981F8EC10 /* ImageGenerator.swift */,
 				F1E57864B0C66DE6DE8012B3 /* ModelCatalog.swift */,
 				C07F0966465C66E737AB426C /* ModelLibrary.swift */,
+				12B9BEEBDF25627C07C41AEB /* ModelStore.swift */,
 				22E3D65607A63026350AFDCB /* PromptEnhancer.swift */,
 				FF9768FE9A5B62C2D9F6CCAC /* PromptLibrary.swift */,
 				61E0EA679B25827E1EAF56D7 /* StudioWebView.swift */,
+				6070367530D60D5D00111EE4 /* ImageTools.swift */,
+				6070367B30D60E1D00111EE4 /* VideoStudio.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -371,13 +396,16 @@
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				6070367E30D60E5700111EE4 /* Video */,
+			);
 			name = LocalStudioMac;
 			packageProductDependencies = (
 				BE4995335A5CBF51C9522515 /* StableDiffusion */,
 				B56D3F03012F7E95ABFA8696 /* ZIPFoundation */,
 			);
 			productName = LocalStudioMac;
-			productReference = 9FF3B1B163336D4544E4F65B /* LocalStudioMac.app */;
+			productReference = 9FF3B1B163336D4544E4F65B /* Underss.app */;
 			productType = "com.apple.product-type.application";
 		};
 		6E884A6D6E6A203E56115408 /* LocalStudioiOS */ = {
@@ -394,13 +422,16 @@
 			dependencies = (
 				83118134D8162DDC1F72F3E8 /* PBXTargetDependency */,
 			);
+			fileSystemSynchronizedGroups = (
+				6070367E30D60E5700111EE4 /* Video */,
+			);
 			name = LocalStudioiOS;
 			packageProductDependencies = (
 				94D275328ACCC799FD6C94F9 /* StableDiffusion */,
 				2EF8E0DAE69BD8A32EFF994B /* ZIPFoundation */,
 			);
 			productName = LocalStudioiOS;
-			productReference = BE6E3D988F6CFA3FA9CD7B2C /* LocalStudioiOS.app */;
+			productReference = BE6E3D988F6CFA3FA9CD7B2C /* Underss.app */;
 			productType = "com.apple.product-type.application";
 		};
 		9CC357A802798EF94A281817 /* UnderssWidgets */ = {
@@ -428,7 +459,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1600;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					23023471AF7A3F8BE83B668A = {
 						DevelopmentTeam = 76U6H3M3N6;
@@ -511,6 +542,7 @@
 			files = (
 				B6664134DB18FD7E7201BD05 /* AppEnvironment.swift in Sources */,
 				89E453A593ECB2BAA0E3C39E /* AppIntents.swift in Sources */,
+				6070367C30D60E1D00111EE4 /* VideoStudio.swift in Sources */,
 				20C410A67BC033D714397FCE /* AppSettings.swift in Sources */,
 				0FB6A7D456B36B1DFCB6D28C /* BaseImage.swift in Sources */,
 				1C149FBAC94C05CA76365669 /* ControlNetCard.swift in Sources */,
@@ -522,10 +554,12 @@
 				C84919BF8125428D4A8EA5E6 /* GenerationActivityAttributes.swift in Sources */,
 				DA004C957AF082AD5F316846 /* GenerationActivityDriver.swift in Sources */,
 				E4B6E91AF77BA26C0538EA41 /* ImageGenerator.swift in Sources */,
+				6070367A30D60D7900111EE4 /* ModelStoreSections.swift in Sources */,
 				4F82CB30BE0FA925D8E7DCDE /* LocalStudioApp.swift in Sources */,
 				7850A5D420A2B403972C34A3 /* ModelBar.swift in Sources */,
 				C6E867032F3EAAFF645202CB /* ModelCatalog.swift in Sources */,
 				360794532875D6DD95344972 /* ModelLibrary.swift in Sources */,
+				9A7E62E3640F1BA0A73CB901 /* ModelStore.swift in Sources */,
 				4276093E650133E3F304F47E /* ModelsView.swift in Sources */,
 				A1CC02F430B32413CBD47DE4 /* OptionsCard.swift in Sources */,
 				14F4CD6CE8340A8D4F4A91A7 /* PlatformActions.swift in Sources */,
@@ -536,6 +570,7 @@
 				65D06D84D1D41EA4A687D888 /* ResultCanvas.swift in Sources */,
 				D02638C1703D9898F0998A27 /* SettingsSections.swift in Sources */,
 				080B96D5F4EFB7F88A1385E5 /* ShareCard.swift in Sources */,
+				6070367730D60D5D00111EE4 /* ImageTools.swift in Sources */,
 				82975225D057361FC530687C /* StudioWebView.swift in Sources */,
 				8C4BA34BE9DD5A215F144BF1 /* StyleAndBaseCards.swift in Sources */,
 				B2B453CD8540E77B3538FF14 /* Theme.swift in Sources */,
@@ -549,6 +584,7 @@
 			files = (
 				A89E849A04A8BF2E3F187EE7 /* AppEnvironment.swift in Sources */,
 				D3E589582F577C799FE7BB6F /* AppIntents.swift in Sources */,
+				6070367D30D60E1D00111EE4 /* VideoStudio.swift in Sources */,
 				2FDB08733EE6AB3472819060 /* AppSettings.swift in Sources */,
 				2D00390347BE6B45107446E8 /* BaseImage.swift in Sources */,
 				1D593FB27B5CA1F10D75D777 /* ControlNetCard.swift in Sources */,
@@ -560,10 +596,12 @@
 				B3E08D2491256DC1DAD373A8 /* GenerationActivityAttributes.swift in Sources */,
 				96D5585A2AC6C89311C3030C /* ImageGenerator.swift in Sources */,
 				BADA380D622F498680BD754C /* LocalStudioMacApp.swift in Sources */,
+				6070367930D60D7900111EE4 /* ModelStoreSections.swift in Sources */,
 				E0E21F280768963A0D4E033F /* MacRootView.swift in Sources */,
 				B33E2B58AF57498D728C6195 /* ModelBar.swift in Sources */,
 				1D38A5749009F978C745315E /* ModelCatalog.swift in Sources */,
 				A617D6BD6970BBB8BA035B3D /* ModelLibrary.swift in Sources */,
+				1E9DDEC754573DF9D380E435 /* ModelStore.swift in Sources */,
 				FB449D7197807E81E2BCE4A0 /* ModelsView.swift in Sources */,
 				87A396B3A0BCD7158CF4B6BA /* OptionsCard.swift in Sources */,
 				83593C1A834B05E127134742 /* PlatformActions.swift in Sources */,
@@ -574,6 +612,7 @@
 				B4B3989F1907F79F2504C474 /* SettingsSections.swift in Sources */,
 				A67AE52B9F4F4DD01F41E6D3 /* ShareCard.swift in Sources */,
 				1D9D09242EC90FC8EF3B4695 /* StudioServer.swift in Sources */,
+				6070367630D60D5D00111EE4 /* ImageTools.swift in Sources */,
 				C83C7466BBD94FC4029AE647 /* StudioWebView.swift in Sources */,
 				9A3AEA946F3B55B833809AAD /* StyleAndBaseCards.swift in Sources */,
 				7DF0ACD7E9F0EA0C2AE24B67 /* Theme.swift in Sources */,
@@ -647,8 +686,11 @@
 		4614000876E0928CC5ECBE45 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -681,10 +723,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 76U6H3M3N6;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -699,8 +743,16 @@
 				MARKETING_VERSION = 2.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				OTHER_LDFLAGS = "$(inherited) -weak_framework Translation -weak_framework FoundationModels";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					Translation,
+					"-weak_framework",
+					FoundationModels,
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -732,6 +784,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = macOS/LocalStudio.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -747,8 +800,11 @@
 		C01B97D55CCFF2A2549E790C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -781,10 +837,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 76U6H3M3N6;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -806,8 +864,16 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = "$(inherited) -weak_framework Translation -weak_framework FoundationModels";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					Translation,
+					"-weak_framework",
+					FoundationModels,
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -839,6 +905,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = macOS/LocalStudio.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

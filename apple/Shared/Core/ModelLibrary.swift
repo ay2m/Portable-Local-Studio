@@ -172,8 +172,18 @@ enum ModelLibrary {
         return found
     }
 
+    /// Compiled helper models (upscalers, background removal, depth, frame interpolation) from the Model Store
+    static var toolsDirectory: URL {
+        let fm = FileManager.default
+        let base = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let dir = base.appendingPathComponent(Brand.name, isDirectory: true).appendingPathComponent("Tools", isDirectory: true)
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
     /// Copies a model folder, or unpacks a .zip, into the imported models folder. Runs off the main thread.
-    static func importModel(from source: URL) async throws -> StudioModel {
+    /// `preferredName` replaces unhelpful folder names inside downloaded zips (for example "Resources").
+    static func importModel(from source: URL, preferredName: String? = nil) async throws -> StudioModel {
         try await Task.detached(priority: .userInitiated) {
             let fm = FileManager.default
             let scoped = source.startAccessingSecurityScopedResource()
@@ -198,6 +208,7 @@ enum ModelLibrary {
 
             var name = modelFolder.lastPathComponent
             if modelFolder == staging { name = source.deletingPathExtension().lastPathComponent }
+            if let preferredName { name = preferredName }
             let destination = importedModelsDirectory.appendingPathComponent(name, isDirectory: true)
             if fm.fileExists(atPath: destination.path) { throw ModelLibraryError.alreadyExists(name) }
             if modelFolder.path.hasPrefix(staging.path) {
@@ -303,12 +314,15 @@ struct ModelCapabilities: Hashable {
     var controlNets: [String] = []
     /// Has the projection that lets Apple's multilingual text encoder replace CLIP
     var supportsMultilingual = false
+    /// Has the ControlledUnet that ControlNet modules plug into
+    var acceptsControlNet = false
 
     init(folder: URL) {
         let fm = FileManager.default
         func has(_ name: String) -> Bool { fm.fileExists(atPath: folder.appendingPathComponent(name).path) }
 
         hasEncoder = has("VAEEncoder.mlmodelc") || has("VAEEncoder.mlpackage")
+        acceptsControlNet = has("ControlledUnet.mlmodelc")
         hasRefiner = has("UnetRefiner.mlmodelc") || has("UnetRefinerChunk1.mlmodelc")
         supportsMultilingual = has("MultilingualTextEncoderProjection.mlmodelc")
 
