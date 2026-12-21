@@ -29,12 +29,23 @@ final class PromptBrowserModelTests: XCTestCase {
         let model = PromptBrowserModel(catalog: catalog, defaults: freshDefaults())
         XCTAssertEqual(model.results.map(\.id), [1, 3])
         model.query = "cat"
+        model.updateResults()
         XCTAssertEqual(model.results.map(\.id), [3])
         model.query = "zzz"
+        model.updateResults()
         XCTAssertTrue(model.results.isEmpty)
         model.query = "beach"
+        model.updateResults()
         model.includeMature = true
         XCTAssertEqual(model.results.map(\.id), [1, 2])
+    }
+
+    func testQueryChangeIsDebounced() async throws {
+        let model = PromptBrowserModel(catalog: catalog, defaults: freshDefaults())
+        model.query = "cat"
+        XCTAssertEqual(model.results.map(\.id), [1, 3], "results must not update synchronously")
+        try await Task.sleep(nanoseconds: 600_000_000)
+        XCTAssertEqual(model.results.map(\.id), [3])
     }
 
     func testShufflePicksOneResultAndRespectsMatureFlag() {

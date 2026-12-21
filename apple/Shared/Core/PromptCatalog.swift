@@ -10,19 +10,35 @@ struct CatalogPrompt: Identifiable, Hashable {
 /// The offline prompt library (Civitai prompts bundled as `prompts.jsonl`). Pure value type; no I/O except `bundled()`.
 struct PromptCatalog {
     private let entries: [CatalogPrompt]
+    /// Lowercased, diacritic-folded copy of each entry's text (parallel to `entries`), computed once for fast search.
+    private let folded: [String]
 
-    init(entries: [CatalogPrompt]) { self.entries = entries }
+    init(entries: [CatalogPrompt]) {
+        self.entries = entries
+        self.folded = entries.map { Self.fold($0.text) }
+    }
+
+    private static func fold(_ s: String) -> String {
+        s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+    }
 
     var count: Int { entries.count }
 
     private final class BundleToken {}
 
-    // Terms that mark a prompt as mature. Matched case-insensitively on word boundaries, so "document" never matches "cum".
-    private static let matureTerms = [
-        "rating_explicit", "nsfw", "nipples", "pussy", "topless", "nude", "naked", "cum", "penis", "sex",
+    // Terms that mark a prompt as mature. Matched case-insensitively. Instead of \b (which treats "_" as a word
+    // character and would miss tags like "panties_aside") a term must not touch another letter or digit, so
+    // "sextant", "Essex", "document", "analysis", "nudge" and "breastplate" stay clean while "nude_girl" flags.
+    // `\w*`-style stems are written as explicit `[a-z]*` tails only where every inflection is explicit.
+    static let matureTerms = [
+        "sex", "sexy", "sexier", "sexiest", "sexual[a-z]*", "sexting", "nude", "nudes", "nudity", "nudist[a-z]*",
+        "nipple[a-z]*", "breasts?", "porn[a-z]*", "nsfw[a-z]*", "erotic[a-z]*", "hentai", "bdsm", "uncensored",
+        "vagin[a-z]*", "labia", "anus", "pubic", "areola[a-z]*", "spread[ _]legs", "lingerie", "panties", "cleavage",
+        "cum(?:s|ming|shot[a-z]*)?", "penis[a-z]*", "boobs?", "tits", "cock", "dick", "orgasm[a-z]*", "breastless", "fellatio", "blowjob", "handjob", "masturbat[a-z]*", "ejaculat[a-z]*", "bondage", "pussy[a-z]*", "topless", "naked", "rating_explicit", "rating_questionable",
     ]
     private static let matureRegex = try! NSRegularExpression(
-        pattern: "\\b(?:" + matureTerms.joined(separator: "|") + ")\\b", options: [.caseInsensitive])
+        pattern: "(?<![A-Za-z0-9])(?:" + matureTerms.joined(separator: "|") + ")(?![A-Za-z0-9])",
+        options: [.caseInsensitive])
 
     static func isMature(_ text: String) -> Bool {
         matureRegex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
@@ -58,10 +74,12 @@ struct PromptCatalog {
     /// Case-insensitive substring search; mature entries are hidden unless `includeMature`. An empty query lists the first entries.
     func search(_ query: String, includeMature: Bool, limit: Int) -> [CatalogPrompt] {
         guard limit > 0 else { return [] }
-        let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let needle = Self.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         var result: [CatalogPrompt] = []
-        for entry in entries where includeMature || !entry.isMature {
-            if needle.isEmpty || entry.text.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive]) != nil {
+        for i in entries.indices {
+            let entry = entries[i]
+            guard includeMature || !entry.isMature else { continue }
+            if needle.isEmpty || folded[i].contains(needle) {
                 result.append(entry)
                 if result.count == limit { break }
             }
@@ -72,7 +90,7 @@ struct PromptCatalog {
     /// A random entry, honouring the mature toggle; nil when nothing qualifies.
     func random(includeMature: Bool) -> CatalogPrompt? {
         if includeMature { return entries.randomElement() }
-        // Rejection sampling is fast (~60% are safe); fall back to a scan so it can never loop forever.
+        // Only ~3% of the bundled prompts are safe (measured), so a few cheap random tries rarely hit and the filtered scan is the usual path; it also guarantees termination.
         for _ in 0..<50 {
             if let e = entries.randomElement(), !e.isMature { return e }
         }

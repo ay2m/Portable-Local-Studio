@@ -8,21 +8,22 @@ final class PromptBrowserModel {
     private let catalog: PromptCatalog
     private let defaults: UserDefaults
 
-    var query = "" { didSet { if query != oldValue { refresh() } } }
+    var query = "" { didSet { if query != oldValue { scheduleRefresh() } } }
     var includeMature: Bool {
         didSet {
             guard includeMature != oldValue else { return }
             defaults.set(includeMature, forKey: SettingsKey.showMaturePrompts)
-            refresh()
+            updateResults()
         }
     }
+    private var debounceTask: Task<Void, Never>?
     private(set) var results: [CatalogPrompt] = []
 
     init(catalog: PromptCatalog, defaults: UserDefaults = .standard) {
         self.catalog = catalog
         self.defaults = defaults
         self.includeMature = defaults.bool(forKey: SettingsKey.showMaturePrompts)
-        refresh()
+        updateResults()
     }
 
     var totalCount: Int { catalog.count }
@@ -30,11 +31,37 @@ final class PromptBrowserModel {
     /// Replaces the list with one random prompt (honouring the mature toggle); nothing happens on an empty catalog.
     func shuffle() {
         guard let pick = catalog.random(includeMature: includeMature) else { return }
+        debounceTask?.cancel()
         results = [pick]
     }
 
-    private func refresh() {
+    /// Recomputes `results` synchronously (cancelling any pending debounced refresh).
+    func updateResults() {
+        debounceTask?.cancel()
         results = catalog.search(query, includeMature: includeMature, limit: Self.resultLimit)
+    }
+
+    /// Debounces keystrokes by ~150 ms so typing stays responsive over the large catalog.
+    private func scheduleRefresh() {
+        debounceTask?.cancel()
+        debounceTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 150_000_000)
+            guard !Task.isCancelled else { return }
+            self?.updateResults()
+        }
+    }
+}
+
+/// Process-wide cache so the catalog is parsed once (off the main thread) and reused across sheet presentations.
+actor PromptCatalogCache {
+    static let shared = PromptCatalogCache()
+    private var task: Task<PromptCatalog, Never>?
+
+    func catalog() async -> PromptCatalog {
+        if let task { return await task.value }
+        let t = Task.detached(priority: .userInitiated) { PromptCatalog.bundled() }
+        task = t
+        return await t.value
     }
 }
 
@@ -79,7 +106,7 @@ struct PromptBrowserView: View {
         #endif
         .task {
             guard model == nil else { return }
-            let catalog = await Task.detached(priority: .userInitiated) { PromptCatalog.bundled() }.value
+            let catalog = await PromptCatalogCache.shared.catalog()
             model = PromptBrowserModel(catalog: catalog, defaults: .standard)
         }
     }

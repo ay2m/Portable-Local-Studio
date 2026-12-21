@@ -12,6 +12,28 @@ final class PromptCatalogTests: XCTestCase {
         XCTAssertFalse(PromptCatalog.isMature("a cat on a sofa"))
     }
 
+    func testMatureFamiliesFlag() {
+        let flagged = [
+            "sexy girl", "sex scene", "nudity", "nude model", "nipple close-up", "large breasts", "porn star", "NSFW",
+            "erotic art", "hentai style", "BDSM gear", "uncensored", "vagina", "vaginal", "labia", "anus", "pubic hair",
+            "areola", "spread legs", "lingerie", "panties", "cleavage", "cum", "penis", "pussy", "topless", "naked",
+            "rating_explicit", "rating_questionable", "nipples", "Sex", "panties_aside", "cumming", "boobs", "fellatio",
+        ]
+        for text in flagged { XCTAssertTrue(PromptCatalog.isMature(text), text) }
+    }
+
+    func testMatureFalsePositivesAvoided() {
+        for text in ["sextant on a ship", "Essex countryside", "a document", "analysis chart", "cucumber", "Sussex", "scum", "a cat", "nudge forward", "breastplate armor", "cocktail dress"] {
+            XCTAssertFalse(PromptCatalog.isMature(text), text)
+        }
+    }
+
+    func testSearchIsDiacriticInsensitive() {
+        let catalog = PromptCatalog(entries: [CatalogPrompt(id: 1, text: "Café au lait", isMature: false)])
+        XCTAssertEqual(catalog.search("cafe", includeMature: false, limit: 5).count, 1)
+        XCTAssertEqual(catalog.search("CAFÉ", includeMature: false, limit: 5).count, 1)
+    }
+
     func testSearchHidesMatureByDefault() {
         let catalog = PromptCatalog(entries: [
             CatalogPrompt(id: 1, text: "sunset beach", isMature: false),
