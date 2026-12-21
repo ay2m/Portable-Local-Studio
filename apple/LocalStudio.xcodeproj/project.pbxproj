@@ -61,6 +61,7 @@
 		87A396B3A0BCD7158CF4B6BA /* OptionsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A5533CADF005A25C9CE79FE /* OptionsCard.swift */; };
 		87B7E7249752FC2980C387F1 /* CreateSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C870F94FD1CC87F0BB33B2 /* CreateSession.swift */; };
 		87B82A99DEB62FB9CCB2555D /* StableDiffusion in Frameworks */ = {isa = PBXBuildFile; productRef = BE4995335A5CBF51C9522515 /* StableDiffusion */; };
+		87F7C5CFBDD1EE0CE1F626B7 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8859338241F29FD1CF31B9 /* LocalizationTests.swift */; };
 		89E453A593ECB2BAA0E3C39E /* AppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD4B8BE835B34F13A9CCFF2 /* AppIntents.swift */; };
 		8C4BA34BE9DD5A215F144BF1 /* StyleAndBaseCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D8D221B1B0FAA4C4FE18D2 /* StyleAndBaseCards.swift */; };
 		8C668A0D50080A35C10D6F54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7961F2D5FB4F5BAF4DA16326 /* Assets.xcassets */; };
@@ -162,6 +163,7 @@
 		32DD058A1544C221499B46D6 /* BundledModels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BundledModels; sourceTree = SOURCE_ROOT; };
 		33FC9C90CEA1CF3FAA52D5B0 /* ResultCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultCanvas.swift; sourceTree = "<group>"; };
 		397F023E53E05398B289793E /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		3D8859338241F29FD1CF31B9 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 		449B67B517B8A49FF45B63B0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4687E7391D8543ECD9CFF054 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		46C2CE23F0BEFD8D2847C4FF /* ControlNetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlNetCard.swift; sourceTree = "<group>"; };
@@ -277,6 +279,7 @@
 		08390F052C9527590AC2BA42 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				3D8859338241F29FD1CF31B9 /* LocalizationTests.swift */,
 				8ED85C474E2BFAB296E49FB5 /* ModelImportTests.swift */,
 				6E4624C23CA292DEE9776FEE /* PromptBrowserModelTests.swift */,
 				A4E6F29BF11E4B9DD1F92BEF /* PromptCatalogTests.swift */,
@@ -727,6 +730,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				87F7C5CFBDD1EE0CE1F626B7 /* LocalizationTests.swift in Sources */,
 				7E5DFD34C526026B4B880F36 /* ModelImportTests.swift in Sources */,
 				783F94A5A196D54EDB1EA687 /* PromptBrowserModelTests.swift in Sources */,
 				1DC3126D96348FF8AD0F7F64 /* PromptCatalogTests.swift in Sources */,
