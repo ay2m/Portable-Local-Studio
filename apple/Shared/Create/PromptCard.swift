@@ -13,6 +13,7 @@ struct PromptCard: View {
     @Environment(PromptTokenCounter.self) private var tokenCounter
     @Environment(PromptEnhancer.self) private var enhancer
     @FocusState private var isFocused: Bool
+    @State private var showingBrowser = false
 
     var body: some View {
         @Bindable var session = session
@@ -79,6 +80,9 @@ struct PromptCard: View {
             presetsRow
         }
         .card()
+        .sheet(isPresented: $showingBrowser) {
+            PromptBrowserView { session.prompt = $0 }
+        }
     }
 
     /// Arabic letters in the description (SD 1.x/2.x/XL's CLIP encoder only understands English)
@@ -170,6 +174,14 @@ struct PromptCard: View {
             }
             .help(Text("Surprise me"))
             .accessibilityLabel(Text("Surprise me"))
+
+            Button {
+                showingBrowser = true
+            } label: {
+                Image(systemName: "books.vertical").toolTarget()
+            }
+            .help(Text("Browse prompts"))
+            .accessibilityLabel(Text("Browse prompts"))
 
             Menu {
                 Section("Saved") {

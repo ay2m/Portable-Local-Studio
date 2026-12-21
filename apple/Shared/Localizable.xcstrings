@@ -520,6 +520,16 @@
         }
       }
     },
+    "Browse prompts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفّح الأوصاف"
+          }
+        }
+      }
+    },
     "Built in" : {
       "localizations" : {
         "ar" : {
@@ -661,6 +671,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "امسح السجل"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
           }
         }
       }
@@ -1536,6 +1556,16 @@
         }
       }
     },
+    "Include mature prompts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تضمين الأوصاف الخاصة بالبالغين"
+          }
+        }
+      }
+    },
     "Installed" : {},
     "Installing…" : {},
     "Isometric" : {
@@ -1691,6 +1721,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نشغّل %@…"
+          }
+        }
+      }
+    },
+    "Loading prompts…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل الأوصاف…"
           }
         }
       }
@@ -1943,6 +1983,16 @@
         }
       }
     },
+    "No matching prompts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد أوصاف مطابقة"
+          }
+        }
+      }
+    },
     "No model loaded" : {
       "localizations" : {
         "ar" : {
@@ -1964,6 +2014,16 @@
       }
     },
     "No models yet. Get one from the list below, or add your own." : {},
+    "No prompts available" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد أوصاف متاحة"
+          }
+        }
+      }
+    },
     "No style" : {
       "localizations" : {
         "ar" : {
@@ -2851,6 +2911,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ابحث بالوصف أو الموديل أو البذرة"
+          }
+        }
+      }
+    },
+    "Search prompts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث في الأوصاف"
           }
         }
       }
@@ -3820,6 +3890,16 @@
         }
       }
     },
+    "Try a different search." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب بحثًا مختلفًا."
+          }
+        }
+      }
+    },
     "Turn photo into depth map" : {},
     "Turn photo into edge map" : {},
     "Turn your words into pictures." : {
@@ -3884,6 +3964,16 @@
       }
     },
     "Upscale ×4" : {},
+    "Use" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم"
+          }
+        }
+      }
+    },
     "Use This Folder" : {
       "localizations" : {
         "ar" : {
