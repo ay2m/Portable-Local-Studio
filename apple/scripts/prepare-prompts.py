@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off converter: civitai-prompts/data/prompts.jsonl -> Shared/Resources/prompts.jsonl.
+"""One-off converter: Data/civitai-prompts/data/prompts.jsonl -> Shared/Resources/prompts.jsonl.
 
 Drops blank prompts, collapses whitespace runs, trims, keeps the original ids.
 Usage: python3 scripts/prepare-prompts.py [source.jsonl]
@@ -8,7 +8,7 @@ import json, re, sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent          # apple/
-src = Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent.parent / "civitai-prompts" / "data" / "prompts.jsonl"
+src = Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent.parent / "Data" / "civitai-prompts" / "data" / "prompts.jsonl"
 dst = root / "Shared" / "Resources" / "prompts.jsonl"
 dst.parent.mkdir(parents=True, exist_ok=True)
 
