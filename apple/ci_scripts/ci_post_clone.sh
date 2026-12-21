@@ -18,7 +18,7 @@ echo "Commit   : ${CI_COMMIT:-unknown}"
 defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
 defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
 
-# Ensure BundledModels exists (referenced as a folder resource by LocalStudioiOS).
+# Ensure BundledModels exists (referenced as a folder resource by UnderssiOS).
 mkdir -p "$BUNDLED_MODELS_DIR"
 
 is_coreml_model() {
@@ -28,8 +28,8 @@ is_coreml_model() {
 }
 
 # Optional: set BUNDLED_MODEL_URL in Xcode Cloud workflow environment variables to a .zip
-# containing a compiled CoreML Stable Diffusion model folder to ship inside LocalStudioiOS.
-if [[ -n "${BUNDLED_MODEL_URL:-}" ]] && [[ "${CI_XCODE_SCHEME:-}" == "LocalStudioiOS" || "${CI_PRODUCT_PLATFORM:-}" == "iOS" ]]; then
+# containing a compiled CoreML Stable Diffusion model folder to ship inside UnderssiOS.
+if [[ -n "${BUNDLED_MODEL_URL:-}" ]] && [[ "${CI_XCODE_SCHEME:-}" == "UnderssiOS" || "${CI_PRODUCT_PLATFORM:-}" == "iOS" ]]; then
     echo "Downloading CoreML model from BUNDLED_MODEL_URL..."
     TMP_DIR="$(mktemp -d)"
     trap 'rm -rf "$TMP_DIR"' EXIT

@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
+               BlueprintIdentifier = "4F0E1398E7918B530F7AE7D6"
                BuildableName = "Underss.app"
-               BlueprintName = "LocalStudioMac"
-               ReferencedContainer = "container:LocalStudio.xcodeproj">
+               BlueprintName = "UnderssiOS"
+               ReferencedContainer = "container:Underss.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,27 +33,14 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
+            BlueprintIdentifier = "4F0E1398E7918B530F7AE7D6"
             BuildableName = "Underss.app"
-            BlueprintName = "LocalStudioMac"
-            ReferencedContainer = "container:LocalStudio.xcodeproj">
+            BlueprintName = "UnderssiOS"
+            ReferencedContainer = "container:Underss.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B43638B58B98B88F74D3972E"
-               BuildableName = "LocalStudioMacTests.xctest"
-               BlueprintName = "LocalStudioMacTests"
-               ReferencedContainer = "container:LocalStudio.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
-      <CommandLineArguments>
-      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -69,10 +56,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
+            BlueprintIdentifier = "4F0E1398E7918B530F7AE7D6"
             BuildableName = "Underss.app"
-            BlueprintName = "LocalStudioMac"
-            ReferencedContainer = "container:LocalStudio.xcodeproj">
+            BlueprintName = "UnderssiOS"
+            ReferencedContainer = "container:Underss.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -86,10 +73,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "23023471AF7A3F8BE83B668A"
+            BlueprintIdentifier = "4F0E1398E7918B530F7AE7D6"
             BuildableName = "Underss.app"
-            BlueprintName = "LocalStudioMac"
-            ReferencedContainer = "container:LocalStudio.xcodeproj">
+            BlueprintName = "UnderssiOS"
+            ReferencedContainer = "container:Underss.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

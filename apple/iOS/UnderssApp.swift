@@ -2,7 +2,7 @@ import SwiftUI
 import AppIntents
 
 @main
-struct LocalStudioApp: App {
+struct UnderssApp: App {
     @State private var environment: AppEnvironment
 
     init() {

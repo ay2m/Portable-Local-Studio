@@ -7,7 +7,7 @@
 #   apple/scripts/bundle-models.sh /path/to/model-folder other-folder-in-app-models
 #   apple/scripts/bundle-models.sh --clear               # empty BundledModels again
 #
-# Then build the LocalStudioiOS target in Xcode. Model folders are git-ignored.
+# Then build the UnderssiOS target in Xcode. Model folders are git-ignored.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -58,4 +58,4 @@ for model in "${models[@]}"; do
 done
 
 echo
-echo "BundledModels now holds $(du -sh "$DEST" | cut -f1). Build the LocalStudioiOS target to ship it inside the app."
+echo "BundledModels now holds $(du -sh "$DEST" | cut -f1). Build the UnderssiOS target to ship it inside the app."

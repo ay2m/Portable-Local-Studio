@@ -1,7 +1,7 @@
 # Xcode project for the native Mac and iPhone/iPad apps.
-# The checked-in LocalStudio.xcodeproj is generated from this file:  cd apple && scripts/generate-project.sh
+# The checked-in Underss.xcodeproj is generated from this file:  cd apple && scripts/generate-project.sh
 # Change targets, files and settings here rather than in Xcode, or the next generate undoes them.
-name: LocalStudio
+name: Underss
 options:
   bundleIdPrefix: com.flygaca
   developmentLanguage: en
@@ -44,7 +44,7 @@ settings:
     OTHER_LDFLAGS: "$(inherited) -weak_framework Translation -weak_framework FoundationModels"
 
 targets:
-  LocalStudioMac:
+  UnderssMac:
     type: application
     platform: macOS
     sources:
@@ -79,7 +79,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     entitlements:
-      path: macOS/LocalStudio.entitlements
+      path: macOS/Underss.entitlements
       properties:
         # Off on purpose: the app starts the studio's local server and reads models from any folder
         com.apple.security.app-sandbox: false
@@ -90,13 +90,13 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
-  LocalStudioMacTests:
+  UnderssMacTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - path: Tests
     dependencies:
-      - target: LocalStudioMac
+      - target: UnderssMac
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
@@ -104,7 +104,7 @@ targets:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Underss.app/Contents/MacOS/Underss"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
-  LocalStudioiOS:
+  UnderssiOS:
     type: application
     platform: iOS
     sources:
@@ -156,7 +156,7 @@ targets:
           - CFBundleURLName: com.flygaca.underss
             CFBundleURLSchemes: [underss]
     entitlements:
-      path: iOS/LocalStudio.entitlements
+      path: iOS/Underss.entitlements
       properties:
         # Stable Diffusion needs more memory than the default app limit on iPhone
         com.apple.developer.kernel.increased-memory-limit: true
@@ -192,19 +192,19 @@ targets:
         OTHER_LDFLAGS: "$(inherited)"
 
 schemes:
-  LocalStudioiOS:
+  UnderssiOS:
     build:
       targets:
-        LocalStudioiOS: all
+        UnderssiOS: all
     archive:
       config: Release
-  LocalStudioMac:
+  UnderssMac:
     build:
       targets:
-        LocalStudioMac: all
+        UnderssMac: all
     test:
       config: Debug
       targets:
-        - LocalStudioMacTests
+        - UnderssMacTests
     archive:
       config: Release

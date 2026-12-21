@@ -4,12 +4,12 @@ One SwiftUI codebase (`Shared/`, `macOS/`, `iOS/`) for local Stable Diffusion im
 
 ## Build
 
-`project.yml` is the source of truth; never edit `LocalStudio.xcodeproj/project.pbxproj` by hand.
+`project.yml` is the source of truth; never edit `Underss.xcodeproj/project.pbxproj` by hand.
 
 ```sh
 brew install xcodegen          # once
-scripts/generate-project.sh    # regenerate LocalStudio.xcodeproj
-open LocalStudio.xcodeproj     # run scheme LocalStudioMac or LocalStudioiOS
+scripts/generate-project.sh    # regenerate Underss.xcodeproj
+open Underss.xcodeproj     # run scheme UnderssMac or UnderssiOS
 ```
 
 Targets: macOS 14.0+, iOS 17.0+. Swift packages (ml-stable-diffusion, ZIPFoundation) resolve automatically.
@@ -17,7 +17,7 @@ Targets: macOS 14.0+, iOS 17.0+. Swift packages (ml-stable-diffusion, ZIPFoundat
 ## Tests
 
 ```sh
-xcodebuild -scheme LocalStudioMac -destination 'platform=macOS' test
+xcodebuild -scheme UnderssMac -destination 'platform=macOS' test
 ```
 
 Covers the prompt catalog, prompt browser logic, model import and localization (22 tests).

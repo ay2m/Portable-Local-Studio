@@ -3,7 +3,7 @@ import AppKit
 import AppIntents
 
 @main
-struct LocalStudioMacApp: App {
+struct UnderssMacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var server = StudioServer()
     @State private var environment: AppEnvironment
