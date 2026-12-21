@@ -332,9 +332,34 @@ private struct StudioSettingsTab: View {
                     }
                     Button("Run Setup in Terminal") { server.runSetupInTerminal() }
                 }
-                Text("To use the studio from your iPhone, run UAIS_HOST=0.0.0.0 ./mac.sh in Terminal and enter this Mac's address in the iPhone app.")
+            }
+            Section {
+                @Bindable var server = server
+                Toggle("Share with iPhone and iPad", isOn: $server.shareOnNetwork)
+                switch server.sharing {
+                case .on(let address):
+                    Label {
+                        Text("Shared on Wi-Fi at \(address). Open Underss on your iPhone or iPad › Settings › Mac Studio and tap this Mac.")
+                    } icon: {
+                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                    }
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                case .unavailable(let reason):
+                    Label {
+                        Text(verbatim: reason)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    }
+                    .font(.caption)
+                case .off:
+                    Text(server.shareOnNetwork
+                         ? "Start the studio to share it."
+                         : "Lets your iPhone and iPad on the same Wi-Fi use the full studio. The studio has no password, so only share on networks you trust.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("iPhone and iPad")
             }
             Section {
                 DisclosureGroup("Server log", isExpanded: $showsLog) {

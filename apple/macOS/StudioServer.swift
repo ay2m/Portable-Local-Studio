@@ -21,8 +21,30 @@ final class StudioServer {
 
     let port: Int
     @ObservationIgnored private var process: Process?
+    @ObservationIgnored private let advertiser = StudioAdvertiser()
 
     static let rootDefaultsKey = "studioRoot"
+    static let shareDefaultsKey = "studio.shareOnNetwork"
+
+    /// Whether the iPhone and iPad apps on the same Wi-Fi can use this studio
+    enum Sharing: Equatable {
+        case off
+        /// Reachable on the network at this address and announced with Bonjour
+        case on(address: String)
+        /// Sharing is wanted but the studio can't be reached on the network
+        case unavailable(String)
+    }
+
+    private(set) var sharing: Sharing = .off
+
+    /// The person's choice; changing it rebinds the studio and starts or stops the announcement
+    var shareOnNetwork: Bool = UserDefaults.standard.bool(forKey: StudioServer.shareDefaultsKey) {
+        didSet {
+            guard shareOnNetwork != oldValue else { return }
+            UserDefaults.standard.set(shareOnNetwork, forKey: Self.shareDefaultsKey)
+            Task { await applySharingChange() }
+        }
+    }
 
     init(port: Int = 1420) {
         self.port = port
@@ -109,6 +131,7 @@ final class StudioServer {
         if case .starting = state { return }
         if await isHealthy() {
             state = .running(external: process == nil)
+            await updateSharing()
             return
         }
         guard Self.isStudioRoot(root) else {
@@ -132,6 +155,12 @@ final class StudioServer {
         proc.currentDirectoryURL = root
         var env = ProcessInfo.processInfo.environment
         env["PORT"] = String(port)
+        // The studio only listens to this Mac unless sharing is on (it has no login)
+        if shareOnNetwork {
+            env["UAIS_HOST"] = "0.0.0.0"
+        } else {
+            env.removeValue(forKey: "UAIS_HOST")
+        }
         // GUI apps start with a bare PATH; add the usual tool locations the backends may need
         let extraPath = ["/opt/homebrew/bin", "/usr/local/bin", node.deletingLastPathComponent().path]
         env["PATH"] = (extraPath + [(env["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin")]).joined(separator: ":")
@@ -171,6 +200,7 @@ final class StudioServer {
             guard process != nil else { return }
             if await isHealthy() {
                 state = .running(external: false)
+                await updateSharing()
                 return
             }
         }
@@ -179,6 +209,8 @@ final class StudioServer {
 
     /// Stops the server this app started (SIGTERM lets it shut its model backends down too)
     func stop() {
+        advertiser.stop()
+        sharing = .off
         guard let proc = process else {
             state = .stopped
             return
@@ -186,6 +218,44 @@ final class StudioServer {
         proc.terminate()
         process = nil
         state = .stopped
+    }
+
+    // MARK: Sharing with iPhone and iPad
+
+    private func applySharingChange() async {
+        guard isRunning else {
+            if !shareOnNetwork { sharing = .off }
+            return
+        }
+        // A studio this app started is restarted so it listens on the network (or stops doing so)
+        if process != nil {
+            await restart()
+        } else {
+            await updateSharing()
+        }
+    }
+
+    /// Checks the studio really answers on the Wi-Fi address before announcing it
+    private func updateSharing() async {
+        guard shareOnNetwork, isRunning else {
+            advertiser.stop()
+            sharing = .off
+            return
+        }
+        guard let address = lanAddress else {
+            advertiser.stop()
+            sharing = .unavailable(String(localized: "This Mac isn't connected to Wi-Fi or Ethernet."))
+            return
+        }
+        if await isHealthy(at: URL(string: "http://\(address):\(port)/")!) {
+            advertiser.start(name: Host.current().localizedName ?? Brand.name, address: address, port: port)
+            sharing = .on(address: address)
+        } else {
+            advertiser.stop()
+            sharing = .unavailable(isExternal
+                ? String(localized: "The studio was started outside the app and only listens to this Mac. Stop it, then start it from here.")
+                : String(localized: "The studio doesn't answer on the network. Check that the firewall allows incoming connections for Node."))
+        }
     }
 
     /// Blocking stop used when the app quits, so no server is left behind
@@ -217,8 +287,8 @@ final class StudioServer {
 
     // MARK: Helpers
 
-    private func isHealthy() async -> Bool {
-        var request = URLRequest(url: baseURL.appendingPathComponent("api/health"))
+    private func isHealthy(at base: URL? = nil) async -> Bool {
+        var request = URLRequest(url: (base ?? baseURL).appendingPathComponent("api/health"))
         request.timeoutInterval = 1.5
         guard let (_, response) = try? await URLSession.shared.data(for: request) else { return false }
         return (response as? HTTPURLResponse)?.statusCode == 200
