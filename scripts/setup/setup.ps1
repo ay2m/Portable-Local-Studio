@@ -1,4 +1,4 @@
-# Uncensored AI Studio - Setup Script
+# Underss - Setup Script
 # scripts/setup/ lives under root, app/ is a root sibling of scripts/
 
 $scriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -305,7 +305,7 @@ if (-not $nodeReady) {
     }
 
     if (-not $nodeReady) {
-        Print-Fail "Portable Node.js install is incomplete or corrupted. Close any running Uncensored AI Studio windows, delete app/tools/node-win, then run setup again."
+        Print-Fail "Portable Node.js install is incomplete or corrupted. Close any running Underss windows, delete app/tools/node-win, then run setup again."
         Read-Host; exit 1
     }
 
@@ -639,7 +639,7 @@ Write-Host ""
 
 if (-not (Test-Path $npmCmd)) {
     Print-Fail "npm.cmd was not found at $npmCmd"
-    Print-Fail "Close any running Uncensored AI Studio windows, delete app/tools/node-win, then run setup again."
+    Print-Fail "Close any running Underss windows, delete app/tools/node-win, then run setup again."
     Read-Host; exit 1
 }
 

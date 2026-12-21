@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Uncensored AI Studio - macOS Launcher
+# Underss - macOS Launcher
 # Double-click or run: ./mac.sh
 #
 
@@ -177,7 +177,7 @@ if [[ -n "$SETUP_REASON" ]]; then
   if [[ "$SETUP_MODE" == "First-Time Setup" ]]; then
     echo "  This looks like your first run on macOS. Setting up automatically..."
   else
-    echo "  Uncensored AI Studio needs a quick repair before launch."
+    echo "  Underss needs a quick repair before launch."
   fi
   echo "  Reason: $SETUP_REASON"
   echo "  Models are not downloaded during setup. Download or import them in the app."
@@ -229,7 +229,7 @@ elif command -v fuser >/dev/null 2>&1; then
 fi
 
 # Start the server
-echo "  Starting Uncensored AI Studio..."
+echo "  Starting Underss..."
 export PATH="$NODE_DIR/bin:$PATH"
 export FRONTEND_PORT="$FRONTEND_PORT"
 

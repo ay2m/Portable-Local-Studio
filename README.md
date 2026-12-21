@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo/mark-on-dark.svg" />
-    <img src="assets/branding/logo/mark.svg" alt="Portable AI Studio logo" width="120" height="120" />
+    <img src="assets/branding/logo/mark.svg" alt="Underss logo" width="120" height="120" />
   </picture>
 </p>
 
-<h1 align="center">Portable AI Studio</h1>
+<h1 align="center">Underss</h1>
 
 <p align="center">
   <strong>A premium, zero-configuration local AI studio and offline GUI for Stable Diffusion (Image Generation), LLMs (Chat), Whisper (Speech-to-Text), and Kokoro (Text-to-Speech). Powered by hardware-accelerated GPU and NPU execution on Windows, Linux, and macOS.</strong>
@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://youtu.be/yeFvP3SWMak">
-    <img src="https://img.youtube.com/vi/yeFvP3SWMak/maxresdefault.jpg" alt="Uncensored AI Studio Video Tutorial" width="800" style="border-radius: 8px;" />
+    <img src="https://img.youtube.com/vi/yeFvP3SWMak/maxresdefault.jpg" alt="Underss Video Tutorial" width="800" style="border-radius: 8px;" />
   </a>
 </p>
 
@@ -65,7 +65,7 @@
 
 ## 📖 Table of Contents
 * [Screenshots](#screenshots)
-* [What is Portable AI Studio?](#what-is-uncensored-ai-studio)
+* [What is Underss?](#what-is-uncensored-ai-studio)
 * [Key Features](#key-features)
 * [Workspace & Engine Architecture](#workspace-architecture)
 * [Supported Models](#supported-models)
@@ -82,9 +82,9 @@
 
 ---
 
-## <a id="what-is-uncensored-ai-studio"></a>📖 What is Portable AI Studio?
+## <a id="what-is-uncensored-ai-studio"></a>📖 What is Underss?
 
-**Portable AI Studio** is a completely offline, zero-setup, self-contained AI studio for Windows, Linux, and macOS. Unlike cloud-based AI systems, it runs entirely on your own hardware with no censorship, tracking, subscriptions, or login requirements.
+**Underss** is a completely offline, zero-setup, self-contained AI studio for Windows, Linux, and macOS. Unlike cloud-based AI systems, it runs entirely on your own hardware with no censorship, tracking, subscriptions, or login requirements.
 
 It unifies four major local AI capabilities into one high-performance desktop interface:
 1. **🎨 Image Generation (Stable Diffusion):** Generate and edit high-quality images offline using `.safetensors`, `.gguf`, or `.ckpt` model weights.
@@ -368,7 +368,7 @@ Then restart the app with `./linux.sh` (Linux) or `./mac.sh` (macOS).
 
 ## <a id="arabic"></a>🇸🇦 بالعربي
 
-**Portable AI Studio** استوديو ذكاء اصطناعي يشتغل على جهازك بالكامل، بدون نت وبدون اشتراك. تقدر تولّد صور، تسولف مع موديلات لغوية، تفرّغ الصوت لنص، وتحوّل النص لصوت.
+**Underss** استوديو ذكاء اصطناعي يشتغل على جهازك بالكامل، بدون نت وبدون اشتراك. تقدر تولّد صور، تسولف مع موديلات لغوية، تفرّغ الصوت لنص، وتحوّل النص لصوت.
 
 **تشغيل الواجهة بالعربي:** افتح **الإعدادات** واختر **العربية (سعودي)**، أو اضغط زر اللغة فوق في القائمة الجانبية. الواجهة كلها تنقلب من اليمين لليسار.
 
