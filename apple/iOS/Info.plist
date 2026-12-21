@@ -47,8 +47,12 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_underss._tcp</string>
+	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connects to the Underss studio running on your Mac.</string>
+	<string>Finds and connects to the Underss studio running on your Mac.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves the images you create to your photo library.</string>
 	<key>NSSupportsLiveActivities</key>

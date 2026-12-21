@@ -49,10 +49,12 @@ targets:
     platform: macOS
     sources:
       - path: Shared
-        excludes: [Video]
+        excludes: [Video, Resources]
       # A synchronized folder: files added here in Xcode join the target automatically
       - path: Shared/Video
         type: syncedFolder
+      - path: Shared/Resources/prompts.jsonl
+        buildPhase: resources
       - path: WidgetShared
       - path: macOS
     dependencies:
@@ -72,6 +74,8 @@ targets:
         LSStudioRoot: $(SRCROOT)/..
         NSMicrophoneUsageDescription: The studio records your voice to turn it into text.
         NSAppleEventsUsageDescription: Opens Terminal to run the one-time studio setup.
+        NSLocalNetworkUsageDescription: Lets your iPhone and iPad find and use the studio on this Mac.
+        NSBonjourServices: [_underss._tcp]
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     entitlements:
@@ -86,15 +90,31 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
+  LocalStudioMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: LocalStudioMac
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.flygaca.underss.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Underss.app/Contents/MacOS/Underss"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
   LocalStudioiOS:
     type: application
     platform: iOS
     sources:
       - path: Shared
-        excludes: [Video]
+        excludes: [Video, Resources]
       # A synchronized folder: files added here in Xcode join the target automatically
       - path: Shared/Video
         type: syncedFolder
+      - path: Shared/Resources/prompts.jsonl
+        buildPhase: resources
       - path: WidgetShared
       - path: iOS
       # Models placed here by scripts/bundle-models.sh ship inside the app, ready offline from first launch
@@ -124,7 +144,9 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         NSPhotoLibraryAddUsageDescription: Saves the images you create to your photo library.
-        NSLocalNetworkUsageDescription: Connects to the Underss studio running on your Mac.
+        NSLocalNetworkUsageDescription: Finds and connects to the Underss studio running on your Mac.
+        # Macs sharing their studio announce it under this Bonjour type
+        NSBonjourServices: [_underss._tcp]
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         # Generation progress on the Lock Screen and in the Dynamic Island
@@ -180,5 +202,9 @@ schemes:
     build:
       targets:
         LocalStudioMac: all
+    test:
+      config: Debug
+      targets:
+        - LocalStudioMacTests
     archive:
       config: Release

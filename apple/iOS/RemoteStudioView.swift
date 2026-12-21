@@ -8,6 +8,7 @@ struct RemoteStudioView: View {
     @State private var reloadToken = 0
     @State private var checking = false
     @State private var errorMessage: String?
+    @State private var browser = StudioBrowser()
 
     var body: some View {
         Group {
@@ -44,10 +45,78 @@ struct RemoteStudioView: View {
             }
         }
         .navigationTitle(Text("Mac Studio"))
+        .onAppear { browser.start() }
+        .onDisappear { browser.stop() }
+    }
+
+    /// Running on a Mac (the iPad app on Apple silicon) or in the Simulator, the studio can be on this very computer
+    private var canUseThisMac: Bool {
+        #if targetEnvironment(simulator)
+        return true
+        #else
+        return ProcessInfo.processInfo.isiOSAppOnMac
+        #endif
+    }
+
+    /// Macs that announce their studio, plus this Mac when the app runs on one
+    @ViewBuilder
+    private var nearbySection: some View {
+        Section {
+            if canUseThisMac {
+                macRow(title: Text("This Mac"), detail: Text(verbatim: "localhost"), symbol: "laptopcomputer") {
+                    address = "localhost"
+                }
+            }
+            ForEach(browser.macs) { mac in
+                macRow(title: Text(verbatim: mac.name), detail: Text(verbatim: mac.address), symbol: "desktopcomputer") {
+                    address = mac.address
+                }
+            }
+            if browser.macs.isEmpty {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Looking for Macs sharing their studio…")
+                        .foregroundStyle(.secondary)
+                }
+                .font(.callout)
+            }
+        } header: {
+            Text("Nearby Macs")
+        } footer: {
+            if browser.macs.isEmpty {
+                Text("On your Mac, open Underss › Settings › Studio and turn on Share with iPhone and iPad.")
+            }
+        }
+    }
+
+    private func macRow(title: Text, detail: Text, symbol: String, select: @escaping () -> Void) -> some View {
+        Button {
+            select()
+            Task { await connect() }
+        } label: {
+            HStack {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        title.foregroundStyle(.primary)
+                        detail.font(.caption).foregroundStyle(.secondary).forceLeftToRight()
+                    }
+                } icon: {
+                    Image(systemName: symbol)
+                }
+                Spacer()
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .contentShape(Rectangle())
+        }
+        .disabled(checking)
     }
 
     private var connectForm: some View {
         Form {
+            nearbySection
+
             Section {
                 TextField("192.168.1.20", text: $address)
                     .keyboardType(.URL)
@@ -65,7 +134,7 @@ struct RemoteStudioView: View {
                 }
                 .disabled(address.trimmingCharacters(in: .whitespaces).isEmpty || checking)
             } header: {
-                Text("Your Mac's address")
+                Text("Or type your Mac's address")
             } footer: {
                 if let errorMessage {
                     Text(verbatim: errorMessage).foregroundStyle(.red)
@@ -98,10 +167,10 @@ struct RemoteStudioView: View {
             }
 
             Section("How to connect") {
-                Label("On the Mac, open Terminal in the studio folder and run: UAIS_HOST=0.0.0.0 ./mac.sh", systemImage: "1.circle")
-                Label("Find the Mac's address in System Settings › Wi-Fi › Details (for example 192.168.1.20).", systemImage: "2.circle")
-                Label("Keep both devices on the same Wi-Fi, enter the address above and tap Connect.", systemImage: "3.circle")
-                Text("Anyone on the same network can open the studio while it's shared this way, so only do it on networks you trust.")
+                Label("On your Mac, open Underss › Settings › Studio and turn on Share with iPhone and iPad.", systemImage: "1.circle")
+                Label("Keep both devices on the same Wi-Fi. Your Mac appears under Nearby Macs; tap it.", systemImage: "2.circle")
+                Label("Not listed? Type the Mac's address shown in that same setting, then tap Connect.", systemImage: "3.circle")
+                Text("Anyone on the same network can open the studio while it's shared, so only share on networks you trust.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -130,6 +199,10 @@ struct RemoteStudioView: View {
         return components.url
     }
 
+    private func isLocal(_ url: URL) -> Bool {
+        ["localhost", "127.0.0.1", "::1"].contains(url.host ?? "")
+    }
+
     private func connect() async {
         errorMessage = nil
         guard let url = studioURL() else {
@@ -146,7 +219,9 @@ struct RemoteStudioView: View {
             connectedURL = url
             remember(address.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            errorMessage = String(localized: "Couldn't reach the studio. Check that it's running with UAIS_HOST=0.0.0.0 and that both devices are on the same Wi-Fi.")
+            errorMessage = isLocal(url)
+                ? String(localized: "The studio isn't running on this Mac. Open Underss for Mac and start the studio, then try again.")
+                : String(localized: "Couldn't reach the studio. On your Mac, open Underss › Settings › Studio, turn on Share with iPhone and iPad, and keep both devices on the same Wi-Fi.")
         }
     }
 }

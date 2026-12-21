@@ -40,6 +40,12 @@
 	</dict>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Opens Terminal to run the one-time studio setup.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_underss._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Lets your iPhone and iPad find and use the studio on this Mac.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The studio records your voice to turn it into text.</string>
 </dict>
