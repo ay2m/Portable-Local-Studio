@@ -61,6 +61,37 @@ final class ModelCatalog {
         }
     }
 
+    /// Imports every model zip / folder directly inside `directory`. Models you already have are skipped;
+    /// other failures are collected into `errorMessage` and don't stop the rest.
+    func importAll(
+        from directory: URL,
+        autoLoad: Bool = true,
+        importer: @escaping (URL) async throws -> StudioModel = { try await ModelLibrary.importModel(from: $0) }
+    ) async {
+        isImporting = true
+        defer { isImporting = false }
+        let scoped = directory.startAccessingSecurityScopedResource()
+        defer { if scoped { directory.stopAccessingSecurityScopedResource() } }
+
+        let items = ModelLibrary.importableItems(in: directory)
+        var failures: [String] = []
+        for item in items {
+            do {
+                _ = try await importer(item)
+            } catch ModelLibraryError.alreadyExists {
+                continue
+            } catch {
+                failures.append("\(item.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+        if items.isEmpty {
+            errorMessage = String(localized: "No CoreML models or .zip files were found in that folder.")
+        } else if !failures.isEmpty {
+            errorMessage = failures.joined(separator: "\n")
+        }
+        await refresh(autoLoad: autoLoad)
+    }
+
     func delete(_ model: StudioModel) async {
         if generator.loadedModel == model { generator.unload() }
         do {

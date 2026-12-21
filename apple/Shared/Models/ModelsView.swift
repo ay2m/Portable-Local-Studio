@@ -7,6 +7,9 @@ struct ModelsView: View {
     @Environment(ImageGenerator.self) private var generator
     @Environment(ModelStore.self) private var store
     @State private var isImporting = false
+    #if os(macOS)
+    @State private var isImportingFolder = false
+    #endif
     @State private var confirmDelete: StudioModel?
     @State private var isDropTargeted = false
 
@@ -66,6 +69,12 @@ struct ModelsView: View {
                 }
                 #if os(macOS)
                 Button {
+                    isImportingFolder = true
+                } label: {
+                    Label("Import from folder…", systemImage: "folder.badge.plus")
+                }
+                .disabled(catalog.isImporting)
+                Button {
                     PlatformActions.open(ModelLibrary.importedModelsDirectory)
                 } label: {
                     Label("Open Models Folder", systemImage: "folder")
@@ -89,6 +98,9 @@ struct ModelsView: View {
                 Label("6-bit and palettized models are smaller and fit on iPhone", systemImage: "iphone")
                 Label("SDXL models make 1024-pixel pictures; they need a Mac or a recent iPad with plenty of memory", systemImage: "rectangle.expand.vertical")
                 Label("Put ControlNet models in a controlnet folder inside the model folder", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                #if os(macOS)
+                Label("Import from folder adds every CoreML model and .zip in it. .safetensors files (such as LoRAs) are skipped because Core ML can't load them without conversion", systemImage: "doc.badge.gearshape")
+                #endif
             }
             .font(.callout)
             .foregroundStyle(.secondary)
@@ -125,6 +137,11 @@ struct ModelsView: View {
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.folder, .zip], allowsMultipleSelection: false) { result in
             if case .success(let urls) = result, let url = urls.first { Task { await catalog.importModel(url) } }
         }
+        #if os(macOS)
+        .fileImporter(isPresented: $isImportingFolder, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
+            if case .success(let urls) = result, let url = urls.first { Task { await catalog.importAll(from: url) } }
+        }
+        #endif
         .alert(String(localized: "Something went wrong"), isPresented: Binding(get: { catalog.errorMessage != nil }, set: { if !$0 { catalog.errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {

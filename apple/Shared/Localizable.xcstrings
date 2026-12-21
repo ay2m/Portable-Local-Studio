@@ -1556,6 +1556,38 @@
         }
       }
     },
+    "Import from folder adds every CoreML model and .zip in it. .safetensors files (such as LoRAs) are skipped because Core ML can't load them without conversion" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستيراد من مجلد يضيف كل نموذج CoreML وكل ملف .zip فيه. ملفات .safetensors (مثل LoRA) يتم تخطيها لأن Core ML لا يستطيع تحميلها دون تحويل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from folder adds every CoreML model and .zip in it. .safetensors files (such as LoRAs) are skipped because Core ML can't load them without conversion"
+          }
+        }
+      }
+    },
+    "Import from folder…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استيراد من مجلد…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from folder…"
+          }
+        }
+      }
+    },
     "Include mature prompts" : {
       "localizations" : {
         "ar" : {
@@ -1948,6 +1980,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الصورة التالية"
+          }
+        }
+      }
+    },
+    "No CoreML models or .zip files were found in that folder." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم العثور على نماذج CoreML أو ملفات .zip في هذا المجلد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No CoreML models or .zip files were found in that folder."
           }
         }
       }

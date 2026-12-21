@@ -172,6 +172,21 @@ enum ModelLibrary {
         return found
     }
 
+    /// The `.zip` files and Core ML model folders directly inside `directory`, sorted by name.
+    /// Anything else (`.safetensors` LoRAs, other folders, loose files) is ignored.
+    static func importableItems(in directory: URL) -> [URL] {
+        let fm = FileManager.default
+        guard let children = try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]) else {
+            return []
+        }
+        return children
+            .filter { child in
+                if isDirectory(child) { return child.lastPathComponent != "__MACOSX" && isCoreMLStableDiffusion(child) }
+                return child.pathExtension.lowercased() == "zip"
+            }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+    }
+
     /// Compiled helper models (upscalers, background removal, depth, frame interpolation) from the Model Store
     static var toolsDirectory: URL {
         let fm = FileManager.default
