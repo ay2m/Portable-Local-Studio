@@ -88,6 +88,20 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
+  LocalStudioMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: LocalStudioMac
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.flygaca.underss.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Underss.app/Contents/MacOS/Underss"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
   LocalStudioiOS:
     type: application
     platform: iOS
@@ -184,5 +198,9 @@ schemes:
     build:
       targets:
         LocalStudioMac: all
+    test:
+      config: Debug
+      targets:
+        - LocalStudioMacTests
     archive:
       config: Release
