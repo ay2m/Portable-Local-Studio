@@ -49,10 +49,12 @@ targets:
     platform: macOS
     sources:
       - path: Shared
-        excludes: [Video]
+        excludes: [Video, Resources]
       # A synchronized folder: files added here in Xcode join the target automatically
       - path: Shared/Video
         type: syncedFolder
+      - path: Shared/Resources/prompts.jsonl
+        buildPhase: resources
       - path: WidgetShared
       - path: macOS
     dependencies:
@@ -107,10 +109,12 @@ targets:
     platform: iOS
     sources:
       - path: Shared
-        excludes: [Video]
+        excludes: [Video, Resources]
       # A synchronized folder: files added here in Xcode join the target automatically
       - path: Shared/Video
         type: syncedFolder
+      - path: Shared/Resources/prompts.jsonl
+        buildPhase: resources
       - path: WidgetShared
       - path: iOS
       # Models placed here by scripts/bundle-models.sh ship inside the app, ready offline from first launch
