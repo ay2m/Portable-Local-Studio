@@ -28,6 +28,19 @@ final class PromptCatalogTests: XCTestCase {
         }
     }
 
+    func testExtendedMatureTermsFlag() {
+        let flagged = ["ass focus", "big butt", "butts", "buttocks", "booty shorts", "wearing a thong", "slutty", "upskirt", "underboob",
+                       "sideboob", "camel toe", "vulva", "clitoris", "semen", "doggy style", "penetration", "fuck", "crotch",
+                       "see-through dress", "see through", "stripper", "lewd", "ahegao", "explicit", "her_ass_"]
+        for text in flagged { XCTAssertTrue(PromptCatalog.isMature(text), text) }
+    }
+
+    func testExtendedMatureTermsAvoidFalsePositives() {
+        for text in ["glass of water", "button", "bass guitar", "assess", "class", "cassette", "butter", "thought", "passion", "assassin"] {
+            XCTAssertFalse(PromptCatalog.isMature(text), text)
+        }
+    }
+
     func testSearchIsDiacriticInsensitive() {
         let catalog = PromptCatalog(entries: [CatalogPrompt(id: 1, text: "Café au lait", isMature: false)])
         XCTAssertEqual(catalog.search("cafe", includeMature: false, limit: 5).count, 1)

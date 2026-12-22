@@ -59,6 +59,9 @@ struct PromptCatalog {
         "nipple[a-z]*", "breasts?", "porn[a-z]*", "nsfw[a-z]*", "erotic[a-z]*", "hentai", "bdsm", "uncensored",
         "vagin[a-z]*", "labia", "anus", "pubic", "areola[a-z]*", "spread[ _]legs", "lingerie", "panties", "cleavage",
         "cum(?:s|ming|shot[a-z]*)?", "penis[a-z]*", "boobs?", "tits", "cock", "dick", "orgasm[a-z]*", "breastless", "fellatio", "blowjob", "handjob", "masturbat[a-z]*", "ejaculat[a-z]*", "bondage", "pussy[a-z]*", "topless", "naked", "rating_explicit", "rating_questionable",
+        "ass(?:es)?", "butt(?:s|ocks)?", "booty", "thong[a-z]*", "slut[a-z]*", "upskirt[a-z]*", "underboob[a-z]*", "sideboob[a-z]*",
+        "camel[ _-]?toe", "vulva", "clitoris", "semen", "doggy[ _-]?style", "penetrat[a-z]*", "fuck[a-z]*", "crotch", "see[ _-]?through",
+        "stripper[a-z]*", "lewd", "ahegao", "explicit",
     ]
     private static let matureRegex = try! NSRegularExpression(
         pattern: "(?<![A-Za-z0-9])(?:" + matureTerms.joined(separator: "|") + ")(?![A-Za-z0-9])",
