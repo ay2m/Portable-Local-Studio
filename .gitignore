@@ -50,6 +50,6 @@ __pycache__/
 Thumbs.db
 
 # Xcode-generated workspace state
-*.xcodeproj/project.xcworkspace/xcshareddata/
-*.xcodeproj/project.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
+**/project.xcworkspace/xcshareddata/
+**/project.xcworkspace/xcuserdata/
+**/xcuserdata/
