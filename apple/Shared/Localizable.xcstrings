@@ -4,6 +4,16 @@
     "" : {
       "shouldTranslate" : false
     },
+    "Adapt for SD 1.5" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تكييف لـ SD 1.5"
+          }
+        }
+      }
+    },
     "Animals" : {
       "localizations" : {
         "ar" : {
@@ -50,6 +60,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "منظر طبيعي"
+          }
+        }
+      }
+    },
+    "Nothing is left after adapting, so the original prompt is used." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يبقَ شيء بعد التكييف، لذا سيُستخدم الوصف الأصلي."
+          }
+        }
+      }
+    },
+    "Original" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأصلي"
+          }
+        }
+      }
+    },
+    "Removed %lld tags" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تمت إزالة %lld وسم"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تمت إزالة وسم واحد"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تمت إزالة وسمين"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تمت إزالة %lld وسوم"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تمت إزالة %lld وسمًا"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تمت إزالة %lld وسم"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Removed %lld tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Removed %lld tags"
+                }
+              }
+            }
           }
         }
       }
@@ -4139,6 +4233,16 @@
         }
       }
     },
+    "Shortened to fit the 75-token limit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم اختصاره ليناسب حد 75 رمزًا"
+          }
+        }
+      }
+    },
     "Show" : {
       "localizations" : {
         "ar" : {
@@ -5216,6 +5320,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدم"
+          }
+        }
+      }
+    },
+    "Use & generate" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم وأنشئ"
           }
         }
       }

@@ -115,4 +115,74 @@ final class PromptBrowserModelTests: XCTestCase {
         XCTAssertEqual(model.scope, .all)
         XCTAssertEqual(model.results.count, 1)
     }
+
+    // MARK: Adapt for SD 1.5 and categories
+
+    private let ponyCatalog = PromptCatalog(entries: [
+        CatalogPrompt(id: 1, text: "score_9, score_8_up, (masterpiece:1.2), cat on a sofa, cat on a sofa", isMature: false),
+        CatalogPrompt(id: 2, text: "score_9, score_8_up, source_anime", isMature: false),
+        CatalogPrompt(id: 3, text: "portrait of a woman, nude", isMature: true),
+        CatalogPrompt(id: 4, text: "portrait of an old man", isMature: false),
+        CatalogPrompt(id: 5, text: "mountain lake at sunset", isMature: false),
+    ])
+
+    func testAdaptDefaultsToTrueAndPersists() {
+        let defaults = freshDefaults()
+        let first = PromptBrowserModel(catalog: ponyCatalog, defaults: defaults)
+        XCTAssertTrue(first.adaptForSD15)
+        first.adaptForSD15 = false
+        XCTAssertFalse(PromptBrowserModel(catalog: ponyCatalog, defaults: defaults).adaptForSD15)
+        XCTAssertEqual(defaults.object(forKey: SettingsKey.adaptPrompts) as? Bool, false)
+    }
+
+    func testTextToUseAdaptsWhenOn() {
+        let model = PromptBrowserModel(catalog: ponyCatalog, defaults: freshDefaults())
+        let result = model.textToUse(for: ponyCatalog.entry(id: 1)!, tokenCount: nil)
+        XCTAssertEqual(result.text, "masterpiece, cat on a sofa")
+        XCTAssertNotNil(result.adapted)
+        XCTAssertFalse(result.adapted!.removed.isEmpty)
+    }
+
+    func testTextToUseReturnsOriginalWhenOff() {
+        let model = PromptBrowserModel(catalog: ponyCatalog, defaults: freshDefaults())
+        model.adaptForSD15 = false
+        let item = ponyCatalog.entry(id: 1)!
+        let result = model.textToUse(for: item, tokenCount: nil)
+        XCTAssertEqual(result.text, item.text)
+        XCTAssertNil(result.adapted)
+    }
+
+    func testEmptyAdaptationFallsBackToOriginal() {
+        let model = PromptBrowserModel(catalog: ponyCatalog, defaults: freshDefaults())
+        let item = ponyCatalog.entry(id: 2)!
+        let result = model.textToUse(for: item, tokenCount: nil)
+        XCTAssertEqual(result.text, item.text)
+        XCTAssertFalse(result.text.isEmpty)
+        XCTAssertNil(result.adapted)
+    }
+
+    func testCategoryFilterNarrowsResultsAndKeepsMatureOff() {
+        let model = PromptBrowserModel(catalog: ponyCatalog, defaults: freshDefaults())
+        model.category = .portrait
+        XCTAssertEqual(model.results.map(\.id), [4], "mature portrait must stay hidden")
+        model.includeMature = true
+        XCTAssertEqual(model.results.map(\.id), [3, 4])
+        model.category = nil
+        XCTAssertEqual(model.results.map(\.id), [1, 2, 3, 4, 5])
+    }
+
+    func testCategoryFilterAppliesInFavoritesAndRecent() {
+        let model = PromptBrowserModel(catalog: ponyCatalog, defaults: freshDefaults())
+        for id in [3, 4, 5] { model.toggleFavorite(ponyCatalog.entry(id: id)!) }
+        model.scope = .favorites
+        model.category = .portrait
+        XCTAssertEqual(model.results.map(\.id), [4], "mature favorite stays hidden under a chip")
+        model.category = .landscape
+        XCTAssertEqual(model.results.map(\.id), [5])
+        model.scope = .recent
+        XCTAssertTrue(model.results.isEmpty)
+        model.markUsed(ponyCatalog.entry(id: 5)!)
+        model.markUsed(ponyCatalog.entry(id: 4)!)
+        XCTAssertEqual(model.results.map(\.id), [5])
+    }
 }

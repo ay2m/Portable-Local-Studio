@@ -42,6 +42,7 @@ enum SettingsKey {
 
     static let promptHistory = "prompts.history"
     static let showMaturePrompts = "prompts.showMature"
+    static let adaptPrompts = "prompts.adapt"
     static let savedPrompts = "prompts.saved"
     static let catalogFavorites = "prompts.catalogFavorites"
     static let catalogRecent = "prompts.catalogRecent"

@@ -36,6 +36,17 @@ final class PromptBrowserModel {
     var scope: PromptBrowserScope = .all {
         didSet { if scope != oldValue { updateResults() } }
     }
+    /// Narrows every scope to one category; nil shows all. Never bypasses the mature toggle.
+    var category: PromptCategory? {
+        didSet { if category != oldValue { updateResults() } }
+    }
+    /// Strips syntax SD 1.5 can't use (Pony tags, weights, LoRA tags) and trims to the token limit when a prompt is used. On by default.
+    var adaptForSD15: Bool {
+        didSet {
+            guard adaptForSD15 != oldValue else { return }
+            defaults.set(adaptForSD15, forKey: SettingsKey.adaptPrompts)
+        }
+    }
     /// Favorite prompt ids, newest first.
     private(set) var favoriteIDs: [Int]
     /// Recently used prompt ids, newest first.
@@ -47,6 +58,7 @@ final class PromptBrowserModel {
         self.catalog = catalog
         self.defaults = defaults
         self.includeMature = defaults.bool(forKey: SettingsKey.showMaturePrompts)
+        self.adaptForSD15 = defaults.object(forKey: SettingsKey.adaptPrompts) as? Bool ?? true
         self.favoriteIDs = defaults.array(forKey: SettingsKey.catalogFavorites) as? [Int] ?? []
         self.recentIDs = defaults.array(forKey: SettingsKey.catalogRecent) as? [Int] ?? []
         updateResults()
@@ -81,6 +93,16 @@ final class PromptBrowserModel {
         if scope == .recent { updateResults() }
     }
 
+    /// The text a "Use" action should put in the prompt field. Adapted when adapting is on; the original when it is off or when
+    /// adapting leaves nothing (an all-Pony prompt), so an empty prompt is never used. `adapted` is non-nil only when the text was adapted.
+    func textToUse(for prompt: CatalogPrompt, tokenCount: ((String) -> Int?)?) -> (text: String, adapted: AdaptedPrompt?) {
+        guard adaptForSD15 else { return (prompt.text, nil) }
+        let result = PromptAdapter.adapt(prompt.text, tokenCount: tokenCount)
+        let trimmed = result.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return (prompt.text, nil) }
+        return (result.text, result)
+    }
+
     /// Replaces the list with one random prompt (honouring the mature toggle); nothing happens on an empty catalog.
     /// Switches to All, since the pick comes from the whole library.
     func shuffle() {
@@ -97,7 +119,7 @@ final class PromptBrowserModel {
         debounceTask?.cancel()
         switch scope {
         case .all:
-            results = catalog.search(query, includeMature: includeMature, limit: Self.resultLimit)
+            results = catalog.search(query, includeMature: includeMature, category: category, limit: Self.resultLimit)
         case .favorites:
             results = filtered(catalog.entries(ids: favoriteIDs, includeMature: includeMature))
         case .recent:
@@ -105,8 +127,12 @@ final class PromptBrowserModel {
         }
     }
 
-    /// Narrows a Favorites/Recent list by the search text (or prompt number), keeping its order.
+    /// Narrows a Favorites/Recent list by the category and the search text (or prompt number), keeping its order.
     private func filtered(_ list: [CatalogPrompt]) -> [CatalogPrompt] {
+        var list = list
+        if let category {
+            list = list.filter { PromptCategory.classify($0.text).contains(category) }
+        }
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return list }
         let number = PromptCatalog.promptNumber(in: trimmed)
@@ -140,16 +166,27 @@ actor PromptCatalogCache {
 /// Sheet that browses the bundled prompt library on iPhone, iPad and Mac. The catalog is parsed off the main thread.
 struct PromptBrowserView: View {
     let onUse: (String) -> Void
+    let onUseAndGenerate: (String) -> Void
+    /// Counts CLIP tokens with the loaded model's tokenizer; nil when none is ready or the model reads other languages
+    /// (the adapter then estimates from characters).
+    let tokenCount: ((String) -> Int?)?
     @Environment(\.dismiss) private var dismiss
     @State private var model: PromptBrowserModel?
 
-    init(onUse: @escaping (String) -> Void) { self.onUse = onUse }
+    init(tokenCount: ((String) -> Int?)? = nil,
+         onUse: @escaping (String) -> Void,
+         onUseAndGenerate: @escaping (String) -> Void) {
+        self.tokenCount = tokenCount
+        self.onUse = onUse
+        self.onUseAndGenerate = onUseAndGenerate
+    }
 
     var body: some View {
         NavigationStack {
             Group {
                 if let model {
-                    PromptBrowserContent(model: model, onUse: use)
+                    PromptBrowserContent(model: model, tokenCount: tokenCount, onUse: { use($0, generate: false) },
+                                         onUseAndGenerate: { use($0, generate: true) })
                 } else {
                     ProgressView("Loading prompts…")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -186,16 +223,20 @@ struct PromptBrowserView: View {
         }
     }
 
-    private func use(_ prompt: CatalogPrompt) {
-        model?.markUsed(prompt)
-        onUse(prompt.text)
+    private func use(_ prompt: CatalogPrompt, generate: Bool) {
+        guard let model else { return }
+        model.markUsed(prompt)
+        let text = model.textToUse(for: prompt, tokenCount: tokenCount).text
+        if generate { onUseAndGenerate(text) } else { onUse(text) }
         dismiss()
     }
 }
 
 private struct PromptBrowserContent: View {
     @Bindable var model: PromptBrowserModel
+    let tokenCount: ((String) -> Int?)?
     let onUse: (CatalogPrompt) -> Void
+    let onUseAndGenerate: (CatalogPrompt) -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -229,10 +270,15 @@ private struct PromptBrowserContent: View {
             .padding(.horizontal)
             .padding(.top, 10)
 
-            Toggle("Include mature prompts", isOn: $model.includeMature)
-                .font(.subheadline)
-                .padding(.horizontal)
-                .padding(.vertical, 8)
+            categoryChips
+
+            VStack(spacing: 2) {
+                Toggle("Include mature prompts", isOn: $model.includeMature)
+                Toggle("Adapt for SD 1.5", isOn: $model.adaptForSD15)
+            }
+            .font(.subheadline)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
 
             Divider()
 
@@ -241,7 +287,7 @@ private struct PromptBrowserContent: View {
             } else {
                 List {
                     ForEach(model.results) { item in
-                        PromptRow(item: item, model: model, onUse: onUse)
+                        PromptRow(item: item, model: model, onUse: onUse, onUseAndGenerate: onUseAndGenerate)
                     }
                     if model.scope == .recent, model.query.isEmpty {
                         Button("Clear recent", role: .destructive) {
@@ -254,8 +300,26 @@ private struct PromptBrowserContent: View {
             }
         }
         .navigationDestination(for: CatalogPrompt.self) { item in
-            PromptDetailView(item: item, model: model, onUse: onUse)
+            PromptDetailView(item: item, model: model, tokenCount: tokenCount, onUse: onUse, onUseAndGenerate: onUseAndGenerate)
         }
+    }
+
+    /// "All" plus one chip per category; scrolls sideways and follows the layout direction.
+    private var categoryChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Chip(title: "All", isSelected: model.category == nil) {
+                    withAnimation(.snappy) { model.category = nil }
+                }
+                ForEach(PromptCategory.allCases) { category in
+                    Chip(title: category.title, symbol: category.symbol, isSelected: model.category == category) {
+                        withAnimation(.snappy) { model.category = category }
+                    }
+                }
+            }
+            .padding(.horizontal)
+        }
+        .padding(.top, 10)
     }
 
     @ViewBuilder
@@ -283,6 +347,7 @@ private struct PromptRow: View {
     let item: CatalogPrompt
     let model: PromptBrowserModel
     let onUse: (CatalogPrompt) -> Void
+    let onUseAndGenerate: (CatalogPrompt) -> Void
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -312,6 +377,7 @@ private struct PromptRow: View {
         .padding(.vertical, 4)
         .contextMenu {
             Button { onUse(item) } label: { Label("Use", systemImage: "text.insert") }
+            Button { onUseAndGenerate(item) } label: { Label("Use & generate", systemImage: "wand.and.stars") }
             Button { PlatformActions.copy(item.text) } label: { Label("Copy", systemImage: "doc.on.doc") }
             ShareLink(item: item.text) { Label("Share", systemImage: "square.and.arrow.up") }
             Divider()
@@ -352,11 +418,17 @@ private struct FavoriteButton: View {
 private struct PromptDetailView: View {
     let item: CatalogPrompt
     let model: PromptBrowserModel
+    let tokenCount: ((String) -> Int?)?
     let onUse: (CatalogPrompt) -> Void
+    let onUseAndGenerate: (CatalogPrompt) -> Void
     @State private var copied = false
 
     var body: some View {
-        ScrollView {
+        let resolved = model.textToUse(for: item, tokenCount: tokenCount)
+        let adapted = resolved.adapted
+        // Adapting is on but nothing usable is left (for example an all-Pony prompt): the original is used instead.
+        let fellBack = model.adaptForSD15 && adapted == nil
+        return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 8) {
                     Text(verbatim: "#\(item.id)")
@@ -375,30 +447,53 @@ private struct PromptDetailView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Text(verbatim: item.text)
-                    .font(.body)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(14)
-                    .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .forceLeftToRight()
+                promptBox(resolved.text)
 
-                Button { onUse(item) } label: {
-                    Label("Use this prompt", systemImage: "text.insert")
-                        .frame(maxWidth: .infinity)
+                if let adapted {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if !adapted.removed.isEmpty {
+                            Label("Removed \(adapted.removed.count) tags", systemImage: "scissors")
+                        }
+                        if adapted.wasTrimmed {
+                            Label("Shortened to fit the 75-token limit", systemImage: "arrow.down.right.and.arrow.up.left")
+                        }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                    DisclosureGroup("Original") {
+                        promptBox(item.text)
+                            .padding(.top, 6)
+                    }
+                } else if fellBack {
+                    Label("Nothing is left after adapting, so the original prompt is used.", systemImage: "info.circle")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .buttonStyle(.borderedProminent)
+
+                VStack(spacing: 10) {
+                    Button { onUse(item) } label: {
+                        Label("Use this prompt", systemImage: "text.insert")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    Button { onUseAndGenerate(item) } label: {
+                        Label("Use & generate", systemImage: "wand.and.stars")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
                 .controlSize(.large)
 
                 HStack(spacing: 12) {
                     Button {
-                        PlatformActions.copy(item.text)
+                        PlatformActions.copy(resolved.text)
                         copied = true
                     } label: {
                         Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
                             .frame(maxWidth: .infinity)
                     }
-                    ShareLink(item: item.text) {
+                    ShareLink(item: resolved.text) {
                         Label("Share", systemImage: "square.and.arrow.up")
                             .frame(maxWidth: .infinity)
                     }
@@ -423,5 +518,16 @@ private struct PromptDetailView: View {
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             copied = false
         }
+    }
+
+    /// Prompt text in a rounded box; always left-to-right like the prompt field.
+    private func promptBox(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.body)
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .forceLeftToRight()
     }
 }

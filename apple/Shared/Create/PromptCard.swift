@@ -81,7 +81,15 @@ struct PromptCard: View {
         }
         .card()
         .sheet(isPresented: $showingBrowser) {
-            PromptBrowserView { session.prompt = $0 }
+            PromptBrowserView(
+                tokenCount: session.usesMultilingual ? nil : { tokenCounter.count($0) },
+                onUse: { session.prompt = $0 },
+                onUseAndGenerate: { text in
+                    session.prompt = text
+                    // When not ready, only the prompt is set; the Create screen already explains why generating is unavailable.
+                    if session.canGenerate { Task { await session.generate() } }
+                }
+            )
         }
     }
 
