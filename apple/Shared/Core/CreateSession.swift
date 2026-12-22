@@ -136,6 +136,9 @@ final class CreateSession {
         generator.loadedModel != nil && !generator.isBusy && !isRunning && !trimmedPrompt.isEmpty
     }
 
+    /// A model is being loaded right now (none is ready yet, but one is on its way).
+    var isModelLoading: Bool { generator.loadedModel == nil && generator.isBusy }
+
     var selectedResult: GeneratedImage? {
         results.first { $0.id == selectedResultID } ?? results.last
     }

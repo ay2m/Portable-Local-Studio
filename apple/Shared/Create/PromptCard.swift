@@ -86,8 +86,13 @@ struct PromptCard: View {
                 onUse: { session.prompt = $0 },
                 onUseAndGenerate: { text in
                     session.prompt = text
-                    // When not ready, only the prompt is set; the Create screen already explains why generating is unavailable.
-                    if session.canGenerate { Task { await session.generate() } }
+                    // Ready: generate now. A model still loading: generate once it is ready (bounded wait, gives up if loading ends
+                    // with no model). Otherwise only the prompt is set; the Create screen already explains why generating is unavailable.
+                    if session.canGenerate {
+                        Task { await session.generate() }
+                    } else if session.isModelLoading {
+                        Task { await session.generateWhenReady() }
+                    }
                 }
             )
         }
