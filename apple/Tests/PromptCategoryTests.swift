@@ -30,7 +30,25 @@ final class PromptCategoryTests: XCTestCase {
         XCTAssertTrue(PromptCategory.classify("cute_cat,sitting").contains(.animals))
         XCTAssertTrue(PromptCategory.classify("ice cream cone").contains(.food))
         XCTAssertFalse(PromptCategory.classify("ice, cream").contains(.food))
-        XCTAssertTrue(PromptCategory.classify("(masterpiece:1.2), 1girl").contains(.anime))
+        XCTAssertTrue(PromptCategory.classify("(masterpiece:1.2), manga panel").contains(.anime))
+    }
+
+    func testDepthOfFieldIsNotLandscape() {
+        XCTAssertFalse(PromptCategory.classify("portrait, depth of field, bokeh").contains(.landscape))
+    }
+
+    func testBareFaceIsNotPortrait() {
+        XCTAssertFalse(PromptCategory.classify("beautiful face").contains(.portrait))
+    }
+
+    func testBare1girlIsNotAnime() {
+        XCTAssertFalse(PromptCategory.classify("1girl, solo").contains(.anime))
+        XCTAssertFalse(PromptCategory.classify("2boys, 1boy, 2girls").contains(.anime))
+    }
+
+    func testBedroomIsNotArchitecture() {
+        XCTAssertFalse(PromptCategory.classify("a cozy bedroom").contains(.architecture))
+        XCTAssertFalse(PromptCategory.classify("modern kitchen").contains(.architecture))
     }
 
     func testCaseInsensitive() {

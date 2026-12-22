@@ -40,15 +40,15 @@ enum PromptCategory: String, CaseIterable, Identifiable {
         switch self {
         case .portrait:
             return ["portrait", "portraits", "headshot", "headshots", "selfie", "selfies", "closeup", "closeups", "close up",
-                    "close ups", "face", "faces", "mugshot", "bust"]
+                    "close ups", "mugshot", "bust"]
         case .landscape:
             return ["landscape", "landscapes", "mountain", "mountains", "valley", "valleys", "lake", "lakes", "river", "rivers",
                     "waterfall", "waterfalls", "meadow", "meadows", "hill", "hills", "canyon", "desert", "sunrise", "sunset",
                     "seascape", "beach", "coast", "coastline", "glacier", "fjord", "horizon", "countryside", "scenery", "nature",
-                    "forest", "forests", "field", "fields", "ocean"]
+                    "forest", "forests", "ocean"]
         case .anime:
             return ["anime", "manga", "chibi", "waifu", "kawaii", "cel shaded", "cel shading", "celshaded", "celshading", "ghibli",
-                    "1girl", "1girls", "1boy", "1boys", "2girls", "visual novel", "danbooru", "booru"]
+                    "visual novel", "danbooru", "booru"]
         case .fantasy:
             return ["fantasy", "dragon", "dragons", "wizard", "wizards", "witch", "witches", "elf", "elves", "elven", "dwarf",
                     "dwarves", "orc", "orcs", "goblin", "goblins", "fairy", "fairies", "unicorn", "unicorns", "magic", "magical",
@@ -63,7 +63,7 @@ enum PromptCategory: String, CaseIterable, Identifiable {
             return ["architecture", "architectural", "building", "buildings", "cathedral", "cathedrals", "skyscraper", "skyscrapers",
                     "interior", "interiors", "exterior", "exteriors", "facade", "mansion", "temple", "palace", "bridge", "tower",
                     "church", "mosque", "villa", "cityscape", "arch", "arches", "archway", "column", "columns", "staircase",
-                    "living room", "bedroom", "kitchen"]
+                    "living room"]
         case .animals:
             return ["animal", "animals", "cat", "cats", "kitten", "kittens", "dog", "dogs", "puppy", "puppies", "fox", "foxes",
                     "wolf", "wolves", "bird", "birds", "horse", "horses", "lion", "lions", "tiger", "tigers", "bear", "bears",
@@ -80,11 +80,11 @@ enum PromptCategory: String, CaseIterable, Identifiable {
     }
 
     /// Position of each category in `allCases`, for bitmasks.
-    private var bit: UInt8 { 1 << UInt8(Self.allCases.firstIndex(of: self)!) }
+    private var bit: UInt16 { 1 << UInt16(Self.allCases.firstIndex(of: self)!) }
 
     /// Keyword (one word, or two joined by a space) to the categories that use it, built once.
-    private static let keywordMasks: [String: UInt8] = {
-        var table: [String: UInt8] = [:]
+    private static let keywordMasks: [String: UInt16] = {
+        var table: [String: UInt16] = [:]
         for category in allCases {
             for word in category.keywords { table[word, default: 0] |= category.bit }
         }
@@ -93,9 +93,9 @@ enum PromptCategory: String, CaseIterable, Identifiable {
 
     /// Compact set of categories, used by `PromptCatalog` to classify every prompt once. Tokenises the text once and looks each
     /// word and each adjacent pair up in a table, so it stays fast over the whole ~10k-prompt library.
-    static func mask(_ text: String) -> UInt8 {
+    static func mask(_ text: String) -> UInt16 {
         let table = keywordMasks
-        var mask: UInt8 = 0
+        var mask: UInt16 = 0
         var previous = ""
         var current: [UInt8] = []
         func flush() {
@@ -126,7 +126,7 @@ enum PromptCategory: String, CaseIterable, Identifiable {
         return mask
     }
 
-    func isIn(mask: UInt8) -> Bool { mask & bit != 0 }
+    func isIn(mask: UInt16) -> Bool { mask & bit != 0 }
 
     /// The categories a prompt text belongs to; empty when none match.
     static func classify(_ text: String) -> Set<PromptCategory> {

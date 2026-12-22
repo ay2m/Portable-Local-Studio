@@ -15,7 +15,7 @@ struct PromptCatalog {
     /// Position of each id in `entries`, for lookups by prompt number (first occurrence wins).
     private let indexByID: [Int: Int]
     /// Category bitmask of each entry (parallel to `entries`), classified once at init so filtering stays a cheap bit test.
-    private let categoryMasks: [UInt8]
+    private let categoryMasks: [UInt16]
 
     init(entries: [CatalogPrompt]) {
         self.entries = entries
