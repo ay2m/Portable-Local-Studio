@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -13,14 +14,19 @@ concurrency:
 
 jobs:
   macos:
-    runs-on: macos-latest
+    # Newest macOS runner image label at the time of writing; the app needs the Xcode 27 SDK.
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
-      # apple/project.yml sets xcodeVersion 27.3, which may be newer than the runner's Xcode.
-      # XcodeGen only writes it into the project's upgrade-check/objectVersion metadata, so an
-      # older Xcode still builds; this step just records which Xcode the run used.
+      # The project needs Xcode 27.x (it uses iOS/macOS 27 APIs such as LanguageModelError). The first GitHub
+      # run will confirm that latest-stable resolves to a 27.x release; if not, pin xcode-version explicitly.
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
       - name: Xcode version
         run: xcodebuild -version
 
