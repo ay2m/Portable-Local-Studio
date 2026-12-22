@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # apple/project.yml sets xcodeVersion 27.3, which may be newer than the runner's Xcode.
+      # XcodeGen only writes it into the project's upgrade-check/objectVersion metadata, so an
+      # older Xcode still builds; this step just records which Xcode the run used.
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      # Regenerate so CI proves project.yml (not the checked-in pbxproj) is the source of truth.
+      - name: Generate Xcode project
+        working-directory: apple
+        run: scripts/generate-project.sh
+
+      - name: Test (macOS)
+        working-directory: apple
+        run: >
+          xcodebuild -project Underss.xcodeproj -scheme UnderssMac
+          -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
+
+      - name: Build (iOS Simulator)
+        working-directory: apple
+        run: >
+          xcodebuild -project Underss.xcodeproj -scheme UnderssiOS
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

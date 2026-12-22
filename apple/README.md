@@ -20,7 +20,9 @@ Targets: macOS 14.0+, iOS 17.0+. Swift packages (ml-stable-diffusion, ZIPFoundat
 xcodebuild -scheme UnderssMac -destination 'platform=macOS' test
 ```
 
-Covers the prompt catalog, prompt browser logic, model import and localization (22 tests).
+Covers the prompt catalog and adapter, prompt browser logic, model import, localization and view snapshots (83 tests, 1 skipped because it needs a live `StudioServer`). Snapshot tests write PNGs to the temporary directory.
+
+CI (`.github/workflows/ci.yml`) runs on every push and pull request on `macos-latest`: it regenerates the project with XcodeGen, runs the macOS tests and builds the iOS app for the simulator, unsigned.
 
 ## Importing models
 
@@ -35,7 +37,9 @@ Models are never bundled in the app (`BundledModels/` is git-ignored and optiona
 About 10,000 prompts ship as `Shared/Resources/prompts.jsonl` and work fully offline. Open the browser from the Prompt card on the Create screen; pick one to fill the prompt field. Search and Random respect the filter.
 
 - Prompts flagged as mature are hidden by default. Turn on **Include mature prompts** in the browser to show them.
-- Many prompts use SDXL/Pony syntax (`score_9`, `BREAK`, `((x:1.5))`). The default model is SD 1.5, so the token counter may show them as over the limit; they are used as-is.
+- Many prompts use SDXL/Pony syntax (`score_9`, `BREAK`, `((x:1.5))`). With **Adapt for SD 1.5** on (the default), the browser removes those tags and weights and shortens the prompt to the 75-token limit at tag boundaries. The detail view shows what was removed and keeps the original under **Original**. If nothing is left after adapting, the original prompt is used instead. Turn the switch off to use prompts as-is.
+- Category chips (Portrait, Landscape, Anime, Fantasy, Sci-fi, Architecture, Animals, Food) narrow search, Random, Favorites and Recent. They never show mature prompts while that toggle is off.
+- **Use** fills the prompt field; **Use & generate** fills it and starts generation when the app is ready. With no model loaded or generation busy, only the prompt is set and the Create screen shows its usual not-ready message.
 - `scripts/prepare-prompts.py` regenerates the JSONL from a source dataset.
 
 ## Localization
