@@ -280,7 +280,11 @@ final class PromptTokenCounter {
     static let limit = 75
 
     private(set) var modelURL: URL?
-    @ObservationIgnored private var tokenizer: BPETokenizer?
+    @ObservationIgnored private var tokenizer: BPETokenizer? {
+        didSet { isReady = tokenizer != nil }
+    }
+    /// True once a tokenizer is loaded. Observed, so views that call `count` redraw when counting becomes possible.
+    private(set) var isReady = false
 
     func prepare(for model: StudioModel?) async {
         guard model?.url != modelURL else { return }
@@ -295,7 +299,7 @@ final class PromptTokenCounter {
 
     /// nil until a model's tokenizer is ready
     func count(_ text: String) -> Int? {
-        guard let tokenizer else { return nil }
+        guard isReady, let tokenizer else { return nil }
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.isEmpty { return 0 }
         // tokenize adds the start and end tokens; those don't count toward the limit

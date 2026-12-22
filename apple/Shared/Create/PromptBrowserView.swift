@@ -97,14 +97,24 @@ final class PromptBrowserModel {
     /// The text a "Use" action should put in the prompt field. Adapted when adapting is on; the original when it is off or when
     /// adapting leaves nothing (an all-Pony prompt), so an empty prompt is never used. `adapted` is non-nil only when the text was adapted.
     /// Memoised per prompt id (cleared when the adapt toggle changes), so views can ask on every redraw without re-tokenising.
-    /// The first `tokenCount` given for a prompt wins; a browser model lives for one sheet, during which the tokenizer doesn't change.
+    /// Only results computed with the real tokenizer are kept (or with no counter at all, which never changes during a sheet).
+    /// While the counter still answers nil (no model, or its tokenizer is loading) the character-based estimate is used and not
+    /// cached, so the result is recomputed with exact token counts as soon as the tokenizer is ready.
     func textToUse(for prompt: CatalogPrompt, tokenCount: ((String) -> Int?)?) -> (text: String, adapted: AdaptedPrompt?) {
         guard adaptForSD15 else { return (prompt.text, nil) }
         if let cached = adaptCache[prompt.id] { return cached }
-        let result = PromptAdapter.adapt(prompt.text, tokenCount: tokenCount)
+        var sawNil = false
+        let counting: ((String) -> Int?)? = tokenCount.map { count in
+            { text in
+                let n = count(text)
+                if n == nil { sawNil = true }
+                return n
+            }
+        }
+        let result = PromptAdapter.adapt(prompt.text, tokenCount: counting)
         let trimmed = result.text.trimmingCharacters(in: .whitespacesAndNewlines)
         let value: (text: String, adapted: AdaptedPrompt?) = trimmed.isEmpty ? (prompt.text, nil) : (result.text, result)
-        adaptCache[prompt.id] = value
+        if !sawNil { adaptCache[prompt.id] = value }
         return value
     }
     @ObservationIgnored private var adaptCache: [Int: (text: String, adapted: AdaptedPrompt?)] = [:]

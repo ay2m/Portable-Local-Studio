@@ -222,4 +222,58 @@ final class PromptBrowserModelTests: XCTestCase {
         model.shuffle()
         XCTAssertEqual(model.results.map(\.id), before, "no candidates: results unchanged")
     }
+
+    // MARK: Adaptation memo
+
+    private let longCatalog = PromptCatalog(entries: [
+        CatalogPrompt(id: 1, text: (0..<60).map { "tag\($0) word" }.joined(separator: ", "), isMature: false),
+    ])
+
+    func testMemoRecomputesOnceTokenizerBecomesReady() {
+        let model = PromptBrowserModel(catalog: longCatalog, defaults: freshDefaults())
+        let item = longCatalog.entry(id: 1)!
+        var ready = false
+        // three tokens per word, so the real limit is stricter than the character estimate
+        let wordCount: (String) -> Int? = { text in
+            ready ? self.wordCount0(text) * 3 : nil
+        }
+        let heuristic = model.textToUse(for: item, tokenCount: wordCount)
+        XCTAssertGreaterThan(wordCount0(heuristic.text) * 3, 75, "character estimate lets this through")
+        ready = true
+        let exact = model.textToUse(for: item, tokenCount: wordCount)
+        XCTAssertLessThanOrEqual(wordCount(exact.text)!, 75)
+        XCTAssertTrue(exact.adapted?.wasTrimmed ?? false)
+    }
+
+    private func wordCount0(_ text: String) -> Int {
+        text.split(whereSeparator: { $0 == " " || $0 == "," }).count
+    }
+
+    func testMemoDoesNotRetokeniseForStableCounter() {
+        let model = PromptBrowserModel(catalog: longCatalog, defaults: freshDefaults())
+        let item = longCatalog.entry(id: 1)!
+        var calls = 0
+        let counter: (String) -> Int? = { calls += 1; return self.wordCount0($0) }
+        let first = model.textToUse(for: item, tokenCount: counter)
+        let after = calls
+        XCTAssertGreaterThan(after, 0)
+        for _ in 0..<20 { XCTAssertEqual(model.textToUse(for: item, tokenCount: counter).text, first.text) }
+        XCTAssertEqual(calls, after)
+        // without any counter the estimate is final and cached too
+        XCTAssertEqual(model.textToUse(for: item, tokenCount: nil).text, first.text, "cache hit")
+    }
+
+    func testTogglingAdaptClearsMemo() {
+        let model = PromptBrowserModel(catalog: longCatalog, defaults: freshDefaults())
+        let item = longCatalog.entry(id: 1)!
+        var calls = 0
+        let counter: (String) -> Int? = { calls += 1; return self.wordCount0($0) }
+        _ = model.textToUse(for: item, tokenCount: counter)
+        let after = calls
+        model.adaptForSD15 = false
+        XCTAssertEqual(model.textToUse(for: item, tokenCount: counter).text, item.text)
+        model.adaptForSD15 = true
+        _ = model.textToUse(for: item, tokenCount: counter)
+        XCTAssertGreaterThan(calls, after, "recomputed after the toggle")
+    }
 }
