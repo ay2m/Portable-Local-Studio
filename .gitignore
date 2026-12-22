@@ -48,3 +48,8 @@ __pycache__/
 .DS_Store
 ._*
 Thumbs.db
+
+# Xcode-generated workspace state
+*.xcodeproj/project.xcworkspace/xcshareddata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
