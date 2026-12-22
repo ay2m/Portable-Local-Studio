@@ -312,6 +312,7 @@ struct PromptBrowserContent: View {
                 .listStyle(.plain)
             }
         }
+        .frame(maxHeight: .infinity, alignment: .top)
         .navigationDestination(for: CatalogPrompt.self) { item in
             PromptDetailView(item: item, model: model, tokenCount: tokenCount, onUse: onUse, onUseAndGenerate: onUseAndGenerate)
         }
