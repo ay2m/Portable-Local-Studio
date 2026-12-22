@@ -306,6 +306,35 @@ final class SnapshotTests: XCTestCase {
         }
     }
 
+    /// The Prompt card while the description offers {a|b} choices, with a fixed seed: both hints under the field.
+    /// The session gets its own defaults, so the description typed here never reaches the real app's settings.
+    func testPromptCardWithVariations() throws {
+        let env = Env()
+        let defaults = Self.makeSuite()
+        let session = CreateSession(generator: env.generator, gallery: env.gallery, prompts: PromptLibrary(defaults: defaults), defaults: defaults)
+        session.prompt = "a {red|blue|green} car, {day|night}"
+        session.seedText = "42"
+        try snapshot("prompt-variations", size: CGSize(width: 600, height: 420)) {
+            withEnv(env, PromptCard().environment(session).padding())
+        }
+    }
+
+    /// A filter that matches some pictures (count and Clear filters above the grid), and one that matches none
+    func testGalleryFilters() throws {
+        let env = Env()
+        let image = Self.gradientImage()
+        var styled = GenerationRequest(prompt: "a lighthouse on a cliff at sunset", seed: 1)
+        styled.styleID = "photo"
+        try env.gallery.save(GeneratedImage(image: image, request: styled, seed: 1, modelName: "sd-v1-5", duration: 1))
+        try env.gallery.save(GeneratedImage(image: image, request: GenerationRequest(prompt: "a fox in a snowy forest", seed: 2), seed: 2, modelName: "sd-v1-5", duration: 1))
+        try snapshot("gallery-filtered", size: CGSize(width: 1000, height: 500)) {
+            withEnv(env, GalleryView(filter: GalleryStore.Filter(styleID: "photo")))
+        }
+        try snapshot("gallery-filter-empty", size: CGSize(width: 1000, height: 500)) {
+            withEnv(env, GalleryView(filter: GalleryStore.Filter(kind: .enhanced)))
+        }
+    }
+
     func testStudioSettingsAndRootSkipped() throws {
         throw XCTSkip("MacRootView/MacSettingsView need a live StudioServer (starts a local HTTP server and a WKWebView); not instantiated.")
     }

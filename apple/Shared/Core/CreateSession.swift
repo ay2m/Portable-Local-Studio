@@ -121,8 +121,12 @@ final class CreateSession {
 
     var trimmedPrompt: String { prompt.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// What the model actually receives
-    var effectivePrompt: String { style.apply(to: trimmedPrompt) }
+    /// What the model actually receives. With {a|b} choices in the description this is the first
+    /// combination; a batch gives every image its own (see `generate`).
+    var effectivePrompt: String { style.apply(to: PromptVariants.resolve(trimmedPrompt, combination: 0)) }
+
+    /// How many different descriptions the {a|b} choices make (1 = no choices)
+    var variationCount: Int { PromptVariants.combinationCount(trimmedPrompt) }
 
     var effectiveNegativePrompt: String {
         [negativePrompt.trimmingCharacters(in: .whitespacesAndNewlines), style.negative]
@@ -173,6 +177,7 @@ final class CreateSession {
     // MARK: Generate
 
     /// Makes `batchCount` images one after another. A fixed seed counts up so every image differs.
+    /// {a|b} choices in the description give each image the next combination.
     func generate(count: Int? = nil) async {
         guard canGenerate else { return }
         let total = count ?? batchCount
@@ -196,29 +201,15 @@ final class CreateSession {
         }
 
         let startSeed = seed
+        // {a|b} choices: with a random seed the batch starts at a random combination, with a fixed seed at the first
+        let firstVariation = startSeed == nil ? Int.random(in: 0..<PromptVariants.countLimit) : 0
         let livePreview = defaults.bool(forKey: SettingsKey.livePreview)
         let autoSave = defaults.object(forKey: SettingsKey.autoSave) as? Bool ?? true
 
         for index in 0..<total {
             if stopRequested { break }
             batchPosition = index + 1
-            let request = GenerationRequest(
-                prompt: effectivePrompt,
-                negativePrompt: effectiveNegativePrompt,
-                steps: steps,
-                guidance: Float(guidance),
-                seed: startSeed.map { $0 &+ UInt32(index) },
-                startingImage: baseImage,
-                strength: Float(strength),
-                sampler: sampler,
-                rng: rng,
-                userPrompt: trimmedPrompt,
-                styleID: styleID,
-                livePreview: livePreview,
-                controlNetImage: activeControlNet == nil ? nil : guideImage,
-                controlNetName: activeControlNet,
-                refinerStart: (useRefiner && capabilities?.hasRefiner == true) ? Float(refinerStart) : 1
-            )
+            let request = batchRequest(at: index, startSeed: startSeed, firstVariation: firstVariation, livePreview: livePreview)
             do {
                 var result = try await generator.generate(request)
                 if autoSave { result.savedURL = try? gallery.save(result) }
@@ -234,6 +225,33 @@ final class CreateSession {
             }
         }
         if !results.isEmpty { finishedCount += 1 }
+    }
+
+    /// What image number `index` (0-based) of a batch is made from, with the settings as they are right now.
+    /// `startSeed` is the fixed seed, if there is one; `firstVariation` is where the batch starts in the
+    /// description's {a|b} combinations, each image taking the next.
+    func batchRequest(at index: Int, startSeed: UInt32?, firstVariation: Int, livePreview: Bool = false) -> GenerationRequest {
+        let variations = variationCount
+        let described = PromptVariants.resolve(trimmedPrompt, combination: firstVariation + index)
+        return GenerationRequest(
+            prompt: style.apply(to: described),
+            negativePrompt: effectiveNegativePrompt,
+            steps: steps,
+            guidance: Float(guidance),
+            // Every combination is tried on the same fixed seed, so the options can be compared; the seed
+            // counts up once all of them have had their turn (without choices, that is after every image)
+            seed: startSeed.map { $0 &+ UInt32(index / variations) },
+            startingImage: baseImage,
+            strength: Float(strength),
+            sampler: sampler,
+            rng: rng,
+            userPrompt: described,
+            styleID: styleID,
+            livePreview: livePreview,
+            controlNetImage: activeControlNet == nil ? nil : guideImage,
+            controlNetName: activeControlNet,
+            refinerStart: (useRefiner && capabilities?.hasRefiner == true) ? Float(refinerStart) : 1
+        )
     }
 
     /// For Siri and Shortcuts: the app may have just launched, so wait (up to 10 minutes) for the
@@ -337,6 +355,18 @@ final class CreateSession {
         sampler = SamplerOption(metadataName: metadata.sampler)
         if let strength = metadata.strength { self.strength = strength }
         if asBase, let image { useAsBase(image) }
+    }
+
+    /// Fills Create from the settings saved with a picture: its JSON sidecar, or the text Stable Diffusion
+    /// tools (this app included) write inside the PNG itself
+    func loadSettings(fromPictureAt url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let metadata = ImageMetadata.read(forImageAt: url) else {
+            errorMessage = String(localized: "This picture has no saved settings. Only PNG files made by Stable Diffusion apps carry them.")
+            return
+        }
+        remix(metadata)
     }
 
     func resetAdvanced() {

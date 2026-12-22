@@ -20,7 +20,7 @@ Targets: macOS 14.0+, iOS 17.0+. Swift packages (ml-stable-diffusion, ZIPFoundat
 xcodebuild -scheme UnderssMac -destination 'platform=macOS' test
 ```
 
-Covers the prompt catalog and adapter, prompt browser logic, model import, localization and view snapshots (83 tests, 1 skipped because it needs a live `StudioServer`). Snapshot tests write PNGs to the temporary directory.
+Covers the prompt catalog and adapter, prompt browser logic, prompt variations, settings read from pictures, gallery filters, model import, localization and view snapshots (128 tests, 1 skipped because it needs a live `StudioServer`). Snapshot tests write PNGs to the temporary directory.
 
 CI (`.github/workflows/ci.yml`) runs on every push and pull request on `macos-latest`: it regenerates the project with XcodeGen, runs the macOS tests and builds the iOS app for the simulator, unsigned.
 
@@ -41,6 +41,29 @@ About 10,000 prompts ship as `Shared/Resources/prompts.jsonl` and work fully off
 - Category chips (Portrait, Landscape, Anime, Fantasy, Sci-fi, Architecture, Animals, Food) narrow search, Random, Favorites and Recent. They never show mature prompts while that toggle is off.
 - **Use** fills the prompt field; **Use & generate** fills it and starts generation when the app is ready. With no model loaded or generation busy, only the prompt is set and the Create screen shows its usual not-ready message.
 - `scripts/prepare-prompts.py` regenerates the JSONL from a source dataset.
+
+## Prompt variations
+
+Put choices in braces, separated by `|`: `a {red|blue|green} car, {day|night}`. Every image in a batch uses the next combination, so with **Images** set to 6 one tap of Generate makes all six.
+
+- With a random seed, the batch starts at a random combination. With a fixed seed it starts at the first and tries every combination on that same seed, which makes the options easy to compare; the seed only counts up after all of them have had a turn.
+- Groups can be nested (`{cat|{small|big} dog}`) and an option can be empty (`a cat{|, wearing a hat}`).
+- Braces without a `|` are left alone, so `{{masterpiece}}` still reaches the model as written.
+- The Prompt card shows how many variations there are and counts tokens for the first one. Each saved picture records the description it was actually made from.
+- **More › Add choices like {red|blue}** on the Prompt card appends an example.
+
+## Settings saved in pictures
+
+Every PNG the app saves carries its settings inside the file, as the PNG's description, in the text layout AUTOMATIC1111-style tools use. That text can be read back:
+
+- **Prompt card › More › Read settings from a picture…** picks a PNG and fills in its description, things to avoid, steps, guidance, seed and sampler. It works for this app's pictures and for PNGs from other Stable Diffusion tools, which keep the same text in a `parameters` chunk. A sampler the app doesn't have falls back to DPM++ 2M.
+- In the gallery, a PNG with no `.json` sidecar next to it (copied in from elsewhere, or made by another tool) shows the details from inside the file and can be remixed.
+
+Only PNG files are read. The app reads the `parameters` chunk but does not write one, so other tools' "PNG info" screens don't show the settings of pictures made here.
+
+## Gallery filters
+
+**View options** in the gallery narrows it by how a picture was made (from a description, from a picture, or enhanced), by model and by style. Model and style only list what the saved pictures use. Filters combine with search and favorites; like the search text, they are not remembered.
 
 ## Localization
 

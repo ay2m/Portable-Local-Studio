@@ -27,9 +27,11 @@ struct StudioModel: Identifiable, Hashable {
 
     var id: URL { url }
 
-    /// "cyberrealistic-6bit.coreml" -> "Cyberrealistic 6bit"
-    var name: String {
-        var base = url.lastPathComponent
+    var name: String { Self.displayName(forFolder: url.lastPathComponent) }
+
+    /// "cyberrealistic-6bit.coreml" -> "Cyberrealistic 6bit". Also names the models saved with gallery pictures.
+    static func displayName(forFolder folder: String) -> String {
+        var base = folder
         for suffix in [".coreml", ".mlmodelc"] where base.lowercased().hasSuffix(suffix) {
             base = String(base.dropLast(suffix.count))
         }

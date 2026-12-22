@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Every saved picture: search by description, favorites, sort, multi-select to share or delete
+/// Every saved picture: search by description, favorites, filters, sort, multi-select to share or delete
 struct GalleryView: View {
     @Environment(GalleryStore.self) private var gallery
     @AppStorage(SettingsKey.gallerySort) private var sort: GalleryStore.Sort = .newest
@@ -11,9 +11,16 @@ struct GalleryView: View {
     @State private var isSelecting = false
     @State private var selection = Set<URL>()
     @State private var confirmDelete = false
+    /// Not remembered between launches: a filter left on would make the gallery look half empty
+    @State private var filter: GalleryStore.Filter
+
+    /// The app always opens the gallery unfiltered; snapshot tests pass a filter to show those states
+    init(filter: GalleryStore.Filter = GalleryStore.Filter()) {
+        _filter = State(initialValue: filter)
+    }
 
     private var visible: [GalleryStore.Item] {
-        gallery.filtered(search: search, favoritesOnly: favoritesOnly, sort: sort)
+        gallery.filtered(search: search, favoritesOnly: favoritesOnly, sort: sort, filter: filter)
     }
 
     var body: some View {
@@ -25,9 +32,17 @@ struct GalleryView: View {
                     .padding(.top, 80)
             } else {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(summary(count: items.count))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    HStack {
+                        Text(summary(of: items))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        if filter.isActive {
+                            Spacer(minLength: 8)
+                            Button("Clear filters") { withAnimation(.snappy) { filter = GalleryStore.Filter() } }
+                                .buttonStyle(.borderless)
+                                .font(.subheadline)
+                        }
+                    }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: gridSize), spacing: 10)], spacing: 10) {
                         ForEach(items) { item in
                             cell(item)
@@ -56,8 +71,10 @@ struct GalleryView: View {
         }
     }
 
-    private func summary(count: Int) -> String {
-        let size = Format.bytes(gallery.totalSize)
+    /// Count and size of the pictures showing, which is not the whole gallery while a search or filter hides some
+    private func summary(of items: [GalleryStore.Item]) -> String {
+        let count = items.count
+        let size = Format.bytes(items.reduce(0) { $0 + $1.sizeBytes })
         return String(localized: "\(count) images · \(size)")
     }
 
@@ -111,6 +128,14 @@ struct GalleryView: View {
             } description: {
                 Text("Pictures you create are saved here automatically.")
             }
+        } else if filter.isActive {
+            ContentUnavailableView {
+                Label("No matching pictures", systemImage: "line.3.horizontal.decrease.circle")
+            } description: {
+                Text("No saved picture fits these filters.")
+            } actions: {
+                Button("Clear filters") { filter = GalleryStore.Filter() }
+            }
         } else if favoritesOnly && search.isEmpty {
             ContentUnavailableView {
                 Label("No favorites yet", systemImage: "heart")
@@ -152,6 +177,8 @@ struct GalleryView: View {
                 }
                 .help(Text("Show only favorites"))
                 Menu {
+                    filterPickers
+                    Divider()
                     Picker(selection: $sort) {
                         Text("Newest first").tag(GalleryStore.Sort.newest)
                         Text("Oldest first").tag(GalleryStore.Sort.oldest)
@@ -180,11 +207,55 @@ struct GalleryView: View {
                         Label("Refresh", systemImage: "arrow.clockwise")
                     }
                 } label: {
-                    Label("View options", systemImage: "line.3.horizontal.decrease.circle")
+                    // Filled while a filter is hiding pictures
+                    Label("View options", systemImage: filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                 }
                 Button("Select") { isSelecting = true }
                     .disabled(items.isEmpty)
             }
+        }
+    }
+}
+
+private extension GalleryView {
+    /// Narrow the gallery by how a picture was made, its model and its style.
+    /// Model and style only list what the saved pictures actually use.
+    @ViewBuilder
+    var filterPickers: some View {
+        Picker(selection: $filter.kind) {
+            Text("All pictures").tag(GalleryStore.Kind?.none)
+            Text("From a description").tag(GalleryStore.Kind?.some(.textToImage))
+            Text("From a picture").tag(GalleryStore.Kind?.some(.imageToImage))
+            Text("Enhanced").tag(GalleryStore.Kind?.some(.enhanced))
+        } label: {
+            Label("Show", systemImage: "square.stack")
+        }
+        .pickerStyle(.menu)
+
+        let models = gallery.modelsInUse
+        if models.count > 1 {
+            Picker(selection: $filter.model) {
+                Text("Any model").tag(String?.none)
+                ForEach(models, id: \.self) { model in
+                    Text(verbatim: StudioModel.displayName(forFolder: model)).tag(String?.some(model))
+                }
+            } label: {
+                Label("Model", systemImage: "cpu")
+            }
+            .pickerStyle(.menu)
+        }
+
+        let styles = gallery.stylesInUse
+        if !styles.isEmpty {
+            Picker(selection: $filter.styleID) {
+                Text("Any style").tag(String?.none)
+                ForEach(styles, id: \.self) { style in
+                    Text(PromptStyle.with(id: style).title).tag(String?.some(style))
+                }
+            } label: {
+                Label("Style", systemImage: "paintpalette")
+            }
+            .pickerStyle(.menu)
         }
     }
 }

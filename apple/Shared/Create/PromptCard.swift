@@ -1,5 +1,6 @@
 import SwiftUI
 import Translation
+import UniformTypeIdentifiers
 #if os(macOS)
 import AppKit
 #else
@@ -14,6 +15,7 @@ struct PromptCard: View {
     @Environment(PromptEnhancer.self) private var enhancer
     @FocusState private var isFocused: Bool
     @State private var showingBrowser = false
+    @State private var isPickingSettingsPicture = false
 
     var body: some View {
         @Bindable var session = session
@@ -63,6 +65,10 @@ struct PromptCard: View {
                 if !session.usesMultilingual { tokenBadge }
             }
 
+            if session.variationCount > 1 {
+                variationsHint
+            }
+
             if containsArabic, !session.usesMultilingual, !enhancer.isAvailable {
                 if #available(iOS 18.0, macOS 15.0, *) {
                     TranslateToEnglishButton(text: session.prompt) { session.prompt = $0 }
@@ -80,6 +86,9 @@ struct PromptCard: View {
             presetsRow
         }
         .card()
+        .fileImporter(isPresented: $isPickingSettingsPicture, allowedContentTypes: [.png], allowsMultipleSelection: false) { result in
+            if case .success(let urls) = result, let url = urls.first { session.loadSettings(fromPictureAt: url) }
+        }
         .sheet(isPresented: $showingBrowser) {
             PromptBrowserView(
                 tokenCount: session.usesMultilingual ? nil : { tokenCounter.count($0) },
@@ -155,6 +164,19 @@ struct PromptCard: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// Shown while the description has {a|b} choices, so it's clear what a batch will do with them
+    private var variationsHint: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Label("Variations: \(session.variationCount). Each image uses a different one.", systemImage: "arrow.triangle.branch")
+            if session.seed != nil {
+                Text("The seed is fixed, so every option is tried on the same seed.")
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var multilingualRow: some View {
@@ -260,6 +282,19 @@ struct PromptCard: View {
                     Label("Copy", systemImage: "doc.on.doc")
                 }
                 .disabled(session.trimmedPrompt.isEmpty)
+                Divider()
+                Button {
+                    // Appended rather than inserted: the field doesn't tell us where the cursor is
+                    let needsSpace = !session.prompt.isEmpty && !session.prompt.hasSuffix(" ")
+                    session.prompt += (needsSpace ? " " : "") + PromptVariants.example
+                } label: {
+                    Label("Add choices like {red|blue}", systemImage: "arrow.triangle.branch")
+                }
+                Button {
+                    isPickingSettingsPicture = true
+                } label: {
+                    Label("Read settings from a picture…", systemImage: "doc.viewfinder")
+                }
                 Divider()
                 Button(role: .destructive) {
                     session.prompt = ""

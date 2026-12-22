@@ -570,6 +570,16 @@
         }
       }
     },
+    "Add choices like {red|blue}" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف خيارات مثل {red|blue}"
+          }
+        }
+      }
+    },
     "Add guide picture" : {
       "localizations" : {
         "ar" : {
@@ -700,6 +710,16 @@
         }
       }
     },
+    "All pictures" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل الصور"
+          }
+        }
+      }
+    },
     "AlUla rocks" : {
       "localizations" : {
         "ar" : {
@@ -736,6 +756,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تكبير الأنمي ×4"
+          }
+        }
+      }
+    },
+    "Any model" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أي موديل"
+          }
+        }
+      }
+    },
+    "Any style" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أي ستايل"
           }
         }
       }
@@ -1089,6 +1129,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تمسح كل الأوصاف الأخيرة؟"
+          }
+        }
+      }
+    },
+    "Clear filters" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أزل التصفية"
           }
         }
       }
@@ -1937,12 +1987,32 @@
         }
       }
     },
+    "From a description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من وصف"
+          }
+        }
+      }
+    },
     "From a file…" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "من ملف…"
+          }
+        }
+      }
+    },
+    "From a picture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من صورة"
           }
         }
       }
@@ -2895,6 +2965,16 @@
         }
       }
     },
+    "No matching pictures" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه صور مطابقة"
+          }
+        }
+      }
+    },
     "No matching prompts" : {
       "localizations" : {
         "ar" : {
@@ -2941,6 +3021,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد أوصاف متاحة"
+          }
+        }
+      }
+    },
+    "No saved picture fits these filters." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه صورة محفوظة تطابق هالتصفية."
           }
         }
       }
@@ -3547,6 +3637,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بذرة عشوائية"
+          }
+        }
+      }
+    },
+    "Read settings from a picture…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقرأ الإعدادات من صورة…"
           }
         }
       }
@@ -4844,6 +4944,16 @@
         }
       }
     },
+    "The seed is fixed, so every option is tried on the same seed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البذرة مثبّتة، فكل خيار يتجرّب على نفس البذرة."
+          }
+        }
+      }
+    },
     "The studio couldn't start" : {
       "localizations" : {
         "ar" : {
@@ -5060,6 +5170,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هالموديل يقرأ إنجليزي. ترجم وصفك عشان تطلع نتيجة أحسن."
+          }
+        }
+      }
+    },
+    "This picture has no saved settings. Only PNG files made by Stable Diffusion apps carry them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالصورة ما فيها إعدادات محفوظة. بس ملفات PNG اللي تطلع من تطبيقات Stable Diffusion تحتفظ فيها."
           }
         }
       }
@@ -5502,6 +5622,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تنويعات"
+          }
+        }
+      }
+    },
+    "Variations: %lld. Each image uses a different one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التنويعات: %lld. كل صورة تاخذ تنويعة غير."
           }
         }
       }

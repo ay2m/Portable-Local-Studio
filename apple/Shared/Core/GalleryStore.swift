@@ -55,7 +55,10 @@ struct ImageMetadata: Hashable {
     static func read(forImageAt url: URL) -> ImageMetadata? {
         let jsonURL = url.deletingPathExtension().appendingPathExtension("json")
         guard let data = try? Data(contentsOf: jsonURL),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            // No sidecar (the picture was copied in, or made by another tool): use what's inside the PNG
+            return ImageParameters.metadata(at: url)
+        }
         return ImageMetadata(json: json)
     }
 }
@@ -72,11 +75,41 @@ final class GalleryStore {
         var metadata: ImageMetadata?
         var id: URL { url }
         var fileName: String { url.lastPathComponent }
+
+        /// nil when no details were saved with the picture
+        var kind: Kind? {
+            guard let metadata else { return nil }
+            if metadata.edit != nil { return .enhanced }
+            return metadata.isImageToImage ? .imageToImage : .textToImage
+        }
     }
 
     enum Sort: String, CaseIterable, Identifiable {
         case newest, oldest
         var id: String { rawValue }
+    }
+
+    /// How a picture was made, for the gallery's filter
+    enum Kind: String, CaseIterable, Identifiable {
+        case textToImage, imageToImage, enhanced
+        var id: String { rawValue }
+    }
+
+    /// What the gallery is narrowed to, on top of the search text and favorites. Each nil means "any".
+    struct Filter: Equatable {
+        var kind: Kind?
+        /// The model's folder name, as saved with the picture
+        var model: String?
+        var styleID: String?
+
+        var isActive: Bool { kind != nil || model != nil || styleID != nil }
+
+        func matches(_ item: Item) -> Bool {
+            if let kind, item.kind != kind { return false }
+            if let model, item.metadata?.model != model { return false }
+            if let styleID, item.metadata?.styleID != styleID { return false }
+            return true
+        }
     }
 
     private(set) var items: [Item] = []
@@ -146,10 +179,11 @@ final class GalleryStore {
 
     // MARK: Browsing
 
-    func filtered(search: String, favoritesOnly: Bool, sort: Sort) -> [Item] {
+    func filtered(search: String, favoritesOnly: Bool, sort: Sort, filter: Filter = Filter()) -> [Item] {
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
         var result = items
         if favoritesOnly { result = result.filter { favorites.contains($0.fileName) } }
+        if filter.isActive { result = result.filter { filter.matches($0) } }
         if !query.isEmpty {
             result = result.filter { item in
                 let haystack = [item.metadata?.prompt, item.metadata?.model, item.metadata?.seed.map(String.init), item.fileName]
@@ -161,6 +195,22 @@ final class GalleryStore {
     }
 
     var totalSize: Int64 { items.reduce(0) { $0 + $1.sizeBytes } }
+
+    /// The models and styles the saved pictures were made with, for the filter menu
+    var modelsInUse: [String] { Self.models(in: items) }
+    var stylesInUse: [String] { Self.styles(in: items) }
+
+    /// Folder names, sorted the way people read them
+    static func models(in items: [Item]) -> [String] {
+        Set(items.compactMap { $0.metadata?.model }.filter { !$0.isEmpty })
+            .sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+    }
+
+    /// Style ids, in the same order as the style chips on the Create screen
+    static func styles(in items: [Item]) -> [String] {
+        let used = Set(items.compactMap { $0.metadata?.styleID })
+        return PromptStyle.all.map(\.id).filter { $0 != PromptStyle.none.id && used.contains($0) }
+    }
 
     func item(for url: URL) -> Item? { items.first { $0.url == url } }
 
