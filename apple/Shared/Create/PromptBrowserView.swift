@@ -245,7 +245,7 @@ struct PromptBrowserView: View {
     }
 }
 
-private struct PromptBrowserContent: View {
+struct PromptBrowserContent: View {
     @Bindable var model: PromptBrowserModel
     let tokenCount: ((String) -> Int?)?
     let onUse: (CatalogPrompt) -> Void
@@ -433,7 +433,7 @@ private struct FavoriteButton: View {
 }
 
 /// The full text of one prompt with Use, Copy, Share and Favorite.
-private struct PromptDetailView: View {
+struct PromptDetailView: View {
     let item: CatalogPrompt
     let model: PromptBrowserModel
     let tokenCount: ((String) -> Int?)?
