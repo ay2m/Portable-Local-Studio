@@ -15,6 +15,37 @@ final class SnapshotTests: XCTestCase {
         Variant(name: "ar", locale: Locale(identifier: "ar"), direction: .rightToLeft),
     ]
 
+    // Isolated state created by the tests, removed in tearDown so nothing accumulates between runs.
+    private static var suiteNames: [String] = []
+    private static var tempDirectories: [URL] = []
+    private var savedMature: Any?
+
+    static func makeSuite() -> UserDefaults {
+        let name = "underss.snapshot.\(UUID().uuidString)"
+        suiteNames.append(name)
+        return UserDefaults(suiteName: name)!
+    }
+
+    override func setUp() {
+        super.setUp()
+        // Tests that read `.standard` (settings sections, the real browser sheet) must never show a developer's mature setting.
+        savedMature = UserDefaults.standard.object(forKey: SettingsKey.showMaturePrompts)
+        UserDefaults.standard.set(false, forKey: SettingsKey.showMaturePrompts)
+    }
+
+    override func tearDown() {
+        if let savedMature {
+            UserDefaults.standard.set(savedMature, forKey: SettingsKey.showMaturePrompts)
+        } else {
+            UserDefaults.standard.removeObject(forKey: SettingsKey.showMaturePrompts)
+        }
+        for name in Self.suiteNames { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
+        Self.suiteNames.removeAll()
+        for dir in Self.tempDirectories { try? FileManager.default.removeItem(at: dir) }
+        Self.tempDirectories.removeAll()
+        super.tearDown()
+    }
+
     static var outputDirectory: URL {
         let path = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"]
             ?? (NSTemporaryDirectory() as NSString).appendingPathComponent("underss-snapshots")
@@ -105,8 +136,7 @@ final class SnapshotTests: XCTestCase {
     }()
 
     func makeBrowserModel(mature: Bool = false) -> PromptBrowserModel {
-        let suite = "underss.snapshot.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite)!
+        let defaults = Self.makeSuite()
         defaults.set([102, 106], forKey: SettingsKey.catalogFavorites)
         defaults.set(mature, forKey: SettingsKey.showMaturePrompts)
         return PromptBrowserModel(catalog: PromptCatalog(entries: Self.samplePrompts), defaults: defaults)
@@ -125,6 +155,7 @@ final class SnapshotTests: XCTestCase {
         let enhancer = PromptEnhancer()
         init() {
             let dir = FileManager.default.temporaryDirectory.appendingPathComponent("underss-snap-gallery-\(UUID().uuidString)")
+            SnapshotTests.tempDirectories.append(dir)
             gallery = GalleryStore(directory: dir)
             catalog = ModelCatalog(generator: generator)
             session = CreateSession(generator: generator, gallery: gallery, prompts: prompts)
@@ -237,11 +268,13 @@ final class SnapshotTests: XCTestCase {
     func testCreateView() throws {
         let env = Env()
         try snapshot("create", size: CGSize(width: 1000, height: 700)) {
-            withEnv(env, CreateView(studioRoot: nil)).defaultAppStorage(UserDefaults(suiteName: "underss.snapshot.welcome")!)
+            withEnv(env, CreateView(studioRoot: nil)).defaultAppStorage(Self.makeSuite())
         }
     }
 
     func testModelsView() throws {
+        // Note: ModelsView/ModelStore read `ModelLibrary.importedModelsDirectory`, which creates (and may migrate) the real
+        // Application Support models folder. That is production behavior behind a static, so this test cannot avoid it.
         let env = Env()
         try snapshot("models", size: CGSize(width: 1000, height: 700)) { withEnv(env, ModelsView()) }
     }
