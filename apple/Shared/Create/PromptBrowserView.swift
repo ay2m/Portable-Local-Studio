@@ -549,7 +549,7 @@ struct PromptDetailView: View {
             .textSelection(.enabled)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
-            .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .forceLeftToRight()
     }
 }
