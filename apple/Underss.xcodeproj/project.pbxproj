@@ -14,6 +14,7 @@
 		038806ABED9C0E0BC562870A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EF67CC3524D9EFC8AAD17B8C /* Localizable.xcstrings */; };
 		046FB2BEDA6575F010197245 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D594959C9943B835CCF4AE5 /* WelcomeView.swift */; };
 		05E113467555A726CA67C419 /* StableDiffusion in Frameworks */ = {isa = PBXBuildFile; productRef = 7BA9E868FA567172A9970503 /* StableDiffusion */; };
+		0656E80EBACACD4F700AAB1A /* PackageDependencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0775DE36BF3147275FFE3670 /* PackageDependencyTests.swift */; };
 		07E3CB985DB62BA58ECC5068 /* ControlNetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B7979990CCA081491DB552 /* ControlNetCard.swift */; };
 		0F82ECB3CC0BEC915C6EFC6F /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624E5D5BDCCFF4145622FBC9 /* GalleryView.swift */; };
 		13FBB8AA3E4A89F5151099FD /* ImageParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AC7297DB043B43726C6753 /* ImageParameters.swift */; };
@@ -163,6 +164,7 @@
 
 /* Begin PBXFileReference section */
 		072B4134A80E98B6FB09A6A8 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0775DE36BF3147275FFE3670 /* PackageDependencyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageDependencyTests.swift; sourceTree = "<group>"; };
 		0BCA0ABD48839EBCE8A6D34D /* PromptCategoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCategoryTests.swift; sourceTree = "<group>"; };
 		0C932242894A99A62453B9F2 /* ImageGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGenerator.swift; sourceTree = "<group>"; };
 		0D7953D79823D612E108BEDE /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
@@ -413,6 +415,7 @@
 				F3CE80503E3AB472A1120A63 /* ImageParametersTests.swift */,
 				EA257F396E852243E2242D14 /* LocalizationTests.swift */,
 				A2F6EBDEDDC0F218C9EB565C /* ModelImportTests.swift */,
+				0775DE36BF3147275FFE3670 /* PackageDependencyTests.swift */,
 				AAB5B91B8EE6FE1C9B4524E8 /* PromptAdapterTests.swift */,
 				6FF9545F4B4EC5F2C2E75CAE /* PromptBrowserModelTests.swift */,
 				18A286EAFF92B39C2A50B79D /* PromptCatalogTests.swift */,
@@ -788,6 +791,7 @@
 				C1DD71D8A2180E6CA67E1993 /* ImageParametersTests.swift in Sources */,
 				0232CF2C9249A1C7C25BC443 /* LocalizationTests.swift in Sources */,
 				9B240B6353DE49FB3A4CDB2A /* ModelImportTests.swift in Sources */,
+				0656E80EBACACD4F700AAB1A /* PackageDependencyTests.swift in Sources */,
 				C44A21FAF8F44FED5E6B93E6 /* PromptAdapterTests.swift in Sources */,
 				A2DE6EF317BB4D065FD5CA49 /* PromptBrowserModelTests.swift in Sources */,
 				8705CBB2AE6A7DAB04C948F8 /* PromptCatalogTests.swift in Sources */,
@@ -1189,7 +1193,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/weichsel/ZIPFoundation";
 			requirement = {
-				kind = upToNextMajorVersion;
+				kind = upToNextMinorVersion;
 				minimumVersion = 0.9.19;
 			};
 		};

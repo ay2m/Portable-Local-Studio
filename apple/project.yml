@@ -17,10 +17,10 @@ packages:
   StableDiffusion:
     url: https://github.com/apple/ml-stable-diffusion
     from: 1.1.1
-  # Unpacks .zip model downloads on import
+  # Unpacks .zip model downloads on import (pre-1.0, so cap updates to the next minor version)
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
-    from: 0.9.19
+    minorVersion: 0.9.19
 
 settings:
   base:
