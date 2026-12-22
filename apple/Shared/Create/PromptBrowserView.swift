@@ -106,12 +106,25 @@ final class PromptBrowserModel {
     /// Replaces the list with one random prompt (honouring the mature toggle); nothing happens on an empty catalog.
     /// Switches to All, since the pick comes from the whole library.
     func shuffle() {
-        guard let pick = catalog.random(includeMature: includeMature) else { return }
+        guard let pick = catalog.random(includeMature: includeMature, category: category) else { return }
         debounceTask?.cancel()
         if scope != .all {
             scope = .all
         }
         results = [pick]
+    }
+
+    enum EmptyStateKind: Equatable { case noFavorites, noRecents, noMatches, catalogEmpty }
+
+    /// Which message the list shows when `results` is empty. The "nothing yet" messages apply only with no search and no category chip.
+    var emptyStateKind: EmptyStateKind {
+        if totalCount == 0 { return .catalogEmpty }
+        let unfiltered = query.isEmpty && category == nil
+        switch scope {
+        case .favorites where unfiltered: return .noFavorites
+        case .recent where unfiltered: return .noRecents
+        default: return .noMatches
+        }
     }
 
     /// Recomputes `results` synchronously (cancelling any pending debounced refresh).
@@ -324,19 +337,24 @@ private struct PromptBrowserContent: View {
 
     @ViewBuilder
     private var emptyState: some View {
-        switch model.scope {
-        case .favorites where model.query.isEmpty:
+        switch model.emptyStateKind {
+        case .noFavorites:
             ContentUnavailableView("No favorites yet", systemImage: "heart",
                                    description: Text("Tap the heart on a prompt to keep it here."))
-        case .recent where model.query.isEmpty:
+        case .noRecents:
             ContentUnavailableView("Nothing used yet", systemImage: "clock",
                                    description: Text("Prompts you use appear here."))
-        default:
+        case .catalogEmpty:
+            ContentUnavailableView("No prompts available", systemImage: "text.magnifyingglass")
+        case .noMatches:
             ContentUnavailableView {
-                Label(model.totalCount == 0 ? "No prompts available" : "No matching prompts",
-                      systemImage: "text.magnifyingglass")
+                Label("No matching prompts", systemImage: "text.magnifyingglass")
             } description: {
-                if model.totalCount > 0 { Text("Try a different search.") }
+                if model.category != nil {
+                    Text("Try another category or clear the filter.")
+                } else {
+                    Text("Try a different search.")
+                }
             }
         }
     }
@@ -461,9 +479,11 @@ private struct PromptDetailView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                    DisclosureGroup("Original") {
-                        promptBox(item.text)
-                            .padding(.top, 6)
+                    if !adapted.removed.isEmpty || adapted.wasTrimmed {
+                        DisclosureGroup("Original") {
+                            promptBox(item.text)
+                                .padding(.top, 6)
+                        }
                     }
                 } else if fellBack {
                     Label("Nothing is left after adapting, so the original prompt is used.", systemImage: "info.circle")

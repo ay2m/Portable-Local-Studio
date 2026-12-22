@@ -5204,6 +5204,16 @@
         }
       }
     },
+    "Try another category or clear the filter." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب فئة أخرى أو أزل التصفية."
+          }
+        }
+      }
+    },
     "Try Again" : {
       "localizations" : {
         "ar" : {

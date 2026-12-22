@@ -185,4 +185,41 @@ final class PromptBrowserModelTests: XCTestCase {
         model.markUsed(ponyCatalog.entry(id: 4)!)
         XCTAssertEqual(model.results.map(\.id), [5])
     }
+
+    func testEmptyStateKinds() {
+        let model = PromptBrowserModel(catalog: ponyCatalog, defaults: freshDefaults())
+        model.scope = .favorites
+        XCTAssertEqual(model.emptyStateKind, .noFavorites)
+        model.toggleFavorite(ponyCatalog.entry(id: 5)!)
+        model.category = .portrait
+        XCTAssertTrue(model.results.isEmpty)
+        XCTAssertEqual(model.emptyStateKind, .noMatches, "favorites exist but the chip filters them out")
+        model.category = nil
+        model.scope = .recent
+        XCTAssertEqual(model.emptyStateKind, .noRecents)
+        model.query = "zzz"
+        XCTAssertEqual(model.emptyStateKind, .noMatches)
+        let empty = PromptBrowserModel(catalog: PromptCatalog(entries: []), defaults: freshDefaults())
+        XCTAssertEqual(empty.emptyStateKind, .catalogEmpty)
+    }
+
+    func testShuffleRespectsCategory() {
+        let cat = PromptCatalog(entries: [
+            CatalogPrompt(id: 1, text: "a bowl of pasta", isMature: false),
+            CatalogPrompt(id: 2, text: "a sunny beach", isMature: false),
+            CatalogPrompt(id: 3, text: "pizza and cake", isMature: false),
+            CatalogPrompt(id: 4, text: "nude pasta", isMature: true),
+        ])
+        let model = PromptBrowserModel(catalog: cat, defaults: freshDefaults())
+        model.category = .food
+        for _ in 0..<30 {
+            model.shuffle()
+            XCTAssertEqual(model.results.count, 1)
+            XCTAssertTrue([1, 3].contains(model.results[0].id))
+        }
+        model.category = .animals
+        let before = model.results.map(\.id)
+        model.shuffle()
+        XCTAssertEqual(model.results.map(\.id), before, "no candidates: results unchanged")
+    }
 }

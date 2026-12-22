@@ -126,6 +126,16 @@ struct PromptCatalog {
         return result
     }
 
+    /// As `random(includeMature:)`, restricted to `category` (nil = any); nil when nothing qualifies.
+    func random(includeMature: Bool, category: PromptCategory?) -> CatalogPrompt? {
+        guard let category else { return random(includeMature: includeMature) }
+        var pool: [CatalogPrompt] = []
+        for i in entries.indices where (includeMature || !entries[i].isMature) && category.isIn(mask: categoryMasks[i]) {
+            pool.append(entries[i])
+        }
+        return pool.randomElement()
+    }
+
     /// A random entry, honouring the mature toggle; nil when nothing qualifies.
     func random(includeMature: Bool) -> CatalogPrompt? {
         if includeMature { return entries.randomElement() }
