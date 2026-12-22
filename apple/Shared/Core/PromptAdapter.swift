@@ -20,11 +20,15 @@ enum PromptAdapter {
         pattern: #"^(?:score_\d+(?:_up|_down)?|source_\w+|rating_\w+|BREAK)$"#, options: .caseInsensitive)
 
     static func adapt(_ text: String, tokenLimit: Int = 75, tokenCount: ((String) -> Int?)? = nil) -> AdaptedPrompt {
+        var removed: [String] = []
+        // Record each LoRA/LyCORIS tag (as written) so the removed count is honest.
+        for match in extraTag.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+            if let range = Range(match.range, in: text) { removed.append(String(text[range])) }
+        }
         var work = replace(extraTag, in: text, with: ",")
         work = replace(breakWord, in: work, with: ",")
         work = work.replacingOccurrences(of: "\n", with: ",").replacingOccurrences(of: "\r", with: ",")
 
-        var removed: [String] = []
         var kept: [String] = []
         var seen = Set<String>()
         for raw in work.split(separator: ",", omittingEmptySubsequences: true) {
@@ -34,15 +38,21 @@ enum PromptAdapter {
             if seen.insert(tag.lowercased()).inserted { kept.append(tag) }
         }
 
-        var wasTrimmed = false
-        func tooLong(_ tags: [String]) -> Bool {
+        func tooLong(_ tags: ArraySlice<String>) -> Bool {
             let joined = tags.joined(separator: ", ")
             if let count = tokenCount?(joined) { return count > tokenLimit }
             return joined.count > tokenLimit * 4
         }
-        while !kept.isEmpty && tooLong(kept) {
-            kept.removeLast()
+        // Binary search for the longest prefix of whole tags that fits: O(log n) token counts instead of one per dropped tag.
+        var wasTrimmed = false
+        if tooLong(kept[...]) {
             wasTrimmed = true
+            var fits = 0, over = kept.count   // `fits` tags are known to fit (0 trivially), `over` tags are known not to
+            while over - fits > 1 {
+                let mid = (fits + over) / 2
+                if tooLong(kept[..<mid]) { over = mid } else { fits = mid }
+            }
+            kept = Array(kept[..<fits])
         }
         return AdaptedPrompt(text: kept.joined(separator: ", "), removed: removed, wasTrimmed: wasTrimmed)
     }

@@ -45,6 +45,7 @@ final class PromptBrowserModel {
         didSet {
             guard adaptForSD15 != oldValue else { return }
             defaults.set(adaptForSD15, forKey: SettingsKey.adaptPrompts)
+            adaptCache.removeAll()
         }
     }
     /// Favorite prompt ids, newest first.
@@ -95,13 +96,18 @@ final class PromptBrowserModel {
 
     /// The text a "Use" action should put in the prompt field. Adapted when adapting is on; the original when it is off or when
     /// adapting leaves nothing (an all-Pony prompt), so an empty prompt is never used. `adapted` is non-nil only when the text was adapted.
+    /// Memoised per prompt id (cleared when the adapt toggle changes), so views can ask on every redraw without re-tokenising.
+    /// The first `tokenCount` given for a prompt wins; a browser model lives for one sheet, during which the tokenizer doesn't change.
     func textToUse(for prompt: CatalogPrompt, tokenCount: ((String) -> Int?)?) -> (text: String, adapted: AdaptedPrompt?) {
         guard adaptForSD15 else { return (prompt.text, nil) }
+        if let cached = adaptCache[prompt.id] { return cached }
         let result = PromptAdapter.adapt(prompt.text, tokenCount: tokenCount)
         let trimmed = result.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return (prompt.text, nil) }
-        return (result.text, result)
+        let value: (text: String, adapted: AdaptedPrompt?) = trimmed.isEmpty ? (prompt.text, nil) : (result.text, result)
+        adaptCache[prompt.id] = value
+        return value
     }
+    @ObservationIgnored private var adaptCache: [Int: (text: String, adapted: AdaptedPrompt?)] = [:]
 
     /// Replaces the list with one random prompt (honouring the mature toggle); nothing happens on an empty catalog.
     /// Switches to All, since the pick comes from the whole library.
@@ -321,18 +327,26 @@ struct PromptBrowserContent: View {
 
     /// "All" plus one chip per category; scrolls sideways and follows the layout direction.
     private var categoryChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                Chip(title: "All", isSelected: model.category == nil) {
-                    withAnimation(.snappy) { model.category = nil }
-                }
-                ForEach(PromptCategory.allCases) { category in
-                    Chip(title: category.title, symbol: category.symbol, isSelected: model.category == category) {
-                        withAnimation(.snappy) { model.category = category }
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    Chip(title: "All", isSelected: model.category == nil) {
+                        withAnimation(.snappy) { model.category = nil }
+                    }
+                    .id("all")
+                    ForEach(PromptCategory.allCases) { category in
+                        Chip(title: category.title, symbol: category.symbol, isSelected: model.category == category) {
+                            withAnimation(.snappy) { model.category = category }
+                        }
+                        .id(category.id)
                     }
                 }
+                .padding(.horizontal)
             }
-            .padding(.horizontal)
+            // Keep the chosen chip visible (also when chosen programmatically); scrolling follows the layout direction.
+            .onChange(of: model.category) { _, new in
+                withAnimation(.snappy) { proxy.scrollTo(new?.id ?? "all", anchor: .center) }
+            }
         }
         .padding(.top, 10)
     }
@@ -462,7 +476,7 @@ struct PromptDetailView: View {
                             .foregroundStyle(.orange)
                     }
                     Spacer()
-                    Text("\(item.text.count) characters")
+                    Text("\(resolved.text.count) characters")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -481,7 +495,7 @@ struct PromptDetailView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                    if !adapted.removed.isEmpty || adapted.wasTrimmed {
+                    if adapted.text != item.text {
                         DisclosureGroup("Original") {
                             promptBox(item.text)
                                 .padding(.top, 6)

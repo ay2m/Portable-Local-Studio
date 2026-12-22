@@ -66,4 +66,33 @@ final class PromptAdapterTests: XCTestCase {
         XCTAssertFalse(r.wasTrimmed)
         XCTAssertTrue(r.removed.isEmpty)
     }
+
+    func testLoraTagsAreReportedAsRemoved() {
+        let r = PromptAdapter.adapt("(masterpiece:1.2), <lora:x:0.8>, a cat")
+        XCTAssertEqual(r.text, "masterpiece, a cat")
+        XCTAssertEqual(r.removed, ["<lora:x:0.8>"])
+    }
+
+    func testWeightOnlyChangeStillDiffersFromOriginal() {
+        let original = "(masterpiece:1.2), a cat"
+        let r = PromptAdapter.adapt(original)
+        XCTAssertTrue(r.removed.isEmpty)
+        XCTAssertNotEqual(r.text, original)
+    }
+
+    func testTrimUsesFewTokenCountsAndCutsAtTagBoundaries() {
+        let tags = (0..<100).map { "tag\($0) word" }
+        var calls = 0
+        let counter: (String) -> Int? = { text in
+            calls += 1
+            return text.split(whereSeparator: { $0 == " " || $0 == "," }).count   // one token per word
+        }
+        let r = PromptAdapter.adapt(tags.joined(separator: ", "), tokenLimit: 75, tokenCount: counter)
+        XCTAssertLessThanOrEqual(calls, 12)
+        XCTAssertTrue(r.wasTrimmed)
+        XCTAssertLessThanOrEqual(counter(r.text)!, 75)
+        let kept = r.text.components(separatedBy: ", ")
+        XCTAssertEqual(kept, Array(tags.prefix(kept.count)), "cuts only at whole tags")
+        XCTAssertEqual(kept.count, 37, "the longest prefix that fits")
+    }
 }
