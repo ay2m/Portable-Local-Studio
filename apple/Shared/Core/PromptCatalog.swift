@@ -12,10 +12,31 @@ struct PromptCatalog {
     private let entries: [CatalogPrompt]
     /// Lowercased, diacritic-folded copy of each entry's text (parallel to `entries`), computed once for fast search.
     private let folded: [String]
+    /// Position of each id in `entries`, for lookups by prompt number (first occurrence wins).
+    private let indexByID: [Int: Int]
 
     init(entries: [CatalogPrompt]) {
         self.entries = entries
         self.folded = entries.map { Self.fold($0.text) }
+        self.indexByID = Dictionary(entries.indices.map { (entries[$0].id, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// The entry with this prompt number, or nil.
+    func entry(id: Int) -> CatalogPrompt? {
+        indexByID[id].map { entries[$0] }
+    }
+
+    /// Entries for the given ids in the given order; unknown ids and (unless `includeMature`) mature entries are skipped.
+    func entries(ids: [Int], includeMature: Bool) -> [CatalogPrompt] {
+        ids.compactMap { entry(id: $0) }.filter { includeMature || !$0.isMature }
+    }
+
+    /// A query like "42" or "#42" names a prompt number.
+    static func promptNumber(in query: String) -> Int? {
+        var q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if q.hasPrefix("#") { q.removeFirst() }
+        guard !q.isEmpty, q.allSatisfy(\.isASCII), q.allSatisfy(\.isNumber) else { return nil }
+        return Int(q)
     }
 
     private static func fold(_ s: String) -> String {
@@ -72,13 +93,20 @@ struct PromptCatalog {
     }
 
     /// Case-insensitive substring search; mature entries are hidden unless `includeMature`. An empty query lists the first entries.
+    /// A prompt number ("42" or "#42") puts that prompt first, followed by any text matches.
     func search(_ query: String, includeMature: Bool, limit: Int) -> [CatalogPrompt] {
         guard limit > 0 else { return [] }
-        let needle = Self.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         var result: [CatalogPrompt] = []
+        var pinnedID: Int?
+        if let number = Self.promptNumber(in: query), let hit = entry(id: number), includeMature || !hit.isMature {
+            result.append(hit)
+            pinnedID = hit.id
+            if result.count == limit { return result }
+        }
+        let needle = Self.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         for i in entries.indices {
             let entry = entries[i]
-            guard includeMature || !entry.isMature else { continue }
+            guard includeMature || !entry.isMature, entry.id != pinnedID else { continue }
             if needle.isEmpty || folded[i].contains(needle) {
                 result.append(entry)
                 if result.count == limit { break }

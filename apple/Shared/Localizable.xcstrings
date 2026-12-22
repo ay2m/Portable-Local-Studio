@@ -4,6 +4,16 @@
     "" : {
       "shouldTranslate" : false
     },
+    "“%@” runs on this device with a small model. Download it once, then it works offline." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» يشتغل على هالجهاز بموديل صغير. نزّله مرة وحدة وبعدها يشتغل بدون إنترنت."
+          }
+        }
+      }
+    },
     "%.1f s · seed %@" : {
       "localizations" : {
         "ar" : {
@@ -13,6 +23,9 @@
           }
         }
       }
+    },
+    "%@ · %@" : {
+      "shouldTranslate" : false
     },
     "%@ (%@) will be removed from this device." : {
       "localizations" : {
@@ -40,21 +53,82 @@
         }
       }
     },
-    "%@ · %@" : {
-      "shouldTranslate" : false
+    "%lld characters" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أحرف"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld حرفًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld حرف"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld حرف"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld حرف"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld حرف"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld character"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld characters"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%lld frames to paint · %lld in the video · %@ (center crop)" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld frames to paint · %2$lld in the video · %3$@ (center crop)"
-          }
-        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld إطار للرسم · %2$lld في الفيديو · %3$@ (قص من المنتصف)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld frames to paint · %2$lld in the video · %3$@ (center crop)"
           }
         }
       }
@@ -197,9 +271,6 @@
         }
       }
     },
-    "192.168.1.20" : {
-      "shouldTranslate" : false
-    },
     "3D render" : {
       "localizations" : {
         "ar" : {
@@ -219,6 +290,9 @@
           }
         }
       }
+    },
+    "192.168.1.20" : {
+      "shouldTranslate" : false
     },
     "A folder with TextEncoder, Unet and VAEDecoder .mlmodelc, plus vocab.json and merges.txt" : {
       "localizations" : {
@@ -452,12 +526,12 @@
         }
       }
     },
-    "AlUla rocks" : {
+    "All" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صخور العلا"
+            "value" : "الكل"
           }
         }
       }
@@ -468,6 +542,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الكل (تلقائي)"
+          }
+        }
+      }
+    },
+    "AlUla rocks" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صخور العلا"
           }
         }
       }
@@ -612,16 +696,6 @@
         }
       }
     },
-    "BRIA RMBG 1.4 licence: free for personal and non-commercial use only." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ترخيص BRIA RMBG 1.4: مجاني للاستخدام الشخصي وغير التجاري فقط."
-          }
-        }
-      }
-    },
     "Balanced" : {
       "localizations" : {
         "ar" : {
@@ -652,12 +726,25 @@
         }
       }
     },
+    "blurry, low quality…" : {
+      "shouldTranslate" : false
+    },
     "Borrows colors and style from a reference picture." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "يستعير الألوان والستايل من صورة مرجعية."
+          }
+        }
+      }
+    },
+    "BRIA RMBG 1.4 licence: free for personal and non-commercial use only." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترخيص BRIA RMBG 1.4: مجاني للاستخدام الشخصي وغير التجاري فقط."
           }
         }
       }
@@ -688,16 +775,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مدمج"
-          }
-        }
-      }
-    },
-    "CPU only" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المعالج فقط"
           }
         }
       }
@@ -752,16 +829,6 @@
         }
       }
     },
-    "Choose PyTorch to recreate a picture from a PC tool with the same seed." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر PyTorch عشان تعيد صورة سويتها بأداة على الكمبيوتر بنفس البذرة."
-          }
-        }
-      }
-    },
     "Choose a model" : {
       "localizations" : {
         "ar" : {
@@ -798,6 +865,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اختر غيره"
+          }
+        }
+      }
+    },
+    "Choose PyTorch to recreate a picture from a PC tool with the same seed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر PyTorch عشان تعيد صورة سويتها بأداة على الكمبيوتر بنفس البذرة."
           }
         }
       }
@@ -868,6 +945,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "امسح السجل"
+          }
+        }
+      }
+    },
+    "Clear recent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح الأخيرة"
           }
         }
       }
@@ -952,6 +1039,16 @@
         }
       }
     },
+    "Copied" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم النسخ"
+          }
+        }
+      }
+    },
     "Copies a body pose from a skeleton picture." : {
       "localizations" : {
         "ar" : {
@@ -972,16 +1069,6 @@
         }
       }
     },
-    "Copy Log" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انسخ السجل"
-          }
-        }
-      }
-    },
     "Copy address" : {
       "localizations" : {
         "ar" : {
@@ -998,6 +1085,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انسخ الصورة"
+          }
+        }
+      }
+    },
+    "Copy Log" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ السجل"
           }
         }
       }
@@ -1028,6 +1125,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما قدرنا نوصل للاستوديو. في الماك، افتح أندرس › الإعدادات › الاستوديو، فعّل المشاركة مع الآيفون والآيباد، وخلّ الجهازين على نفس الواي فاي."
+          }
+        }
+      }
+    },
+    "CPU only" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المعالج فقط"
           }
         }
       }
@@ -1158,26 +1265,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سيريلي (روسي، أوكراني…)"
-          }
-        }
-      }
-    },
-    "DPM++ 2M (fast, recommended)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DPM++ 2M (سريع، ننصح فيه)"
-          }
-        }
-      }
-    },
-    "DPM++ 2M Karras (sharper detail)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DPM++ 2M Karras (تفاصيل أوضح)"
           }
         }
       }
@@ -1496,6 +1583,26 @@
         }
       }
     },
+    "DPM++ 2M (fast, recommended)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPM++ 2M (سريع، ننصح فيه)"
+          }
+        }
+      }
+    },
+    "DPM++ 2M Karras (sharper detail)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPM++ 2M Karras (تفاصيل أوضح)"
+          }
+        }
+      }
+    },
     "Edits a picture from an instruction like \"make it winter\"." : {
       "localizations" : {
         "ar" : {
@@ -1716,16 +1823,6 @@
         }
       }
     },
-    "GPU" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كرت الشاشة"
-          }
-        }
-      }
-    },
     "Gallery" : {
       "localizations" : {
         "ar" : {
@@ -1830,12 +1927,12 @@
         }
       }
     },
-    "Get ControlNet modules" : {
+    "Get “%@” in Models › Tools first." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نزّل وحدات ControlNet"
+            "value" : "نزّل «%@» من الموديلات › الأدوات أول."
           }
         }
       }
@@ -1846,6 +1943,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حمّل نموذج عشان تبدأ"
+          }
+        }
+      }
+    },
+    "Get ControlNet modules" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نزّل وحدات ControlNet"
           }
         }
       }
@@ -1890,22 +1997,22 @@
         }
       }
     },
-    "Get “%@” in Models › Tools first." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نزّل «%@» من الموديلات › الأدوات أول."
-          }
-        }
-      }
-    },
     "Getting the model ready…" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "جاري تجهيز النموذج…"
+          }
+        }
+      }
+    },
+    "GPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كرت الشاشة"
           }
         }
       }
@@ -2054,6 +2161,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ التنصيب…"
+          }
+        }
+      }
+    },
+    "iPhone and iPad" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الآيفون والآيباد"
           }
         }
       }
@@ -2398,6 +2515,16 @@
         }
       }
     },
+    "Mature" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للكبار"
+          }
+        }
+      }
+    },
     "Medium" : {
       "localizations" : {
         "ar" : {
@@ -2474,16 +2601,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "متعدد اللغات"
-          }
-        }
-      }
-    },
-    "NVIDIA GPU" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كرت NVIDIA"
           }
         }
       }
@@ -2674,6 +2791,16 @@
         }
       }
     },
+    "no sound" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون صوت"
+          }
+        }
+      }
+    },
     "No style" : {
       "localizations" : {
         "ar" : {
@@ -2734,6 +2861,16 @@
         }
       }
     },
+    "Nothing used yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما استخدمت شي للحين"
+          }
+        }
+      }
+    },
     "Number of images" : {
       "localizations" : {
         "ar" : {
@@ -2744,12 +2881,12 @@
         }
       }
     },
-    "OK" : {
+    "NVIDIA GPU" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تمام"
+            "value" : "كرت NVIDIA"
           }
         }
       }
@@ -2770,6 +2907,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "رسم زيتي"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمام"
           }
         }
       }
@@ -2854,36 +3001,6 @@
         }
       }
     },
-    "Open Models" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح الموديلات"
-          }
-        }
-      }
-    },
-    "Open Models Folder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح مجلد الموديلات"
-          }
-        }
-      }
-    },
-    "Open Settings" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح الإعدادات"
-          }
-        }
-      }
-    },
     "Open in Browser" : {
       "localizations" : {
         "ar" : {
@@ -2904,12 +3021,42 @@
         }
       }
     },
+    "Open Models" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح الموديلات"
+          }
+        }
+      }
+    },
+    "Open Models Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح مجلد الموديلات"
+          }
+        }
+      }
+    },
     "Open on Hugging Face" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "افتح في Hugging Face"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح الإعدادات"
           }
         }
       }
@@ -2944,28 +3091,18 @@
         }
       }
     },
-    "PNDM (classic, needs 40+ steps)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PNDM (الكلاسيكي، يحتاج 40 خطوة أو أكثر)"
-          }
-        }
-      }
-    },
     "Painting frame %lld of %lld…" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Painting frame %1$lld of %2$lld…"
-          }
-        },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ رسم الإطار %1$lld من %2$lld…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Painting frame %1$lld of %2$lld…"
           }
         }
       }
@@ -3140,6 +3277,16 @@
         }
       }
     },
+    "PNDM (classic, needs 40+ steps)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PNDM (الكلاسيكي، يحتاج 40 خطوة أو أكثر)"
+          }
+        }
+      }
+    },
     "Polaroid" : {
       "localizations" : {
         "ar" : {
@@ -3196,6 +3343,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خصوصيتك أولاً"
+          }
+        }
+      }
+    },
+    "Prompts you use appear here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوصاف اللي تستخدمها تطلع هنا."
           }
         }
       }
@@ -3390,16 +3547,6 @@
         }
       }
     },
-    "Remove Base Image" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شيل الصورة الأساسية"
-          }
-        }
-      }
-    },
     "Remove background" : {
       "localizations" : {
         "ar" : {
@@ -3416,6 +3563,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "احذف الصورة الأساسية"
+          }
+        }
+      }
+    },
+    "Remove Base Image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيل الصورة الأساسية"
           }
         }
       }
@@ -3580,16 +3737,6 @@
         }
       }
     },
-    "Run Setup in Terminal" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شغّل التجهيز في الترمنال"
-          }
-        }
-      }
-    },
     "Run models on" : {
       "localizations" : {
         "ar" : {
@@ -3600,32 +3747,22 @@
         }
       }
     },
+    "Run Setup in Terminal" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل التجهيز في الترمنال"
+          }
+        }
+      }
+    },
     "Runs on" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "يشتغل على"
-          }
-        }
-      }
-    },
-    "SD 1.5 that accepts ControlNet modules (edges, depth, pose…)." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SD 1.5 يقبل وحدات ControlNet (الحواف، العمق، الوضعية…)."
-          }
-        }
-      }
-    },
-    "SDXL models make 1024-pixel pictures; they need a Mac or a recent iPad with plenty of memory" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "موديلات SDXL تطلع صور بدقة 1024 بكسل، وتحتاج ماك أو آيباد حديث فيه ذاكرة كبيرة"
           }
         }
       }
@@ -3670,22 +3807,22 @@
         }
       }
     },
-    "Save to Photos" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "احفظ في الصور"
-          }
-        }
-      }
-    },
     "Save to gallery" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "احفظ في المعرض"
+          }
+        }
+      }
+    },
+    "Save to Photos" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ في الصور"
           }
         }
       }
@@ -3741,6 +3878,26 @@
         }
       }
     },
+    "SD 1.5 that accepts ControlNet modules (edges, depth, pose…)." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SD 1.5 يقبل وحدات ControlNet (الحواف، العمق، الوضعية…)."
+          }
+        }
+      }
+    },
+    "SDXL models make 1024-pixel pictures; they need a Mac or a recent iPad with plenty of memory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موديلات SDXL تطلع صور بدقة 1024 بكسل، وتحتاج ماك أو آيباد حديث فيه ذاكرة كبيرة"
+          }
+        }
+      }
+    },
     "Search descriptions, models, seeds" : {
       "localizations" : {
         "ar" : {
@@ -3752,11 +3909,22 @@
       }
     },
     "Search prompts" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ابحث في الأوصاف"
+          }
+        }
+      }
+    },
+    "Search prompts or #number" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث في الأوصاف أو بالرقم #"
           }
         }
       }
@@ -3911,22 +4079,12 @@
         }
       }
     },
-    "Show Models in Finder" : {
+    "Show" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اعرض الموديلات في Finder"
-          }
-        }
-      }
-    },
-    "Show Pictures in Finder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اعرض الصور في Finder"
+            "value" : "عرض"
           }
         }
       }
@@ -3941,12 +4099,32 @@
         }
       }
     },
+    "Show Models in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الموديلات في Finder"
+          }
+        }
+      }
+    },
     "Show only favorites" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "اعرض المفضلة بس"
+          }
+        }
+      }
+    },
+    "Show Pictures in Finder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض الصور في Finder"
           }
         }
       }
@@ -4051,22 +4229,22 @@
         }
       }
     },
-    "Start Studio" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شغّل الاستوديو"
-          }
-        }
-      }
-    },
     "Start it to chat, generate, transcribe and more. Create works without it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "شغّله عشان تسولف وتولّد وتفرّغ الصوت وأكثر. صفحة التوليد تشتغل بدونه."
+          }
+        }
+      }
+    },
+    "Start Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل الاستوديو"
           }
         }
       }
@@ -4282,7 +4460,7 @@
         }
       }
     },
-    "Surprise Me" : {
+    "Surprise me" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4292,7 +4470,7 @@
         }
       }
     },
-    "Surprise me" : {
+    "Surprise Me" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4308,6 +4486,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التقط إطار"
+          }
+        }
+      }
+    },
+    "Tap the heart on a prompt to keep it here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط القلب على أي وصف عشان تحفظه هنا."
           }
         }
       }
@@ -4372,22 +4560,22 @@
         }
       }
     },
-    "The app follows your Mac's language. To use Arabic just for this app, go to System Settings › General › Language & Region › Applications." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "التطبيق يمشي على لغة الماك. إذا تبي العربي لهالتطبيق بس، روح إعدادات النظام › عام › اللغة والمنطقة › التطبيقات."
-          }
-        }
-      }
-    },
     "The app follows your iPhone's language. To use Arabic just for this app, open the Settings app › Apps › %@ › Language." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "التطبيق يمشي على لغة جوالك. عشان تستخدم العربي لهالتطبيق بس، افتح الإعدادات › التطبيقات › %@ › اللغة."
+          }
+        }
+      }
+    },
+    "The app follows your Mac's language. To use Arabic just for this app, go to System Settings › General › Language & Region › Applications." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق يمشي على لغة الماك. إذا تبي العربي لهالتطبيق بس، روح إعدادات النظام › عام › اللغة والمنطقة › التطبيقات."
           }
         }
       }
@@ -4602,36 +4790,6 @@
         }
       }
     },
-    "This Mac" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هالماك"
-          }
-        }
-      }
-    },
-    "This Mac isn't connected to Wi-Fi or Ethernet." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هالماك مو متصل بواي فاي أو إيثرنت."
-          }
-        }
-      }
-    },
-    "This Mac on Wi-Fi" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هالماك على الواي فاي"
-          }
-        }
-      }
-    },
     "This folder doesn't contain the studio. Choose the folder that has mac.sh in it." : {
       "localizations" : {
         "ar" : {
@@ -4658,6 +4816,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هذا مو موديل CoreML Stable Diffusion. اختر مجلد (أو .zip) فيه TextEncoder.mlmodelc و Unet.mlmodelc و VAEDecoder.mlmodelc و vocab.json و merges.txt."
+          }
+        }
+      }
+    },
+    "This Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالماك"
+          }
+        }
+      }
+    },
+    "This Mac isn't connected to Wi-Fi or Ethernet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالماك مو متصل بواي فاي أو إيثرنت."
+          }
+        }
+      }
+    },
+    "This Mac on Wi-Fi" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هالماك على الواي فاي"
           }
         }
       }
@@ -4762,7 +4950,7 @@
         }
       }
     },
-    "Today's Idea" : {
+    "Today's idea" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4772,7 +4960,7 @@
         }
       }
     },
-    "Today's idea" : {
+    "Today's Idea" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4842,22 +5030,22 @@
         }
       }
     },
-    "Try Again" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جرّب مرة ثانية"
-          }
-        }
-      }
-    },
     "Try a different search." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "جرّب بحثًا مختلفًا."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب مرة ثانية"
           }
         }
       }
@@ -4972,16 +5160,6 @@
         }
       }
     },
-    "Use This Folder" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استخدم هالمجلد"
-          }
-        }
-      }
-    },
     "Use a black picture with white lines (an edge map or a sketch), or add a photo and tap Turn photo into edge map." : {
       "localizations" : {
         "ar" : {
@@ -5044,16 +5222,6 @@
         }
       }
     },
-    "Use as ControlNet guide" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استخدمها دليل لـ ControlNet"
-          }
-        }
-      }
-    },
     "Use as base" : {
       "localizations" : {
         "ar" : {
@@ -5074,6 +5242,16 @@
         }
       }
     },
+    "Use as ControlNet guide" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدمها دليل لـ ControlNet"
+          }
+        }
+      }
+    },
     "Use the base image" : {
       "localizations" : {
         "ar" : {
@@ -5090,6 +5268,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدم الاستوديو الكامل على جهاز الماك عبر الواي فاي"
+          }
+        }
+      }
+    },
+    "Use This Folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم هالمجلد"
+          }
+        }
+      }
+    },
+    "Use this prompt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم هذا الوصف"
           }
         }
       }
@@ -5224,6 +5422,16 @@
         }
       }
     },
+    "with sound" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مع صوت"
+          }
+        }
+      }
+    },
     "Working…" : {
       "localizations" : {
         "ar" : {
@@ -5234,22 +5442,22 @@
         }
       }
     },
-    "Write in Arabic" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اكتب بالعربي"
-          }
-        }
-      }
-    },
     "Write in another language" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "اكتب بلغة ثانية"
+          }
+        }
+      }
+    },
+    "Write in Arabic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب بالعربي"
           }
         }
       }
@@ -5370,49 +5578,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الفيديو حقك"
-          }
-        }
-      }
-    },
-    "blurry, low quality…" : {
-      "shouldTranslate" : false
-    },
-    "iPhone and iPad" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الآيفون والآيباد"
-          }
-        }
-      }
-    },
-    "no sound" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بدون صوت"
-          }
-        }
-      }
-    },
-    "with sound" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مع صوت"
-          }
-        }
-      }
-    },
-    "“%@” runs on this device with a small model. Download it once, then it works offline." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«%@» يشتغل على هالجهاز بموديل صغير. نزّله مرة وحدة وبعدها يشتغل بدون إنترنت."
           }
         }
       }

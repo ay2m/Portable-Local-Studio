@@ -62,4 +62,57 @@ final class PromptBrowserModelTests: XCTestCase {
         model.shuffle()
         XCTAssertTrue(model.results.isEmpty)
     }
+
+    func testFavoritesPersistAndListNewestFirst() {
+        let defaults = freshDefaults()
+        let model = PromptBrowserModel(catalog: catalog, defaults: defaults)
+        let all = model.results
+        model.toggleFavorite(all[0])
+        model.toggleFavorite(all[1])
+        XCTAssertTrue(model.isFavorite(all[0]))
+        model.scope = .favorites
+        XCTAssertEqual(model.results.map(\.id), [3, 1])
+        model.toggleFavorite(all[1])
+        XCTAssertEqual(model.results.map(\.id), [1])
+        let reopened = PromptBrowserModel(catalog: catalog, defaults: defaults)
+        XCTAssertEqual(reopened.favoriteIDs, [1])
+    }
+
+    func testFavoritesScopeFiltersByQueryAndMature() {
+        let defaults = freshDefaults()
+        defaults.set([2, 3, 1], forKey: SettingsKey.catalogFavorites)
+        let model = PromptBrowserModel(catalog: catalog, defaults: defaults)
+        model.scope = .favorites
+        XCTAssertEqual(model.results.map(\.id), [3, 1])
+        model.includeMature = true
+        XCTAssertEqual(model.results.map(\.id), [2, 3, 1])
+        model.query = "beach"
+        model.updateResults()
+        XCTAssertEqual(model.results.map(\.id), [2, 1])
+        model.query = "#3"
+        model.updateResults()
+        XCTAssertEqual(model.results.map(\.id), [3])
+    }
+
+    func testRecentMovesToFrontIsCappedAndClears() {
+        let entries = (1...40).map { CatalogPrompt(id: $0, text: "p\($0)", isMature: false) }
+        let model = PromptBrowserModel(catalog: PromptCatalog(entries: entries), defaults: freshDefaults())
+        for e in entries { model.markUsed(e) }
+        model.markUsed(entries[20])
+        XCTAssertEqual(model.recentIDs.count, PromptBrowserModel.recentLimit)
+        XCTAssertEqual(model.recentIDs.first, 21)
+        XCTAssertEqual(model.recentIDs.filter { $0 == 21 }.count, 1)
+        model.scope = .recent
+        XCTAssertEqual(model.results.first?.id, 21)
+        model.clearRecent()
+        XCTAssertTrue(model.results.isEmpty)
+    }
+
+    func testShuffleFromFavoritesSwitchesToAll() {
+        let model = PromptBrowserModel(catalog: catalog, defaults: freshDefaults())
+        model.scope = .favorites
+        model.shuffle()
+        XCTAssertEqual(model.scope, .all)
+        XCTAssertEqual(model.results.count, 1)
+    }
 }

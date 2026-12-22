@@ -62,4 +62,36 @@ final class PromptCatalogTests: XCTestCase {
     func testBundledCatalogHasThousandsOfPrompts() {
         XCTAssertGreaterThan(PromptCatalog.bundled().count, 10_000)
     }
+
+    func testPromptNumberParsing() {
+        XCTAssertEqual(PromptCatalog.promptNumber(in: "42"), 42)
+        XCTAssertEqual(PromptCatalog.promptNumber(in: " #7 "), 7)
+        XCTAssertNil(PromptCatalog.promptNumber(in: "8k"))
+        XCTAssertNil(PromptCatalog.promptNumber(in: "#"))
+        XCTAssertNil(PromptCatalog.promptNumber(in: "٤٢"))
+    }
+
+    func testSearchByNumberPinsThatPromptFirst() {
+        let catalog = PromptCatalog(entries: [
+            CatalogPrompt(id: 1, text: "8 cats", isMature: false),
+            CatalogPrompt(id: 8, text: "a dog", isMature: false),
+            CatalogPrompt(id: 9, text: "nude 8", isMature: true),
+        ])
+        XCTAssertEqual(catalog.search("8", includeMature: false, limit: 10).map(\.id), [8, 1])
+        XCTAssertEqual(catalog.search("#9", includeMature: false, limit: 10).map(\.id), [])
+        XCTAssertEqual(catalog.search("#9", includeMature: true, limit: 10).map(\.id), [9])
+        XCTAssertEqual(catalog.search("8", includeMature: false, limit: 1).map(\.id), [8])
+    }
+
+    func testEntriesByIDKeepOrderAndSkipUnknownAndMature() {
+        let catalog = PromptCatalog(entries: [
+            CatalogPrompt(id: 1, text: "a", isMature: false),
+            CatalogPrompt(id: 2, text: "b", isMature: true),
+            CatalogPrompt(id: 3, text: "c", isMature: false),
+        ])
+        XCTAssertEqual(catalog.entry(id: 3)?.text, "c")
+        XCTAssertNil(catalog.entry(id: 99))
+        XCTAssertEqual(catalog.entries(ids: [3, 99, 2, 1], includeMature: false).map(\.id), [3, 1])
+        XCTAssertEqual(catalog.entries(ids: [3, 99, 2, 1], includeMature: true).map(\.id), [3, 2, 1])
+    }
 }
