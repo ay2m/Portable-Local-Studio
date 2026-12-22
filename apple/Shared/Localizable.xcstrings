@@ -879,12 +879,12 @@
         }
       }
     },
-    "Choose the Portable AI Studio folder in Settings (the folder that contains mac.sh)." : {
+    "Choose the Underss folder in Settings (the folder that contains mac.sh)." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر مجلد Portable AI Studio من الإعدادات (المجلد اللي فيه mac.sh)."
+            "value" : "اختر مجلد Underss من الإعدادات (المجلد اللي فيه mac.sh)."
           }
         }
       }

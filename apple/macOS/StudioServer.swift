@@ -135,7 +135,7 @@ final class StudioServer {
             return
         }
         guard Self.isStudioRoot(root) else {
-            state = .needsSetup(String(localized: "Choose the Portable AI Studio folder in Settings (the folder that contains mac.sh)."))
+            state = .needsSetup(String(localized: "Choose the Underss folder in Settings (the folder that contains mac.sh)."))
             return
         }
         guard FileManager.default.fileExists(atPath: root.appendingPathComponent("app/dist/index.html").path) else {
