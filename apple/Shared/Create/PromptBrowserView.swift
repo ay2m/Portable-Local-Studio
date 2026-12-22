@@ -285,11 +285,12 @@ struct PromptBrowserContent: View {
 
             categoryChips
 
-            VStack(spacing: 2) {
+            VStack(alignment: .leading, spacing: 2) {
                 Toggle("Include mature prompts", isOn: $model.includeMature)
                 Toggle("Adapt for SD 1.5", isOn: $model.adaptForSD15)
             }
             .font(.subheadline)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal)
             .padding(.vertical, 8)
 
