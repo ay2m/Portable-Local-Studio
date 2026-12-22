@@ -14,10 +14,13 @@ struct PromptCatalog {
     private let folded: [String]
     /// Position of each id in `entries`, for lookups by prompt number (first occurrence wins).
     private let indexByID: [Int: Int]
+    /// Category bitmask of each entry (parallel to `entries`), classified once at init so filtering stays a cheap bit test.
+    private let categoryMasks: [UInt8]
 
     init(entries: [CatalogPrompt]) {
         self.entries = entries
         self.folded = entries.map { Self.fold($0.text) }
+        self.categoryMasks = entries.map { PromptCategory.mask($0.text) }
         self.indexByID = Dictionary(entries.indices.map { (entries[$0].id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
@@ -95,10 +98,17 @@ struct PromptCatalog {
     /// Case-insensitive substring search; mature entries are hidden unless `includeMature`. An empty query lists the first entries.
     /// A prompt number ("42" or "#42") puts that prompt first, followed by any text matches.
     func search(_ query: String, includeMature: Bool, limit: Int) -> [CatalogPrompt] {
+        search(query, includeMature: includeMature, category: nil, limit: limit)
+    }
+
+    /// As `search(_:includeMature:limit:)`, additionally keeping only prompts in `category` (nil = all). The mature check comes first,
+    /// so a category never reveals mature prompts while they are hidden.
+    func search(_ query: String, includeMature: Bool, category: PromptCategory?, limit: Int) -> [CatalogPrompt] {
         guard limit > 0 else { return [] }
         var result: [CatalogPrompt] = []
         var pinnedID: Int?
-        if let number = Self.promptNumber(in: query), let hit = entry(id: number), includeMature || !hit.isMature {
+        if let number = Self.promptNumber(in: query), let hit = entry(id: number), includeMature || !hit.isMature,
+           category.map({ c in indexByID[hit.id].map { c.isIn(mask: categoryMasks[$0]) } ?? false }) ?? true {
             result.append(hit)
             pinnedID = hit.id
             if result.count == limit { return result }
@@ -107,6 +117,7 @@ struct PromptCatalog {
         for i in entries.indices {
             let entry = entries[i]
             guard includeMature || !entry.isMature, entry.id != pinnedID else { continue }
+            if let category, !category.isIn(mask: categoryMasks[i]) { continue }
             if needle.isEmpty || folded[i].contains(needle) {
                 result.append(entry)
                 if result.count == limit { break }

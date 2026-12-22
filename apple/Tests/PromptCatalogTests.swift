@@ -95,3 +95,19 @@ final class PromptCatalogTests: XCTestCase {
         XCTAssertEqual(catalog.entries(ids: [3, 99, 2, 1], includeMature: true).map(\.id), [3, 2, 1])
     }
 }
+
+final class PromptCatalogTimingTests: XCTestCase {
+    /// Parse + init of the bundled 10k prompts; prints the time so regressions are visible, and fails only on a gross slowdown.
+    func testBundledParseAndInitTime() throws {
+        let url = try XCTUnwrap(Bundle(for: PromptCatalogTimingTests.self).url(forResource: "prompts", withExtension: "jsonl")
+            ?? Bundle.main.url(forResource: "prompts", withExtension: "jsonl"))
+        let text = try String(contentsOf: url, encoding: .utf8)
+        let t0 = Date()
+        let entries = PromptCatalog.parse(jsonl: text)
+        let t1 = Date()
+        let catalog = PromptCatalog(entries: entries)
+        let t2 = Date()
+        print("TIMING parse=\(t1.timeIntervalSince(t0))s init=\(t2.timeIntervalSince(t1))s count=\(catalog.count)")
+        XCTAssertLessThan(t2.timeIntervalSince(t0), 10)
+    }
+}

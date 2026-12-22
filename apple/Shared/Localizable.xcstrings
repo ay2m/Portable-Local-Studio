@@ -4,6 +4,66 @@
     "" : {
       "shouldTranslate" : false
     },
+    "Animals" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حيوانات"
+          }
+        }
+      }
+    },
+    "Architecture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمارة"
+          }
+        }
+      }
+    },
+    "Fantasy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خيال"
+          }
+        }
+      }
+    },
+    "Food" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طعام"
+          }
+        }
+      }
+    },
+    "Landscape" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منظر طبيعي"
+          }
+        }
+      }
+    },
+    "Sci-fi" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خيال علمي"
+          }
+        }
+      }
+    },
     "“%@” runs on this device with a small model. Download it once, then it works offline." : {
       "localizations" : {
         "ar" : {
